@@ -82,9 +82,11 @@ impl Console {
 
     pub fn step(&mut self) {
         let mut cpu = std::mem::replace(&mut self.cpu, Cpu::new());
-        cpu.step(self);
+        let cycles = cpu.step(self);
         self.cpu = cpu;
-        self.ppu.tick();
+        for _ in 0..cycles * 3 {
+            self.ppu.tick();
+        }
         self.apu.tick();
         self.mapper.tick();
         // Wire mapper IRQ into CPU

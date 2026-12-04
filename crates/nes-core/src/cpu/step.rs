@@ -75,11 +75,12 @@ impl Cpu {
         }
     }
 
-    pub fn step(&mut self, console: &mut Console) {
+    pub fn step(&mut self, console: &mut Console) -> u8 {
         self.handle_interrupts(console);
         let opcode = console.read(self.pc);
         self.pc = self.pc.wrapping_add(1);
         let cycles = self.execute(opcode, console);
         self.cycles += cycles as u64;
+        cycles
     }
 }
