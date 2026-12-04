@@ -16,6 +16,7 @@ pub struct Console {
     pub mapper: Mapper,
     pub controller: Controller,
     pub nametables: Vec<u8>, // 4KB: 2x2KB nametables
+    pub palette: Vec<u8>, // 32 bytes: 0x3F00-0x3FFF
 }
 
 impl Console {
@@ -28,6 +29,7 @@ impl Console {
             mapper,
             controller: Controller::new(),
             nametables: vec![0u8; 4096],
+            palette: vec![0u8; 32],
         };
         console.reset();
         Ok(console)
@@ -53,6 +55,8 @@ impl Console {
                     } else {
                         self.ppu.read(addr)
                     }
+                } else if addr >= 0x3F00 {
+                    self.palette[(addr - 0x3F00) as usize]
                 } else {
                     self.nametable_read(addr)
                 }
@@ -77,6 +81,8 @@ impl Console {
                     } else {
                         self.ppu.write(addr, val);
                     }
+                } else if addr >= 0x3F00 {
+                    self.palette[(addr - 0x3F00) as usize] = val;
                 } else {
                     self.nametable_write(addr, val);
                 }
