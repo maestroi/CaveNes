@@ -15,6 +15,7 @@ pub struct Console {
     pub apu: Apu,
     pub mapper: Mapper,
     pub controller: Controller,
+    pub nametables: Vec<u8>, // 4KB: 2x2KB nametables
 }
 
 impl Console {
@@ -26,6 +27,7 @@ impl Console {
             apu: Apu::new(),
             mapper,
             controller: Controller::new(),
+            nametables: vec![0u8; 4096],
         };
         console.reset();
         Ok(console)
@@ -43,12 +45,16 @@ impl Console {
         match addr {
             0x0000..=0x1fff => self.mapper.cpu_read(addr),
             0x2000..=0x3fff => {
-                if addr & 0x0007 == 0x2007 {
-                    let v = self.mapper.ppu_read(self.ppu.addr);
-                    self.ppu.advance_addr();
-                    v
+                if addr < 0x2008 {
+                    if addr & 0x0007 == 0x2007 {
+                        let v = self.mapper.ppu_read(self.ppu.addr);
+                        self.ppu.advance_addr();
+                        v
+                    } else {
+                        self.ppu.read(addr)
+                    }
                 } else {
-                    self.ppu.read(addr)
+                    self.nametable_read(addr)
                 }
             }
             0x4016 => self.controller.read(),
@@ -64,11 +70,15 @@ impl Console {
         match addr {
             0x0000..=0x1fff => self.mapper.cpu_write(addr, val),
             0x2000..=0x3fff => {
-                if addr & 0x0007 == 0x2007 {
-                    self.mapper.ppu_write(self.ppu.addr, val);
-                    self.ppu.advance_addr();
+                if addr < 0x2008 {
+                    if addr & 0x0007 == 0x2007 {
+                        self.mapper.ppu_write(self.ppu.addr, val);
+                        self.ppu.advance_addr();
+                    } else {
+                        self.ppu.write(addr, val);
+                    }
                 } else {
-                    self.ppu.write(addr, val);
+                    self.nametable_write(addr, val);
                 }
             }
             0x4016 => self.controller.write(val),
@@ -77,6 +87,25 @@ impl Console {
             0x4020..=0x5fff => self.mapper.cpu_write(addr, val),
             0x6000..=0x7fff => {},
             0x8000..=0xffff => self.mapper.cpu_write(addr, val),
+        }
+    }
+
+    fn nametable_read(&mut self, addr: u16) -> u8 {
+        let idx = self.nametable_index(addr);
+        self.nametables[idx]
+    }
+
+    fn nametable_write(&mut self, addr: u16, val: u8) {
+        let idx = self.nametable_index(addr);
+        self.nametables[idx] = val;
+    }
+
+    fn nametable_index(&self, addr: u16) -> usize {
+        let offset = (addr - 0x2000) as usize;
+        match self.mapper.mirroring() {
+            crate::cartridge::Mirroring::Horizontal => offset & 0x0fff,
+            crate::cartridge::Mirroring::Vertical => offset & 0x1fff,
+            crate::cartridge::Mirroring::FourScreen => offset & 0x1fff,
         }
     }
 
