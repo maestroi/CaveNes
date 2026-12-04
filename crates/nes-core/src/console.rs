@@ -42,7 +42,15 @@ impl Console {
     pub fn read(&mut self, addr: u16) -> u8 {
         match addr {
             0x0000..=0x1fff => self.mapper.cpu_read(addr),
-            0x2000..=0x3fff => self.ppu.read(addr),
+            0x2000..=0x3fff => {
+                if addr & 0x0007 == 0x2007 {
+                    let v = self.mapper.ppu_read(self.ppu.addr);
+                    self.ppu.advance_addr();
+                    v
+                } else {
+                    self.ppu.read(addr)
+                }
+            }
             0x4016 => self.controller.read(),
             0x4017 => 0,
             0x4000..=0x401f => self.apu.read(addr),
@@ -55,7 +63,14 @@ impl Console {
     pub fn write(&mut self, addr: u16, val: u8) {
         match addr {
             0x0000..=0x1fff => self.mapper.cpu_write(addr, val),
-            0x2000..=0x3fff => self.ppu.write(addr, val),
+            0x2000..=0x3fff => {
+                if addr & 0x0007 == 0x2007 {
+                    self.mapper.ppu_write(self.ppu.addr, val);
+                    self.ppu.advance_addr();
+                } else {
+                    self.ppu.write(addr, val);
+                }
+            }
             0x4016 => {},
             0x4017 => {},
             0x4000..=0x401f => self.apu.write(addr, val),
@@ -75,6 +90,10 @@ impl Console {
         // Wire mapper IRQ into CPU
         let irq = self.mapper.irq_line();
         self.cpu.set_irq_line(irq);
+        // Wire PPU NMI into CPU
+        let nmi = self.ppu.nmi_line();
+        self.cpu.set_nmi_line(nmi);
+        if nmi { self.ppu.clear_nmi(); }
     }
 
     pub fn run(&mut self, cycles: u64) {
