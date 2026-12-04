@@ -1,6 +1,6 @@
 # NEXT_TASK
-- Task: PPU rendering (background + sprites).
-- Files: crates/nes-core/src/ppu/mod.rs, console.rs
-- State: PPU registers/tick/NMI wired; CHR read/write via mapper; controller shift-register done; CPU unofficial dups removed.
-- Next: implement background rendering into framebuffer (tile fetch via mapper CHR, palette, nametable select).
+- Task: PPU sprite rendering + palette.
+- Files: crates/nes-core/src/console.rs, crates/nes-core/src/ppu/mod.rs
+- State: background rendering done; nametables + mirroring done; CHR via mapper; controller shift-register done; CPU unofficial dups removed.
+- Next: sprite rendering (OAM, 8x8/8x16, palette) + palette lookup in framebuffer.
 - Verify: cargo check --workspace && cargo test --workspace
