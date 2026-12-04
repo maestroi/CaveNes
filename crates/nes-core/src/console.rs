@@ -71,7 +71,7 @@ impl Console {
                     self.ppu.write(addr, val);
                 }
             }
-            0x4016 => {},
+            0x4016 => self.controller.write(val),
             0x4017 => {},
             0x4000..=0x401f => self.apu.write(addr, val),
             0x4020..=0x5fff => self.mapper.cpu_write(addr, val),

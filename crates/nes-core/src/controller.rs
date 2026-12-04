@@ -12,27 +12,37 @@ pub struct Controller {
     pub b: bool,
     pub start: bool,
     pub select: bool,
+    pub strobe: bool,
+    pub shift: u8,
 }
 
 impl Default for Controller {
     fn default() -> Self {
-        Self { up: false, down: false, left: false, right: false, a: false, b: false, start: false, select: false }
+        Self { up: false, down: false, left: false, right: false, a: false, b: false, start: false, select: false, strobe: false, shift: 0 }
     }
 }
 
 impl Controller {
     pub fn new() -> Self { Self::default() }
 
-    pub fn read(&self) -> u8 {
-        let mut v = 0u8;
-        if self.up { v |= 0x01; }
-        if self.down { v |= 0x02; }
-        if self.left { v |= 0x04; }
-        if self.right { v |= 0x08; }
-        if self.a { v |= 0x10; }
-        if self.b { v |= 0x20; }
-        if self.start { v |= 0x40; }
-        if self.select { v |= 0x80; }
-        v
+    pub fn write(&mut self, val: u8) {
+        self.strobe = val & 0x01 != 0;
+        if self.strobe {
+            self.shift = 0;
+        }
+    }
+
+    pub fn read(&mut self) -> u8 {
+        if self.strobe {
+            // Strobe high: report current A button state.
+            return if self.a { 0x01 } else { 0x00 };
+        }
+        let bits = [
+            self.a, self.b, self.select, self.start,
+            self.up, self.down, self.left, self.right,
+        ];
+        let bit = if self.shift < 8 { bits[self.shift as usize] } else { true };
+        self.shift = self.shift.wrapping_add(1);
+        if bit { 0x01 } else { 0x00 }
     }
 }
