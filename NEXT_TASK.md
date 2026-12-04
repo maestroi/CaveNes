@@ -1,6 +1,6 @@
 # NEXT_TASK
-- Task: PPU sprite rendering + palette.
-- Files: crates/nes-core/src/console.rs, crates/nes-core/src/ppu/mod.rs
-- State: background rendering done; nametables + mirroring done; CHR via mapper; controller shift-register done; CPU unofficial dups removed.
-- Next: sprite rendering (OAM, 8x8/8x16, palette) + palette lookup in framebuffer.
+- Task: APU (2A03) implementation.
+- Files: crates/nes-core/src/apu/mod.rs
+- State: PPU background+sprites+palette done; nametables+mirroring done; controller shift-register done; CPU unofficial dups removed; Mm3 IRQ wired.
+- Next: implement 2A03 APU (triangle/square/noise/DMC) or at least register handling + tick.
 - Verify: cargo check --workspace && cargo test --workspace
