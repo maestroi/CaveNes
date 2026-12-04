@@ -109,6 +109,27 @@ impl Console {
         }
     }
 
+    pub fn render_background(&mut self) {
+        if self.ppu.mask & 0x08 == 0 {
+            return;
+        }
+        let nametable_base = if self.ppu.ctrl & 0x01 != 0 { 0x1000 } else { 0x0000 };
+        for scanline in 0..240u16 {
+            let tile_row = scanline / 8;
+            let tile_row_in_tile = scanline % 8;
+            for x in 0..256u16 {
+                let tile_col = x / 8;
+                let tile_idx = self.nametables[(nametable_base + tile_row * 32 + tile_col) as usize] as u16;
+                let tile_addr = tile_idx * 16 + tile_row_in_tile * 2;
+                let lo = self.mapper.ppu_read(tile_addr);
+                let hi = self.mapper.ppu_read(tile_addr + 1);
+                let bit = 7 - (x % 4);
+                let pixel = ((lo >> bit) & 1) | ((hi >> bit) & 1) << 1;
+                self.ppu.framebuffer[(scanline * 256 + x) as usize] = pixel;
+            }
+        }
+    }
+
     pub fn step(&mut self) {
         let mut cpu = std::mem::replace(&mut self.cpu, Cpu::new());
         let cycles = cpu.step(self);
@@ -125,6 +146,9 @@ impl Console {
         let nmi = self.ppu.nmi_line();
         self.cpu.set_nmi_line(nmi);
         if nmi { self.ppu.clear_nmi(); }
+        if self.ppu.scanline == 0 && self.ppu.dot == 0 {
+            self.render_background();
+        }
     }
 
     pub fn run(&mut self, cycles: u64) {
