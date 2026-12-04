@@ -130,6 +130,45 @@ impl Console {
         }
     }
 
+    pub fn render_sprites(&mut self) {
+        if self.ppu.mask & 0x10 == 0 {
+            return;
+        }
+        let sprite_size = if self.ppu.ctrl & 0x20 != 0 { 16 } else { 8 };
+        for i in 0..64 {
+            let base = i * 4;
+            let y = self.ppu.oam[base] as i16;
+            let tile = self.ppu.oam[base + 1] as u16;
+            let attrs = self.ppu.oam[base + 2];
+            let x = self.ppu.oam[base + 3] as i16;
+            let flip_h = attrs & 0x40 != 0;
+            let flip_v = attrs & 0x80 != 0;
+            let palette = (attrs & 0x03) as u8;
+            let height = sprite_size;
+            for dy in 0..height {
+                let scanline = y + dy as i16;
+                if scanline < 0 || scanline >= 240 { continue; }
+                let scanline = scanline as u16;
+                let tile_row = if flip_v { (height - 1 - dy) % 8 } else { dy % 8 };
+                let tile_idx = if sprite_size == 16 && dy >= 8 { tile + 1 } else { tile };
+                let tile_addr = tile_idx * 16 + tile_row * 2;
+                let lo = self.mapper.ppu_read(tile_addr);
+                let hi = self.mapper.ppu_read(tile_addr + 1);
+                for dx in 0..8 {
+                    let sx = x + dx as i16;
+                    if sx < 0 || sx >= 256 { continue; }
+                    let sx = sx as u16;
+                    let pixel_idx = if flip_h { 7 - dx } else { dx };
+                    let bit = 7 - (pixel_idx % 4);
+                    let pixel = ((lo >> bit) & 1) | ((hi >> bit) & 1) << 1;
+                    if pixel == 0 { continue; }
+                    let palette_idx = 4 + palette * 4 + pixel;
+                    self.ppu.framebuffer[(scanline * 256 + sx) as usize] = palette_idx;
+                }
+            }
+        }
+    }
+
     pub fn step(&mut self) {
         let mut cpu = std::mem::replace(&mut self.cpu, Cpu::new());
         let cycles = cpu.step(self);
@@ -148,6 +187,7 @@ impl Console {
         if nmi { self.ppu.clear_nmi(); }
         if self.ppu.scanline == 0 && self.ppu.dot == 0 {
             self.render_background();
+            self.render_sprites();
         }
     }
 
