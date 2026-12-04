@@ -185,7 +185,7 @@ impl Console {
         self.apu.tick();
         self.mapper.tick();
         // Wire mapper IRQ into CPU
-        let irq = self.mapper.irq_line();
+        let irq = self.mapper.irq_line() || self.apu.irq_line();
         self.cpu.set_irq_line(irq);
         // Wire PPU NMI into CPU
         let nmi = self.ppu.nmi_line();
