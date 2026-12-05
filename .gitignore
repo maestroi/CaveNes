@@ -1,3 +1,4 @@
 /target
 roms/
 *.log
+!test-roms/*.log
