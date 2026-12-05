@@ -40,12 +40,12 @@ impl Ppu {
 
     pub fn read(&mut self, addr: u16) -> u8 {
         match addr & 0x0007 {
-            0x2002 => {
+            0x2 => {
                 let v = self.status;
-                self.status &= !0x40; // clear vblank flag on read
+                self.status &= !0x80; // clear vblank flag on read
                 v
             }
-            0x2007 => 0, // handled by console (needs mapper CHR access)
+            0x7 => 0, // handled by console (needs mapper CHR access)
             _ => 0,
         }
     }
@@ -84,11 +84,16 @@ impl Ppu {
             self.dot = 0;
             self.scanline += 1;
             if self.scanline == 241 {
-                self.scanline = 0;
-                self.status |= 0x40; // vblank
+                self.status |= 0x80; // vblank
                 if self.ctrl & 0x80 != 0 {
                     self.nmi_pending = true;
                 }
+            }
+            if self.scanline == 261 {
+                self.status &= !0x80;
+            }
+            if self.scanline >= 262 {
+                self.scanline = 0;
             }
         }
     }
@@ -96,4 +101,26 @@ impl Ppu {
     pub fn clear_nmi(&mut self) { self.nmi_pending = false; }
 
     pub fn render(&mut self) {}
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vblank_set_and_cleared_by_read() {
+        let mut p = Ppu::new();
+        for _ in 0..242 * 341 { p.tick(); }
+        assert!(p.read(0x2002) & 0x80 != 0);
+        assert!(p.read(0x2002) & 0x80 == 0);
+    }
+
+    #[test]
+    fn vblank_cleared_at_prerender() {
+        let mut p = Ppu::new();
+        for _ in 0..262 * 341 { p.tick(); }
+        assert!(p.read(0x2002) & 0x80 == 0);
+        for _ in 0..242 * 341 { p.tick(); }
+        assert!(p.read(0x2002) & 0x80 != 0);
+    }
 }

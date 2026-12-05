@@ -5,8 +5,8 @@ use crate::console::Console;
 
 impl Cpu {
     pub(crate) fn push(&mut self, console: &mut Console, val: u8) {
-        self.sp = self.sp.wrapping_sub(1);
         console.write(0x0100 | self.sp as u16, val);
+        self.sp = self.sp.wrapping_sub(1);
     }
 
     pub(crate) fn pull(&mut self, console: &mut Console) -> u8 {
@@ -44,6 +44,7 @@ impl Cpu {
             self.nmi_inhibit = false;
             self.push(console, (self.pc >> 8) as u8);
             self.push(console, self.pc as u8);
+            self.push(console, (self.status.to_byte() & !0x10) | 0x20);
             self.pc = console.read(0xfffa) as u16 | (console.read(0xfffb) as u16) << 8;
             self.status.irq_disable = true;
             self.status.unused = true;
@@ -67,6 +68,7 @@ impl Cpu {
             self.irq_inhibit = false;
             self.push(console, (self.pc >> 8) as u8);
             self.push(console, self.pc as u8);
+            self.push(console, (self.status.to_byte() & !0x10) | 0x20);
             self.pc = console.read(0xfffe) as u16 | (console.read(0xffff) as u16) << 8;
             self.status.irq_disable = true;
             self.status.unused = true;

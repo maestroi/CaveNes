@@ -1,4 +1,4 @@
-const PASSING: &[&str] = &[];
+const PASSING: &[&str] = &["01-basics", "02-implied", "10-branches", "11-stack", "12-jmp_jsr", "13-rts", "14-rti", "15-brk", "16-special"];
 
 fn run_blargg(path: &str) -> Result<(), String> {
     let rom = std::fs::read(path).map_err(|e| e.to_string())?;
