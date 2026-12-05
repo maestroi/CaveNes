@@ -195,3 +195,44 @@ impl Apu {
     }
     pub fn irq_line(&self) -> bool { self.irq_line }
 }
+
+const PULSE_DUTY: [[u8; 8]; 4] = [[0,1,0,0,0,0,0,0], [0,1,1,0,0,0,0,0], [0,1,1,1,1,0,0,0], [1,0,0,1,1,1,1,1]];
+const TRI_SEQ: [u8; 32] = [15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0, 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+
+impl Apu {
+    pub fn output_sample(&self) -> f32 {
+        let mut p = 0.0;
+        for s in self.sq.iter() {
+            let v = if s.enabled && PULSE_DUTY[(s.duty & 3) as usize][(s.phase & 7) as usize] == 1 {
+                s.volume as f32
+            } else {
+                0.0
+            };
+            p += v;
+        }
+        let t = if self.tri_enabled { TRI_SEQ[(self.tri_phase % 32) as usize] as f32 } else { 0.0 };
+        let n = if self.noise_enabled && self.noise_shift & 1 == 0 { 15.0 } else { 0.0 };
+        let d = self.dmc_output as f32;
+        let pulse_out = if p == 0.0 { 0.0 } else { 95.88 / (8128.0 / p + 100.0) };
+        let tnd_out = if t + n + d == 0.0 { 0.0 } else { 159.79 / (1.0 / (t / 8227.0 + n / 12241.0 + d / 22638.0) + 100.0) };
+        pulse_out + tnd_out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn silence() {
+        assert_eq!(Apu::new().output_sample(), 0.0);
+    }
+
+    #[test]
+    fn pulse1_sounding() {
+        let mut a = Apu::new();
+        a.write(0x4002, 0xF8);
+        let s = a.output_sample();
+        assert!(s > 0.0 && s <= 1.0);
+    }
+}
