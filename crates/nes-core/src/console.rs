@@ -17,6 +17,7 @@ pub struct Console {
     pub controller: Controller,
     pub nametables: Vec<u8>, // 4KB: 2x2KB nametables
     pub palette: Vec<u8>, // 32 bytes: 0x3F00-0x3FFF
+    pub ram: Vec<u8>,
 }
 
 impl Console {
@@ -30,6 +31,7 @@ impl Console {
             controller: Controller::new(),
             nametables: vec![0u8; 4096],
             palette: vec![0u8; 32],
+            ram: vec![0u8; 2048],
         };
         console.reset();
         Ok(console)
@@ -45,7 +47,7 @@ impl Console {
 
     pub fn read(&mut self, addr: u16) -> u8 {
         match addr {
-            0x0000..=0x1fff => self.mapper.cpu_read(addr),
+            0x0000..=0x1fff => self.ram[(addr & 0x07ff) as usize],
             0x2000..=0x3fff => {
                 if addr < 0x2008 {
                     if addr & 0x0007 == 0x2007 {
@@ -65,14 +67,14 @@ impl Console {
             0x4017 => 0,
             0x4000..=0x401f => self.apu.read(addr),
             0x4020..=0x5fff => self.mapper.cpu_read(addr),
-            0x6000..=0x7fff => 0,
+            0x6000..=0x7fff => self.mapper.cpu_read(addr),
             0x8000..=0xffff => self.mapper.cpu_read(addr),
         }
     }
 
     pub fn write(&mut self, addr: u16, val: u8) {
         match addr {
-            0x0000..=0x1fff => self.mapper.cpu_write(addr, val),
+            0x0000..=0x1fff => self.ram[(addr & 0x07ff) as usize] = val,
             0x2000..=0x3fff => {
                 if addr < 0x2008 {
                     if addr & 0x0007 == 0x2007 {
@@ -91,7 +93,7 @@ impl Console {
             0x4017 => {},
             0x4000..=0x401f => self.apu.write(addr, val),
             0x4020..=0x5fff => self.mapper.cpu_write(addr, val),
-            0x6000..=0x7fff => {},
+            0x6000..=0x7fff => self.mapper.cpu_write(addr, val),
             0x8000..=0xffff => self.mapper.cpu_write(addr, val),
         }
     }

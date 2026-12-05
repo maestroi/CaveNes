@@ -132,20 +132,23 @@ pub struct Nrom {
 
 impl Nrom {
     fn cpu_read(&mut self, addr: u16) -> u8 {
-        if addr < 0x8000 {
-            0 // PRG ROM not mapped here; handled by bus
-        } else {
-            let offset = (addr - 0x8000) as usize;
-            if offset < self.prg_rom.len() {
-                self.prg_rom[offset]
+        if addr < 0x6000 {
+            0 // CPU RAM handled by bus
+        } else if addr < 0x8000 {
+            let offset = (addr - 0x6000) as usize;
+            if offset < self.prg_ram.len() {
+                self.prg_ram[offset]
             } else {
                 0
             }
+        } else {
+            let offset = (addr - 0x8000) as usize % self.prg_rom.len();
+            self.prg_rom[offset]
         }
     }
     fn cpu_write(&mut self, addr: u16, val: u8) {
-        if addr >= 0x8000 {
-            let offset = (addr - 0x8000) as usize;
+        if addr >= 0x6000 && addr < 0x8000 {
+            let offset = (addr - 0x6000) as usize;
             if offset < self.prg_ram.len() {
                 self.prg_ram[offset] = val;
             }
