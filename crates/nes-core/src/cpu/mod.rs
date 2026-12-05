@@ -28,9 +28,9 @@ impl Status {
         if self.irq_disable { b |= 0x04; }
         if self.decimal { b |= 0x08; }
         if self.brk { b |= 0x10; }
-        if self.overflow { b |= 0x20; }
-        if self.negative { b |= 0x40; }
-        if self.unused { b |= 0x80; }
+        if self.overflow { b |= 0x40; }
+        if self.negative { b |= 0x80; }
+        if self.unused { b |= 0x20; }
         b
     }
     pub fn from_byte(b: u8) -> Self {
@@ -40,9 +40,9 @@ impl Status {
             irq_disable: b & 0x04 != 0,
             decimal: b & 0x08 != 0,
             brk: b & 0x10 != 0,
-            overflow: b & 0x20 != 0,
-            negative: b & 0x40 != 0,
-            unused: b & 0x80 != 0,
+            overflow: b & 0x40 != 0,
+            negative: b & 0x80 != 0,
+            unused: b & 0x20 != 0,
         }
     }
 }

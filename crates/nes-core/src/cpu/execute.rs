@@ -120,7 +120,7 @@ impl Cpu {
         let carry = if self.status.carry { 1u16 } else { 0 };
         let sum = self.a as u16 + v as u16 + carry;
         self.status.carry = sum > 0xff;
-        self.status.overflow = (self.a ^ v) & (self.a ^ sum as u8) & 0x80 != 0;
+        self.status.overflow = (!(self.a ^ v) & (self.a ^ sum as u8) & 0x80) != 0;
         self.a = sum as u8;
         self.set_zn(self.a);
     }
@@ -222,6 +222,7 @@ impl Cpu {
             0x71 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); cycles = 5; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } self.adc(v, console); }
             // SBC
             0xeb => { let v = self.read_imm(console); cycles = 2; self.sbc(v, console); }
+            0xe9 => { let v = self.read_imm(console); cycles = 2; self.sbc(v, console); }
             0xe5 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.sbc(v, console); }
             0xf5 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.sbc(v, console); }
             0xed => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.sbc(v, console); }
@@ -306,6 +307,7 @@ impl Cpu {
             0x91 => { let addr = self.read_imm(console); self.write_ind_y(console, addr, self.a); cycles = 6; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
             // STX
             0x86 => { let addr = self.read_imm(console); self.write_zp(console, addr, self.x); cycles = 3; }
+            0x96 => { let addr = self.read_imm(console); self.write_zp_y(console, addr, self.x); cycles = 4; }
             0x8e => { let addr = self.read_abs_addr(console); self.write_abs(console, addr, self.x); cycles = 4; }
             // STY
             0x84 => { let addr = self.read_imm(console); self.write_zp(console, addr, self.y); cycles = 3; }
@@ -322,15 +324,16 @@ impl Cpu {
         let cycles;
         match opcode {
             // Stack
-            0x48 => { self.push(console, self.pc.wrapping_add(1) as u8); cycles = 3; }
-            0x08 => { self.push(console, self.status.to_byte()); cycles = 3; }
+            0x48 => { self.push(console, self.a); cycles = 3; }
+            0x08 => { self.push(console, self.status.to_byte() | 0x30); cycles = 3; }
             0x68 => { self.a = self.pull(console); self.set_zn(self.a); cycles = 4; }
-            0x28 => { self.status = Status::from_byte(self.pull(console)); self.status.unused = true; cycles = 4; }
-            0x40 => { self.status = Status::from_byte(self.pull(console)); self.status.unused = true; self.pc = self.pull(console) as u16 | (self.pull(console) as u16) << 8; cycles = 6; }
-            0x60 => { self.pc = self.pull(console) as u16 | (self.pull(console) as u16) << 8; cycles = 6; }
+            0x28 => { self.status = Status::from_byte(self.pull(console)); self.status.brk = false; self.status.unused = true; cycles = 4; }
+            0x40 => { self.status = Status::from_byte(self.pull(console)); self.status.brk = false; self.status.unused = true; self.pc = self.pull(console) as u16 | (self.pull(console) as u16) << 8; cycles = 6; }
+            0x60 => { let lo = self.pull(console); let hi = self.pull(console); self.pc = lo as u16 | (hi as u16) << 8; self.pc = self.pc.wrapping_add(1); cycles = 6; }
             // Transfers
-            0x98 => { self.x = self.a; self.set_zn(self.x); cycles = 2; }
-            0x8a => { self.x = self.a; self.set_zn(self.x); cycles = 2; }
+            0x98 => { self.a = self.y; self.set_zn(self.a); cycles = 2; }
+            0x8a => { self.a = self.x; self.set_zn(self.a); cycles = 2; }
+            0xaa => { self.x = self.a; self.set_zn(self.x); cycles = 2; }
             0xa8 => { self.y = self.a; self.set_zn(self.y); cycles = 2; }
             0xba => { self.x = self.sp; self.set_zn(self.x); cycles = 2; }
             0x9a => { self.sp = self.x; cycles = 2; }
@@ -345,11 +348,12 @@ impl Cpu {
             0xF0 => { let offset = self.read_imm(console) as i8; cycles = self.branch(console, offset, self.status.zero); }
             // Jumps
             0x4c => { let addr = self.read_abs_addr(console); self.pc = addr; cycles = 3; }
-            0x6c => { let addr = self.read_abs_addr(console); self.pc = self.read_ind(console, addr) as u16; cycles = 6; }
+            0x6c => { let addr = self.read_abs_addr(console); let lo = console.read(addr); let hi = console.read((addr & 0xFF00) | ((addr.wrapping_add(1)) & 0x00FF)); self.pc = lo as u16 | (hi as u16) << 8; cycles = 6; }
             // Flags
             0x18 => { self.status.carry = false; cycles = 2; }
             0x38 => { self.status.carry = true; cycles = 2; }
-            0x58 => { self.status.overflow = false; cycles = 2; }
+            0x58 => { self.status.irq_disable = false; cycles = 2; }
+            0xb8 => { self.status.overflow = false; cycles = 2; }
             0x78 => { self.status.irq_disable = true; cycles = 2; }
             0xd8 => { self.status.decimal = false; cycles = 2; }
             0xf8 => { self.status.decimal = true; cycles = 2; }
@@ -361,6 +365,14 @@ impl Cpu {
             0x7a => { cycles = 2; }
             0xda => { cycles = 2; }
             0xfa => { cycles = 2; }
+            // Inc/Dec
+            0xe8 => { self.x = self.x.wrapping_add(1); self.set_zn(self.x); cycles = 2; }
+            0xc8 => { self.y = self.y.wrapping_add(1); self.set_zn(self.y); cycles = 2; }
+            0xca => { self.x = self.x.wrapping_sub(1); self.set_zn(self.x); cycles = 2; }
+            0x88 => { self.y = self.y.wrapping_sub(1); self.set_zn(self.y); cycles = 2; }
+            // BIT
+            0x24 => { let addr = self.read_imm(console); let m = self.read_zp(console, addr); self.status.zero = (self.a & m) == 0; self.status.negative = m & 0x80 != 0; self.status.overflow = m & 0x40 != 0; cycles = 3; }
+            0x2c => { let addr = self.read_abs_addr(console); let m = self.read_abs(console, addr); self.status.zero = (self.a & m) == 0; self.status.negative = m & 0x80 != 0; self.status.overflow = m & 0x40 != 0; cycles = 4; }
             _ => { cycles = self.execute_more3(opcode, console); }
         }
         cycles
@@ -414,9 +426,9 @@ impl Cpu {
             0xc4 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; let diff = self.y as i16 - v as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); }
             0xcc => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } let diff = self.y as i16 - v as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); }
             // JSR
-            0x20 => { let addr = self.read_abs_addr(console); self.push(console, (self.pc.wrapping_add(1) >> 8) as u8); self.push(console, self.pc.wrapping_add(1) as u8); self.pc = addr; cycles = 6; }
+            0x20 => { let addr = self.read_abs_addr(console); let ret = self.pc.wrapping_sub(1); self.push(console, (ret >> 8) as u8); self.push(console, ret as u8); self.pc = addr; cycles = 6; }
             // BRK
-            0x00 => { self.status.brk = true; self.push(console, (self.pc.wrapping_add(1) >> 8) as u8); self.push(console, self.pc.wrapping_add(1) as u8); self.pc = console.read(0xfffe) as u16 | (console.read(0xffff) as u16) << 8; self.status.irq_disable = true; self.status.unused = true; cycles = 7; }
+            0x00 => { self.push(console, (self.pc.wrapping_add(1) >> 8) as u8); self.push(console, self.pc.wrapping_add(1) as u8); self.push(console, self.status.to_byte() | 0x30); self.status.brk = false; self.status.unused = true; self.status.irq_disable = true; self.pc = console.read(0xfffe) as u16 | (console.read(0xffff) as u16) << 8; cycles = 7; }
             _ => { cycles = self.execute_more4(opcode, console); }
         }
         cycles
