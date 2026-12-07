@@ -18,7 +18,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 6b.2. Track dot-1 suppression so dot-2 NMI does not fire when the flag was suppressed by a read at dot 1.
 - [x] 6b.3. Verify 06-suppression passes via ./scripts/check.sh (no ratchet change yet).
 - [x] 6c. Verify 06-suppression passes via ./scripts/check.sh and lock into ratchet PASSING.
-- [ ] 7a. Diagnose 07-nmi_on_timing: run the test, record the exact failing output (expected vs actual).
+- [x] 7a. Diagnose 07-nmi_on_timing: run the test, record the exact failing output (expected vs actual).
 - [ ] 7b. Fix NMI-on timing in ppu/mod.rs (one function).
 - [ ] 7c. Verify 07-nmi_on_timing passes via ./scripts/check.sh and lock into ratchet PASSING.
 - [ ] 8. PPU: fix NMI off timing (08-nmi_off_timing).

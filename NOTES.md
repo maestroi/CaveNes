@@ -17,3 +17,4 @@
 - 6b.1: $2002 read at dot 1 now returns status with VBL flag cleared (was 0); status still cleared. verify.sh green.
 - 6b.2: added vbl_suppressed flag; read at dot 1 sets it, dot-2 NMI skipped when set; reset at dot-1 flag set. verify.sh green. 06-suppression still fails (lines 05-06 still NMI) — expected, 6b.3 verifies.
 - [openloop] attempt 1 on "7. PPU: fix NMI on timing (07-nmi_on_timing)." failed: session failed or timed out (increment likely too big): thrashing: same shell call 4 times in a row
+- 7a diagnosed 07-nmi_on_timing: expected "00 N / 01 N / 02 N / 03 N / 04 N / 05 - / 06 - / 07 - / 08 -"; actual "00 N / 01 N / 02 N / 03 N / 04 N / 05 N / 06 - / 07 - / 08 -". Only line 05 differs: NMI fires when it should not (NMI enabled one PPU clock later than expected). No code change.
