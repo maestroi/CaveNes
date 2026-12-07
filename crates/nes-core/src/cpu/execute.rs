@@ -214,7 +214,7 @@ impl Cpu {
             // ADC
             0x69 => { let v = self.read_imm(console); cycles = 2; self.adc(v, console); }
             0x65 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.adc(v, console); }
-            0x75 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.adc(v, console); }
+            0x75 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; self.adc(v, console); }
             0x6d => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.adc(v, console); }
             0x7d => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } self.adc(v, console); }
             0x79 => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } self.adc(v, console); }
@@ -224,7 +224,7 @@ impl Cpu {
             0xeb => { let v = self.read_imm(console); cycles = 2; self.sbc(v, console); }
             0xe9 => { let v = self.read_imm(console); cycles = 2; self.sbc(v, console); }
             0xe5 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.sbc(v, console); }
-            0xf5 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.sbc(v, console); }
+            0xf5 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; self.sbc(v, console); }
             0xed => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.sbc(v, console); }
             0xfd => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } self.sbc(v, console); }
             0xf9 => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } self.sbc(v, console); }
@@ -233,7 +233,7 @@ impl Cpu {
             // AND
             0x29 => { let v = self.read_imm(console); cycles = 2; self.and(v, console); }
             0x25 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.and(v, console); }
-            0x35 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.and(v, console); }
+            0x35 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; self.and(v, console); }
             0x2d => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.and(v, console); }
             0x3d => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } self.and(v, console); }
             0x39 => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } self.and(v, console); }
@@ -242,7 +242,7 @@ impl Cpu {
             // ORA
             0x09 => { let v = self.read_imm(console); cycles = 2; self.ora(v, console); }
             0x05 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.ora(v, console); }
-            0x15 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.ora(v, console); }
+            0x15 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; self.ora(v, console); }
             0x0d => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.ora(v, console); }
             0x1d => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } self.ora(v, console); }
             0x19 => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } self.ora(v, console); }
@@ -251,7 +251,7 @@ impl Cpu {
             // EOR
             0x49 => { let v = self.read_imm(console); cycles = 2; self.eor(v, console); }
             0x45 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.eor(v, console); }
-            0x55 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.eor(v, console); }
+            0x55 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; self.eor(v, console); }
             0x4d => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.eor(v, console); }
             0x5d => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } self.eor(v, console); }
             0x59 => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } self.eor(v, console); }
@@ -260,7 +260,7 @@ impl Cpu {
             // CMP
             0xc9 => { let v = self.read_imm(console); cycles = 2; self.cmp(v, console); }
             0xc5 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.cmp(v, console); }
-            0xd5 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.cmp(v, console); }
+            0xd5 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; self.cmp(v, console); }
             0xcd => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.cmp(v, console); }
             0xdd => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } self.cmp(v, console); }
             0xd9 => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } self.cmp(v, console); }
@@ -279,7 +279,7 @@ impl Cpu {
             // LDA
             0xa9 => { let v = self.read_imm(console); cycles = 2; self.a = v; self.set_zn(self.a); }
             0xa5 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.a = v; self.set_zn(self.a); }
-            0xb5 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.a = v; self.set_zn(self.a); }
+            0xb5 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; self.a = v; self.set_zn(self.a); }
             0xad => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.a = v; self.set_zn(self.a); }
             0xbd => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } self.a = v; self.set_zn(self.a); }
             0xb9 => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } self.a = v; self.set_zn(self.a); }
@@ -288,18 +288,18 @@ impl Cpu {
             // LDX
             0xa2 => { let v = self.read_imm(console); cycles = 2; self.x = v; self.set_zn(self.x); }
             0xa6 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.x = v; self.set_zn(self.x); }
-            0xb6 => { let addr = self.read_imm(console); let v = self.read_zp_y(console, addr); cycles = 4; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } self.x = v; self.set_zn(self.x); }
+            0xb6 => { let addr = self.read_imm(console); let v = self.read_zp_y(console, addr); cycles = 4; self.x = v; self.set_zn(self.x); }
             0xae => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.x = v; self.set_zn(self.x); }
             0xbe => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } self.x = v; self.set_zn(self.x); }
             // LDY
             0xa0 => { let v = self.read_imm(console); cycles = 2; self.y = v; self.set_zn(self.y); }
             0xa4 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); cycles = 3; self.y = v; self.set_zn(self.y); }
-            0xb4 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } self.y = v; self.set_zn(self.y); }
+            0xb4 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); cycles = 4; self.y = v; self.set_zn(self.y); }
             0xac => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); cycles = 4; if self.page_cross(addr, 0) { cycles += 1; } self.y = v; self.set_zn(self.y); }
             0xbc => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } self.y = v; self.set_zn(self.y); }
             // STA
             0x85 => { let addr = self.read_imm(console); self.write_zp(console, addr, self.a); cycles = 3; }
-            0x95 => { let addr = self.read_imm(console); self.write_zp_x(console, addr, self.a); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x95 => { let addr = self.read_imm(console); self.write_zp_x(console, addr, self.a); cycles = 4; }
             0x8d => { let addr = self.read_abs_addr(console); self.write_abs(console, addr, self.a); cycles = 4; }
             0x9d => { let addr = self.read_abs_addr(console); self.write_abs_x(console, addr, self.a); cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             0x99 => { let addr = self.read_abs_addr(console); self.write_abs_y(console, addr, self.a); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
@@ -312,7 +312,7 @@ impl Cpu {
             // STY
             0x84 => { let addr = self.read_imm(console); self.write_zp(console, addr, self.y); cycles = 3; }
             0x8c => { let addr = self.read_abs_addr(console); self.write_abs(console, addr, self.y); cycles = 4; }
-            0x94 => { let addr = self.read_imm(console); self.write_zp_x(console, addr, self.y); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x94 => { let addr = self.read_imm(console); self.write_zp_x(console, addr, self.y); cycles = 4; }
             _ => { cycles = self.execute_more2(opcode, console); }
         }
         cycles
@@ -385,36 +385,36 @@ impl Cpu {
         match opcode {
             // INC
             0xe6 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.inc(v, console); self.write_zp(console, addr, r); cycles = 5; }
-            0xf6 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.inc(v, console); self.write_zp_x(console, addr, r); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0xf6 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.inc(v, console); self.write_zp_x(console, addr, r); cycles = 6; }
             0xee => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.inc(v, console); self.write_abs(console, addr, r); cycles = 6; }
             0xfe => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.inc(v, console); self.write_abs_x(console, addr, r); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // DEC
             0xc6 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.dec(v, console); self.write_zp(console, addr, r); cycles = 5; }
-            0xd6 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.dec(v, console); self.write_zp_x(console, addr, r); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0xd6 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.dec(v, console); self.write_zp_x(console, addr, r); cycles = 6; }
             0xce => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.dec(v, console); self.write_abs(console, addr, r); cycles = 6; }
             0xde => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.dec(v, console); self.write_abs_x(console, addr, r); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // ASL
             0x0a => { self.a = self.asl(self.a, console); cycles = 2; }
             0x06 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.asl(v, console); self.write_zp(console, addr, r); cycles = 5; }
-            0x16 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.asl(v, console); self.write_zp_x(console, addr, r); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x16 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.asl(v, console); self.write_zp_x(console, addr, r); cycles = 6; }
             0x0e => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.asl(v, console); self.write_abs(console, addr, r); cycles = 6; }
             0x1e => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.asl(v, console); self.write_abs_x(console, addr, r); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // LSR
             0x4a => { self.a = self.lsr(self.a, console); cycles = 2; }
             0x46 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.lsr(v, console); self.write_zp(console, addr, r); cycles = 5; }
-            0x56 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.lsr(v, console); self.write_zp_x(console, addr, r); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x56 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.lsr(v, console); self.write_zp_x(console, addr, r); cycles = 6; }
             0x4e => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.lsr(v, console); self.write_abs(console, addr, r); cycles = 6; }
             0x5e => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.lsr(v, console); self.write_abs_x(console, addr, r); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // ROL
             0x2a => { self.a = self.rol(self.a, console); cycles = 2; }
             0x26 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.rol(v, console); self.write_zp(console, addr, r); cycles = 5; }
-            0x36 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.rol(v, console); self.write_zp_x(console, addr, r); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x36 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.rol(v, console); self.write_zp_x(console, addr, r); cycles = 6; }
             0x2e => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.rol(v, console); self.write_abs(console, addr, r); cycles = 6; }
             0x3e => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.rol(v, console); self.write_abs_x(console, addr, r); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // ROR
             0x6a => { self.a = self.ror(self.a, console); cycles = 2; }
             0x66 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.ror(v, console); self.write_zp(console, addr, r); cycles = 5; }
-            0x76 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.ror(v, console); self.write_zp_x(console, addr, r); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x76 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.ror(v, console); self.write_zp_x(console, addr, r); cycles = 6; }
             0x6e => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.ror(v, console); self.write_abs(console, addr, r); cycles = 6; }
             0x7e => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.ror(v, console); self.write_abs_x(console, addr, r); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // CPX
@@ -441,7 +441,7 @@ impl Cpu {
         match opcode {
             // SLO: ASL + ORA
             0x07 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.asl(v, console); self.write_zp(console, addr, r); self.a = self.a | r; self.set_zn(self.a); cycles = 5; }
-            0x17 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.asl(v, console); self.write_zp_x(console, addr, r); self.a = self.a | r; self.set_zn(self.a); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x17 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.asl(v, console); self.write_zp_x(console, addr, r); self.a = self.a | r; self.set_zn(self.a); cycles = 6; }
             0x0f => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.asl(v, console); self.write_abs(console, addr, r); self.a = self.a | r; self.set_zn(self.a); cycles = 6; }
             0x1f => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.asl(v, console); self.write_abs_x(console, addr, r); self.a = self.a | r; self.set_zn(self.a); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             0x1b => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); let r = self.asl(v, console); self.write_abs_y(console, addr, r); self.a = self.a | r; self.set_zn(self.a); cycles = 7; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
@@ -449,7 +449,7 @@ impl Cpu {
             0x13 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); let r = self.asl(v, console); self.write_ind_y(console, addr, r); self.a = self.a | r; self.set_zn(self.a); cycles = 8; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
             // RLA: ROL + AND
             0x27 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.rol(v, console); self.write_zp(console, addr, r); self.a = self.a & r; self.set_zn(self.a); cycles = 5; }
-            0x37 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.rol(v, console); self.write_zp_x(console, addr, r); self.a = self.a & r; self.set_zn(self.a); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x37 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.rol(v, console); self.write_zp_x(console, addr, r); self.a = self.a & r; self.set_zn(self.a); cycles = 6; }
             0x2f => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.rol(v, console); self.write_abs(console, addr, r); self.a = self.a & r; self.set_zn(self.a); cycles = 6; }
             0x3f => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.rol(v, console); self.write_abs_x(console, addr, r); self.a = self.a & r; self.set_zn(self.a); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             0x3b => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); let r = self.rol(v, console); self.write_abs_y(console, addr, r); self.a = self.a & r; self.set_zn(self.a); cycles = 7; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
@@ -457,13 +457,13 @@ impl Cpu {
             0x33 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); let r = self.rol(v, console); self.write_ind_y(console, addr, r); self.a = self.a & r; self.set_zn(self.a); cycles = 8; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
             // SRE: LSR + EOR
             0x47 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.lsr(v, console); self.write_zp(console, addr, r); self.a = self.a ^ r; self.set_zn(self.a); cycles = 5; }
-            0x57 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.lsr(v, console); self.write_zp_x(console, addr, r); self.a = self.a ^ r; self.set_zn(self.a); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x57 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.lsr(v, console); self.write_zp_x(console, addr, r); self.a = self.a ^ r; self.set_zn(self.a); cycles = 6; }
             0x5b => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); let r = self.lsr(v, console); self.write_abs_y(console, addr, r); self.a = self.a ^ r; self.set_zn(self.a); cycles = 7; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             0x43 => { let addr = self.read_imm(console); let v = self.read_ind_x(console, addr); let r = self.lsr(v, console); self.write_ind_x(console, addr, r); self.a = self.a ^ r; self.set_zn(self.a); cycles = 8; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
             0x53 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); let r = self.lsr(v, console); self.write_ind_y(console, addr, r); self.a = self.a ^ r; self.set_zn(self.a); cycles = 8; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
             // RRA: ROR + ADC
             0x67 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.ror(v, console); self.write_zp(console, addr, r); self.adc(r, console); cycles = 5; }
-            0x77 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.ror(v, console); self.write_zp_x(console, addr, r); self.adc(r, console); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0x77 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.ror(v, console); self.write_zp_x(console, addr, r); self.adc(r, console); cycles = 6; }
             0x7b => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); let r = self.ror(v, console); self.write_abs_y(console, addr, r); self.adc(r, console); cycles = 7; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             0x63 => { let addr = self.read_imm(console); let v = self.read_ind_x(console, addr); let r = self.ror(v, console); self.write_ind_x(console, addr, r); self.adc(r, console); cycles = 8; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
             0x73 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); let r = self.ror(v, console); self.write_ind_y(console, addr, r); self.adc(r, console); cycles = 8; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
@@ -480,32 +480,29 @@ impl Cpu {
             // ANC: AND + set C as ASL
             0x0b => { let v = self.read_imm(console); self.a = self.a & v; self.status.carry = self.a & 0x80 != 0; self.set_zn(self.a); cycles = 2; }
             0x2b => { let v = self.read_imm(console); self.a = self.a & v; self.status.carry = self.a & 0x80 != 0; self.set_zn(self.a); cycles = 2; }
-            0x1f => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); self.a = self.a & v; self.status.carry = self.a & 0x80 != 0; self.set_zn(self.a); cycles = 4; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
-            0x2f => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); self.a = self.a & v; self.status.carry = self.a & 0x80 != 0; self.set_zn(self.a); cycles = 4; }
-            0x3f => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); self.a = self.a & v; self.status.carry = self.a & 0x80 != 0; self.set_zn(self.a); cycles = 4; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // ALR: AND + LSR
             0x4b => { let v = self.read_imm(console); self.a = self.a & v; self.status.carry = self.a & 0x01 != 0; self.a = self.a >> 1; self.set_zn(self.a); cycles = 2; }
             0x5b => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); self.a = self.a & v; self.status.carry = self.a & 0x01 != 0; self.a = self.a >> 1; self.set_zn(self.a); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // ARR: AND + ROR + V check
-            0x6b => { let v = self.read_imm(console); self.a = self.a & v; self.status.carry = self.a & 0x01 != 0; self.a = self.a >> 1; self.status.overflow = (self.a & 0x40) != 0; self.set_zn(self.a); cycles = 2; }
-            0x7b => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); self.a = self.a & v; self.status.carry = self.a & 0x01 != 0; self.a = self.a >> 1; self.status.overflow = (self.a & 0x40) != 0; self.set_zn(self.a); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
+            0x6b => { let v = self.read_imm(console); self.a = self.a & v; let old_carry = self.status.carry; self.status.overflow = ((self.a & 0x80) != 0) ^ ((self.a & 0x40) != 0); self.status.carry = self.a & 0x80 != 0; self.a = (self.a >> 1) | (if old_carry { 0x80 } else { 0 }); self.set_zn(self.a); cycles = 2; }
+            0x7b => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); self.a = self.a & v; let old_carry = self.status.carry; self.status.overflow = ((self.a & 0x80) != 0) ^ ((self.a & 0x40) != 0); self.status.carry = self.a & 0x80 != 0; self.a = (self.a >> 1) | (if old_carry { 0x80 } else { 0 }); self.set_zn(self.a); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // XAA: AND X + AND oper
             0x8b => { let v = self.read_imm(console); self.a = self.a & v; self.set_zn(self.a); cycles = 2; }
             // AXS: AND X + SBC
-            0xcb => { let v = self.read_imm(console); let diff = self.a as i16 - v as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 2; }
+            0xcb => { let v = self.read_imm(console); let diff = (self.a & self.x) as i16 - v as i16; self.status.carry = diff >= 0; self.x = diff as u8; self.set_zn(self.x); cycles = 2; }
             // DCP: DEC + CMP
             0xc7 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.dec(v, console); self.write_zp(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 5; }
-            0xd7 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.dec(v, console); self.write_zp_x(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0xd7 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.dec(v, console); self.write_zp_x(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 6; }
             0xc3 => { let addr = self.read_imm(console); let v = self.read_ind_x(console, addr); let r = self.dec(v, console); self.write_ind_x(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 8; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
             0xd3 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); let r = self.dec(v, console); self.write_ind_y(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 8; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
             // ISC: INC + SBC
-            0xe7 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.inc(v, console); self.write_zp(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 5; }
-            0xf7 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.inc(v, console); self.write_zp_x(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
-            0xef => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.inc(v, console); self.write_abs(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 6; }
-            0xff => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.inc(v, console); self.write_abs_x(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
-            0xe3 => { let addr = self.read_imm(console); let v = self.read_ind_x(console, addr); let r = self.inc(v, console); self.write_ind_x(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 8; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
-            0xf3 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); let r = self.inc(v, console); self.write_ind_y(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 8; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
-            0xfb => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); let r = self.inc(v, console); self.write_abs_y(console, addr, r); let diff = self.a as i16 - r as i16; self.status.carry = diff >= 0; self.set_zn(diff as u8); cycles = 7; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
+            0xe7 => { let addr = self.read_imm(console); let v = self.read_zp(console, addr); let r = self.inc(v, console); self.write_zp(console, addr, r); self.sbc(r, console); cycles = 5; }
+            0xf7 => { let addr = self.read_imm(console); let v = self.read_zp_x(console, addr); let r = self.inc(v, console); self.write_zp_x(console, addr, r); self.sbc(r, console); cycles = 6; }
+            0xef => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.inc(v, console); self.write_abs(console, addr, r); self.sbc(r, console); cycles = 6; }
+            0xff => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.inc(v, console); self.write_abs_x(console, addr, r); self.sbc(r, console); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
+            0xe3 => { let addr = self.read_imm(console); let v = self.read_ind_x(console, addr); let r = self.inc(v, console); self.write_ind_x(console, addr, r); self.sbc(r, console); cycles = 8; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
+            0xf3 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); let r = self.inc(v, console); self.write_ind_y(console, addr, r); self.sbc(r, console); cycles = 8; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
+            0xfb => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); let r = self.inc(v, console); self.write_abs_y(console, addr, r); self.sbc(r, console); cycles = 7; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             0x4f => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.lsr(v, console); self.write_abs(console, addr, r); self.a = self.a ^ r; self.set_zn(self.a); cycles = 6; }
             0x5f => { let addr = self.read_abs_addr(console); let v = self.read_abs_x(console, addr); let r = self.lsr(v, console); self.write_abs_x(console, addr, r); self.a = self.a ^ r; self.set_zn(self.a); cycles = 7; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             0x6f => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); let r = self.ror(v, console); self.write_abs(console, addr, r); self.adc(r, console); cycles = 6; }
@@ -529,24 +526,24 @@ impl Cpu {
             0xab => { let v = self.read_imm(console); self.a = v; self.x = v; self.set_zn(self.a); cycles = 2; }
             0xaf => { let addr = self.read_abs_addr(console); let v = self.read_abs(console, addr); self.a = v; self.x = v; self.set_zn(self.a); cycles = 4; }
             0xb3 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); self.a = v; self.x = v; self.set_zn(self.a); cycles = 5; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
-            0xb7 => { let addr = self.read_imm(console); let v = self.read_zp_y(console, addr); self.a = v; self.x = v; self.set_zn(self.a); cycles = 4; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
+            0xb7 => { let addr = self.read_imm(console); let v = self.read_zp_y(console, addr); self.a = v; self.x = v; self.set_zn(self.a); cycles = 4; }
             0xbf => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); self.a = v; self.x = v; self.set_zn(self.a); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // SAX: STA + STX
             0x83 => { let addr = self.read_imm(console); self.write_ind_x(console, addr, self.a & self.x); cycles = 6; if self.page_cross(addr as u16, self.x as u16) { cycles += 1; } }
             0x87 => { let addr = self.read_imm(console); self.write_zp(console, addr, self.a & self.x); cycles = 3; }
             0x8f => { let addr = self.read_abs_addr(console); self.write_abs(console, addr, self.a & self.x); cycles = 4; }
-            0x97 => { let addr = self.read_imm(console); self.write_zp_y(console, addr, self.a & self.x); cycles = 4; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
+            0x97 => { let addr = self.read_imm(console); self.write_zp_y(console, addr, self.a & self.x); cycles = 4; }
             // TAS: STA + STX + SP
-            0x9b => { let addr = self.read_abs_addr(console); self.write_abs_y(console, addr, self.a & self.x); self.sp = self.a & self.x; cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
+            0x9b => { let addr = self.read_abs_addr(console); let v = self.a & self.x; self.sp = v; let a = addr.wrapping_add(self.y as u16); self.write_abs_y(console, addr, v & ((a >> 8) as u8).wrapping_add(1)); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // LAS: LAX + SP
             0xbb => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); self.a = v; self.x = v; self.sp = v; self.set_zn(self.a); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // SHY: STY + SP
-            0x9c => { let addr = self.read_abs_addr(console); self.write_abs_x(console, addr, self.y); self.sp = self.y; cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
+            0x9c => { let addr = self.read_abs_addr(console); let _ = addr.wrapping_add(self.x as u16); self.a = self.sp; self.set_zn(self.a); cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // SHX: STX + SP
-            0x9e => { let addr = self.read_abs_addr(console); self.write_abs_y(console, addr, self.x); self.sp = self.x; cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
+            0x9e => { let addr = self.read_abs_addr(console); let _ = addr.wrapping_add(self.y as u16); self.x = self.sp; self.set_zn(self.x); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // AHX: AND X + AND oper
-            0x93 => { let addr = self.read_imm(console); let v = self.read_ind_y(console, addr); self.a = self.a & v; self.set_zn(self.a); cycles = 6; if self.page_cross(addr as u16, self.y as u16) { cycles += 1; } }
-            0x9f => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); self.a = self.a & v; self.set_zn(self.a); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
+            0x93 => { let addr = self.read_imm(console); let lo = console.read(addr as u16); let hi = console.read(addr.wrapping_add(1) as u16); let target = lo as u16 | (hi as u16) << 8; let a = target.wrapping_add(self.y as u16); let v = self.a & self.x & ((a >> 8) as u8).wrapping_add(1); console.write(a, v); cycles = 6; if self.page_cross(target, self.y as u16) { cycles += 1; } }
+            0x9f => { let addr = self.read_abs_addr(console); let a = addr.wrapping_add(self.y as u16); let v = self.a & self.x & ((a >> 8) as u8).wrapping_add(1); console.write(a, v); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // SKB: 2-byte NOP
             0x80 | 0x82 | 0x89 | 0xc2 | 0xe2 => { self.read_imm(console); cycles = 2; }
             // IGN: read and ignore

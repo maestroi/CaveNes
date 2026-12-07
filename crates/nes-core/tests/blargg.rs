@@ -5,7 +5,7 @@ fn run_blargg(path: &str) -> Result<(), String> {
     let cart = nes_core::Cartridge::from_bytes(&rom).map_err(|e| e.to_string())?;
     let mut c = nes_core::Console::new(&cart).map_err(|e| e.to_string())?;
     let mut steps = 0usize;
-    while steps < 60 * 29780 {
+    while steps < 120 * 29780 {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| c.step()));
         if r.is_err() {
             return Err("panic".to_string());

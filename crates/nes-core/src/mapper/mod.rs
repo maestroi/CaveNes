@@ -207,6 +207,12 @@ impl Mm1 {
     }
     fn cpu_read(&mut self, addr: u16) -> u8 {
         if addr < 0x8000 {
+            if addr >= 0x6000 {
+                let offset = (addr - 0x6000) as usize;
+                if offset < self.prg_ram.len() {
+                    return self.prg_ram[offset];
+                }
+            }
             return 0;
         }
         let offset = (addr - 0x8000) as usize;
@@ -223,10 +229,12 @@ impl Mm1 {
         if idx < self.prg_rom.len() { self.prg_rom[idx] } else { 0 }
     }
     fn cpu_write(&mut self, addr: u16, val: u8) {
-        if addr >= 0x8000 {
-            let offset = (addr - 0x8000) as usize;
-            if offset < self.prg_ram.len() {
-                self.prg_ram[offset] = val;
+        if addr < 0x8000 {
+            if addr >= 0x6000 {
+                let offset = (addr - 0x6000) as usize;
+                if offset < self.prg_ram.len() {
+                    self.prg_ram[offset] = val;
+                }
             }
             return;
         }
