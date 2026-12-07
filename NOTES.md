@@ -8,3 +8,4 @@
 - 5b diagnosed 05-nmi_timing: NMI fires at scanline 241 dot 1 (status set + nmi_pending in ppu/mod.rs tick). Test expects NMI after instruction 4 at line 00 (actual: after instruction 2) — NMI fires ~2 instructions early, consistent with firing one PPU clock too early (dot 1 vs expected dot 2). No code change yet (5c).
 - [openloop] attempt 1 on "5c. Fix the PPU clock/dot accounting so NMI fires at the correct dot." failed: session failed or timed out
 - 5c.1 traced ppu/mod.rs tick(): dot increments then `dot == 1 && scanline == 241` sets VBL flag + nmi_pending — NMI fires at dot 1, one dot early vs expected dot 2. No code change (diagnosis only).
+- 5c.2: VBL flag set at scanline 241 dot 1 (unchanged); nmi_pending moved to dot 2. verify.sh green; ratchet 01-04 pass. 05-nmi_timing still fails (NMI ~1-2 instr early) — needs clock-accuracy work (5b/5c.3+), not this increment.
