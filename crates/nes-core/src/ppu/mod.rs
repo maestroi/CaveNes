@@ -65,7 +65,13 @@ impl Ppu {
 
     pub fn write(&mut self, addr: u16, val: u8) {
         match addr & 0x0007 {
-            0x0 => { self.ctrl = val; }
+            0x0 => {
+                let was_enabled = self.ctrl & 0x80 != 0;
+                self.ctrl = val;
+                if val & 0x80 != 0 && !was_enabled && self.status & 0x80 != 0 {
+                    self.nmi_pending = true;
+                }
+            }
             0x1 => { self.mask = val; }
             0x2 => {}
             0x3 => { self.oam_addr = val; }

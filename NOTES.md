@@ -1,3 +1,4 @@
 - [openloop] attempt 1 on "2. PPU vbl/NMI failures (test-roms/ppu_vbl_nmi): 01-vbl_basics (#5 $2002 mirror), 02-vbl_set_time (#1), 04-nmi_control (#3), 05-nmi_timing (#1), 06-suppression (#1), 07-nmi_on_timing (#1), 08-nmi_off_timing (#1), 09-even_odd_frames (#3), 10-even_odd_timing (#2). Fix $2002 mirror + NMI timing; 03-vbl_clear_time already passes." failed: session failed or timed out
 - 01-vbl_basics already passed (mirror fix in 0446a96); added it to ratchet PASSING to lock it in. No code change needed.
 - 02-vbl_set_time already passed (no code change needed); locked into ratchet PASSING. Remaining failures: 04-nmi_control, 05-nmi_timing, 06-suppression, 07/08-nmi timing, 09/10-even_odd.
+- 04-nmi_control fixed: NMI fires immediately when ctrl bit 7 is enabled while VBL flag set (transition only, not on re-write). Added to ratchet PASSING.
