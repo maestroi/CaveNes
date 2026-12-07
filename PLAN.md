@@ -37,7 +37,8 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [ ] 23. CPU: fix ind_y (09-ind_y, F3 ISC (z),Y).
 - [ ] 24. CPU: fix zp_xy timeout (05-zp_xy).
 - [ ] 25. CPU: fix abs_xy timeout (07-abs_xy).
-- [ ] 26. cpu_timing_test: screen-only ROM, no $6000 status — add a screen-based check or document deferral.
+- [ ] 26a. Diagnose cpu_timing_test: decide screen-based check vs document deferral.
+- [ ] 26b. Implement the chosen approach (screen-based check or deferral note).
 - [ ] 27a. Desktop: verify mario.nes renders a real game (screenshot/manual check).
 - [ ] 27b. Desktop: update COMPATIBILITY.md with real results.
 
