@@ -49,7 +49,7 @@ impl Ppu {
                 if self.scanline == 241 && self.dot == 1 {
                     self.nmi_pending = false;
                     self.status &= !0x80;
-                    return 0;
+                    return v & !0x80;
                 }
                 self.status &= !0x80;
                 v
