@@ -17,7 +17,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 6b.1. $2002 read at dot 1: return status with flag cleared (not 0); keep clearing status.
 - [x] 6b.2. Track dot-1 suppression so dot-2 NMI does not fire when the flag was suppressed by a read at dot 1.
 - [x] 6b.3. Verify 06-suppression passes via ./scripts/check.sh (no ratchet change yet).
-- [ ] 6c. Verify 06-suppression passes via ./scripts/check.sh and lock into ratchet PASSING.
+- [x] 6c. Verify 06-suppression passes via ./scripts/check.sh and lock into ratchet PASSING.
 - [ ] 7. PPU: fix NMI on timing (07-nmi_on_timing).
 - [ ] 8. PPU: fix NMI off timing (08-nmi_off_timing).
 - [ ] 9. PPU: fix even/odd frames (09-even_odd_frames).
