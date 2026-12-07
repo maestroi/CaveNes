@@ -538,9 +538,9 @@ impl Cpu {
             // LAS: LAX + SP
             0xbb => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); self.a = v; self.x = v; self.sp = v; self.set_zn(self.a); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // SHY: STY + SP
-            0x9c => { let addr = self.read_abs_addr(console); let _ = addr.wrapping_add(self.x as u16); self.a = self.sp; self.set_zn(self.a); cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
+            0x9c => { let addr = self.read_abs_addr(console); let a = addr.wrapping_add(self.x as u16); self.write_abs_x(console, addr, self.y & ((a >> 8) as u8).wrapping_add(1)); cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // SHX: STX + SP
-            0x9e => { let addr = self.read_abs_addr(console); let _ = addr.wrapping_add(self.y as u16); self.x = self.sp; self.set_zn(self.x); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
+            0x9e => { let addr = self.read_abs_addr(console); let a = addr.wrapping_add(self.y as u16); self.write_abs_y(console, addr, self.x & ((a >> 8) as u8).wrapping_add(1)); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // AHX: AND X + AND oper
             0x93 => { let addr = self.read_imm(console); let lo = console.read(addr as u16); let hi = console.read(addr.wrapping_add(1) as u16); let target = lo as u16 | (hi as u16) << 8; let a = target.wrapping_add(self.y as u16); let v = self.a & self.x & ((a >> 8) as u8).wrapping_add(1); console.write(a, v); cycles = 6; if self.page_cross(target, self.y as u16) { cycles += 1; } }
             0x9f => { let addr = self.read_abs_addr(console); let a = addr.wrapping_add(self.y as u16); let v = self.a & self.x & ((a >> 8) as u8).wrapping_add(1); console.write(a, v); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }

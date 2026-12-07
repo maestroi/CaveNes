@@ -1,4 +1,4 @@
-const NESTEST_BASELINE: usize = 36;
+const NESTEST_BASELINE: usize = 8991;
 
 #[test]
 fn nestest_cpu_log() {
