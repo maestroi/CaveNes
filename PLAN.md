@@ -5,7 +5,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 
 - [x] 1. Desktop render fix: framebuffer stores palette indices (0-31); main.rs reads `palette[(idx*2).min(31)]` — wrong. Use `palette[idx] & 0x0f`. Verify mario.nes renders.
 - [x] 2. PPU: fix $2002 mirror (01-vbl_basics).
-- [ ] 3. PPU: fix vbl set time (02-vbl_set_time).
+- [x] 3. PPU: fix vbl set time (02-vbl_set_time).
 - [ ] 4. PPU: fix NMI control (04-nmi_control).
 - [ ] 5. PPU: fix NMI timing (05-nmi_timing).
 - [ ] 6. PPU: fix NMI suppression (06-suppression).
