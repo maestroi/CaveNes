@@ -34,6 +34,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [ ] 24. CPU: fix zp_xy timeout (05-zp_xy).
 - [ ] 25. CPU: fix abs_xy timeout (07-abs_xy).
 - [ ] 26. cpu_timing_test: screen-only ROM, no $6000 status — add a screen-based check or document deferral.
-- [ ] 27. Desktop: verify mario.nes renders a real game (screenshot/manual check), update COMPATIBILITY.md with real results.
+- [ ] 27a. Desktop: verify mario.nes renders a real game (screenshot/manual check).
+- [ ] 27b. Desktop: update COMPATIBILITY.md with real results.
 
 Rules: one increment per session. If tests fail, stop and report — do not paper over.
