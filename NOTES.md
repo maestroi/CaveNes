@@ -2,3 +2,4 @@
 - 01-vbl_basics already passed (mirror fix in 0446a96); added it to ratchet PASSING to lock it in. No code change needed.
 - 02-vbl_set_time already passed (no code change needed); locked into ratchet PASSING. Remaining failures: 04-nmi_control, 05-nmi_timing, 06-suppression, 07/08-nmi timing, 09/10-even_odd.
 - 04-nmi_control fixed: NMI fires immediately when ctrl bit 7 is enabled while VBL flag set (transition only, not on re-write). Added to ratchet PASSING.
+- [openloop] attempt 1 on "5. PPU: fix NMI timing (05-nmi_timing)." failed: session failed or timed out
