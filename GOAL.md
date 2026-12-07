@@ -1,9 +1,9 @@
 # Goal
-A fully working, hardware-accurate NES emulator in Rust that passes the hardware test ROMs and can play mario.nes.
+A fully working, hardware-accurate NES emulator in Rust, built entirely by the caveling local model, that passes the hardware test ROMs and can play mario.nes.
 
 ## Success looks like
 - `./scripts/check.sh` (or `cargo test --workspace`) green: CPU/PPU/APU hardware test ROMs pass.
-- mario.nes renders and is playable from the terminal/desktop frontend.
+- mario.nes (from roms/) renders and is playable from the terminal frontend, including over an SSH session, and from the desktop frontend.
 - COMPATIBILITY.md reflects real, verified results.
 
 ## Non-goals
