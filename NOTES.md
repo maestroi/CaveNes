@@ -7,3 +7,4 @@
 - [openloop] attempt 1 on "5b. Fix NMI timing so 05-nmi_timing passes (one PPU clock accuracy)." failed: session failed or timed out
 - 5b diagnosed 05-nmi_timing: NMI fires at scanline 241 dot 1 (status set + nmi_pending in ppu/mod.rs tick). Test expects NMI after instruction 4 at line 00 (actual: after instruction 2) — NMI fires ~2 instructions early, consistent with firing one PPU clock too early (dot 1 vs expected dot 2). No code change yet (5c).
 - [openloop] attempt 1 on "5c. Fix the PPU clock/dot accounting so NMI fires at the correct dot." failed: session failed or timed out
+- 5c.1 traced ppu/mod.rs tick(): dot increments then `dot == 1 && scanline == 241` sets VBL flag + nmi_pending — NMI fires at dot 1, one dot early vs expected dot 2. No code change (diagnosis only).
