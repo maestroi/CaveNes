@@ -10,3 +10,4 @@
 - 5c.1 traced ppu/mod.rs tick(): dot increments then `dot == 1 && scanline == 241` sets VBL flag + nmi_pending — NMI fires at dot 1, one dot early vs expected dot 2. No code change (diagnosis only).
 - 5c.2: VBL flag set at scanline 241 dot 1 (unchanged); nmi_pending moved to dot 2. verify.sh green; ratchet 01-04 pass. 05-nmi_timing still fails (NMI ~1-2 instr early) — needs clock-accuracy work (5b/5c.3+), not this increment.
 - [openloop] attempt 1 on "6. PPU: fix NMI suppression (06-suppression)." failed: session failed or timed out (increment likely too big):
+- [openloop] attempt 2 on "6. PPU: fix NMI suppression (06-suppression)." failed: session failed or timed out (increment likely too big): aborted after 3 context compactions
