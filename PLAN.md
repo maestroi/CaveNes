@@ -4,10 +4,31 @@ Goal: all hardware test ROMs pass AND desktop renders a real game.
 One increment per session. Verify with `./scripts/check.sh` (prints only failures). Commit if green.
 
 - [x] 1. Desktop render fix: framebuffer stores palette indices (0-31); main.rs reads `palette[(idx*2).min(31)]` — wrong. Use `palette[idx] & 0x0f`. Verify mario.nes renders.
-- [ ] 2. PPU vbl/NMI failures (test-roms/ppu_vbl_nmi): 01-vbl_basics (#5 $2002 mirror), 02-vbl_set_time (#1), 04-nmi_control (#3), 05-nmi_timing (#1), 06-suppression (#1), 07-nmi_on_timing (#1), 08-nmi_off_timing (#1), 09-even_odd_frames (#3), 10-even_odd_timing (#2). Fix $2002 mirror + NMI timing; 03-vbl_clear_time already passes.
-- [ ] 3. APU failures (test-roms/apu_test): 1-len_ctr (#3), 2-len_table (#1), 3-irq_flag (#4), 4-jitter (#3), 5-len_timing (#3), 6-irq_flag_timing (#3), 7-dmc_basics (#2), 8-dmc_rates (timeout). Fix length counter, IRQ flag, DMC.
-- [ ] 4. CPU blargg failures (test-roms/instr_test-v5): 03-immediate (6B ARR #n), 04-zero_page (E7 ISC z), 06-absolute (EF ISC abs), 08-ind_x (E3 ISC (z,X)), 09-ind_y (F3 ISC (z),Y), 05-zp_xy/07-abs_xy timeouts.
-- [ ] 5. cpu_timing_test: screen-only ROM, no $6000 status — add a screen-based check or document deferral.
-- [ ] 6. Desktop: verify mario.nes renders a real game (screenshot/manual check), update COMPATIBILITY.md with real results.
+- [ ] 2. PPU: fix $2002 mirror (01-vbl_basics).
+- [ ] 3. PPU: fix vbl set time (02-vbl_set_time).
+- [ ] 4. PPU: fix NMI control (04-nmi_control).
+- [ ] 5. PPU: fix NMI timing (05-nmi_timing).
+- [ ] 6. PPU: fix NMI suppression (06-suppression).
+- [ ] 7. PPU: fix NMI on timing (07-nmi_on_timing).
+- [ ] 8. PPU: fix NMI off timing (08-nmi_off_timing).
+- [ ] 9. PPU: fix even/odd frames (09-even_odd_frames).
+- [ ] 10. PPU: fix even/odd timing (10-even_odd_timing).
+- [ ] 11. APU: fix length counter (1-len_ctr).
+- [ ] 12. APU: fix length table (2-len_table).
+- [ ] 13. APU: fix IRQ flag (3-irq_flag).
+- [ ] 14. APU: fix jitter (4-jitter).
+- [ ] 15. APU: fix length timing (5-len_timing).
+- [ ] 16. APU: fix IRQ flag timing (6-irq_flag_timing).
+- [ ] 17. APU: fix DMC basics (7-dmc_basics).
+- [ ] 18. APU: fix DMC rates (8-dmc_rates, timeout).
+- [ ] 19. CPU: fix immediate (03-immediate, 6B ARR #n).
+- [ ] 20. CPU: fix zero page (04-zero_page, E7 ISC z).
+- [ ] 21. CPU: fix absolute (06-absolute, EF ISC abs).
+- [ ] 22. CPU: fix ind_x (08-ind_x, E3 ISC (z,X)).
+- [ ] 23. CPU: fix ind_y (09-ind_y, F3 ISC (z),Y).
+- [ ] 24. CPU: fix zp_xy timeout (05-zp_xy).
+- [ ] 25. CPU: fix abs_xy timeout (07-abs_xy).
+- [ ] 26. cpu_timing_test: screen-only ROM, no $6000 status — add a screen-based check or document deferral.
+- [ ] 27. Desktop: verify mario.nes renders a real game (screenshot/manual check), update COMPATIBILITY.md with real results.
 
 Rules: one increment per session. If tests fail, stop and report — do not paper over.
