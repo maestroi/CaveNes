@@ -78,7 +78,7 @@ fn main() {
         // Build RGB24 buffer from framebuffer + palette.
         let mut buf = vec![0u8; 256 * 240 * 3];
         for (i, &idx) in console.ppu.framebuffer.iter().enumerate() {
-            let pal_byte = console.palette[((idx as usize) * 2).min(31)];
+            let pal_byte = console.palette[idx as usize];
             let color_idx = (pal_byte & 0x0f) as usize;
             let (r, g, b) = PALETTE[color_idx.min(63)];
             buf[i * 3] = r;
