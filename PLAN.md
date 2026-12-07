@@ -9,7 +9,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 5. Fix nestest mismatch
 - [x] 6. APU output wiring (or defer with note)
 - [x] 7. Mapper IRQ wiring verification (Mm1/Mm3)
-- [ ] 8. Hardware test ROMs: CPU/PPU/APU
+- [x] 8. Hardware test ROMs: CPU/PPU/APU
 - [ ] 9. Desktop frontend
 
 Rules: one increment per session. If tests fail, stop and report — do not paper over.
