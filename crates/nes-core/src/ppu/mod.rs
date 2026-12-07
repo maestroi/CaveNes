@@ -15,6 +15,7 @@ pub struct Ppu {
     pub oam_addr: u8,
     pub framebuffer: Vec<u8>, // 256*240, palette indices
     pub nmi_pending: bool,
+    pub even_frame: bool,
 }
 
 impl Ppu {
@@ -25,6 +26,7 @@ impl Ppu {
             oam: vec![0u8; 256], oam_addr: 0,
             framebuffer: vec![0u8; 256 * 240],
             nmi_pending: false,
+            even_frame: true,
         }
     }
 
@@ -34,6 +36,7 @@ impl Ppu {
         self.oam = vec![0u8; 256]; self.oam_addr = 0;
         self.framebuffer = vec![0u8; 256 * 240];
         self.nmi_pending = false;
+        self.even_frame = true;
     }
 
     pub fn nmi_line(&self) -> bool { self.nmi_pending }
@@ -42,7 +45,13 @@ impl Ppu {
         match addr & 0x0007 {
             0x2 => {
                 let v = self.status;
-                self.status &= !0x80; // clear vblank flag on read
+                // Reading $2002 at the exact set dot suppresses the flag set
+                if self.scanline == 241 && self.dot == 1 {
+                    self.nmi_pending = false;
+                    self.status &= !0x80;
+                    return 0;
+                }
+                self.status &= !0x80;
                 v
             }
             0x7 => 0, // handled by console (needs mapper CHR access)
@@ -56,23 +65,23 @@ impl Ppu {
 
     pub fn write(&mut self, addr: u16, val: u8) {
         match addr & 0x0007 {
-            0x2000 => { self.ctrl = val; }
-            0x2001 => { self.mask = val; }
-            0x2002 => {}
-            0x2003 => { self.oam_addr = val; }
-            0x2004 => {
+            0x0 => { self.ctrl = val; }
+            0x1 => { self.mask = val; }
+            0x2 => {}
+            0x3 => { self.oam_addr = val; }
+            0x4 => {
                 if self.oam_addr < 0xff {
                     self.oam[self.oam_addr as usize] = val;
                     self.oam_addr = self.oam_addr.wrapping_add(1);
                 }
             }
-            0x2005 => {
+            0x5 => {
                 self.addr = (self.addr & 0x7f00) | ((val as u16) << 8);
             }
-            0x2006 => {
+            0x6 => {
                 self.addr = (self.addr & 0x00ff) | ((val as u16) << 8);
             }
-            0x2007 => {} // handled by console
+            0x7 => {} // handled by console
             _ => {}
         }
     }
@@ -80,21 +89,24 @@ impl Ppu {
     pub fn tick(&mut self) {
         self.cycles += 1;
         self.dot += 1;
-        if self.dot >= 341 {
+        if self.dot == 1 && self.scanline == 241 {
+            // VBL flag set at scanline 241 dot 1
+            self.status |= 0x80;
+            if self.ctrl & 0x80 != 0 {
+                self.nmi_pending = true;
+            }
+        }
+        let max_dot = if !self.even_frame && self.mask & 0x08 != 0 { 340 } else { 341 };
+        if self.dot >= max_dot {
             self.dot = 0;
             self.scanline += 1;
-            if self.scanline == 241 {
-                self.status |= 0x80; // vblank
-                if self.ctrl & 0x80 != 0 {
-                    self.nmi_pending = true;
-                }
-            }
-            if self.scanline == 261 {
-                self.status &= !0x80;
-            }
             if self.scanline >= 262 {
                 self.scanline = 0;
+                self.even_frame = !self.even_frame;
             }
+        }
+        if self.dot == 2 && self.scanline == 261 {
+            self.status &= !0x80;
         }
     }
 

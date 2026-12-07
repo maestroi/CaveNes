@@ -49,8 +49,8 @@ impl Console {
         match addr {
             0x0000..=0x1fff => self.ram[(addr & 0x07ff) as usize],
             0x2000..=0x3fff => {
-                if addr < 0x2008 {
-                    if addr & 0x0007 == 0x2007 {
+                if addr < 0x3000 && (addr & 0x0007) < 8 {
+                    if addr & 0x0007 == 0x07 {
                         let v = self.mapper.ppu_read(self.ppu.addr);
                         self.ppu.advance_addr();
                         v
@@ -76,8 +76,8 @@ impl Console {
         match addr {
             0x0000..=0x1fff => self.ram[(addr & 0x07ff) as usize] = val,
             0x2000..=0x3fff => {
-                if addr < 0x2008 {
-                    if addr & 0x0007 == 0x2007 {
+                if addr < 0x3000 && (addr & 0x0007) < 8 {
+                    if addr & 0x0007 == 0x07 {
                         self.mapper.ppu_write(self.ppu.addr, val);
                         self.ppu.advance_addr();
                     } else {
