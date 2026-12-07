@@ -98,6 +98,8 @@ impl Ppu {
         if self.dot == 1 && self.scanline == 241 {
             // VBL flag set at scanline 241 dot 1
             self.status |= 0x80;
+        }
+        if self.dot == 2 && self.scanline == 241 {
             if self.ctrl & 0x80 != 0 {
                 self.nmi_pending = true;
             }
