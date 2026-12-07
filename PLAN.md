@@ -7,7 +7,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 3. Fix it; verify blargg passes
 - [x] 4. nestest: investigate 36/8991 mismatch
 - [x] 5. Fix nestest mismatch
-- [ ] 6. APU output wiring (or defer with note)
+- [x] 6. APU output wiring (or defer with note)
 - [ ] 7. Mapper IRQ wiring verification (Mm1/Mm3)
 - [ ] 8. Hardware test ROMs: CPU/PPU/APU
 - [ ] 9. Desktop frontend
