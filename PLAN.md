@@ -3,7 +3,7 @@
 One increment per session. Verify with `./scripts/check.sh` (prints only failures). Commit if green.
 
 - [x] 1. Reproduce blargg instr_test-v5 failure (run test, capture pc oscillation)
-- [ ] 2. Diagnose the stuck loop (find opcode/state)
+- [x] 2. Diagnose the stuck loop (find opcode/state)
 - [ ] 3. Fix it; verify blargg passes
 - [ ] 4. nestest: investigate 36/8991 mismatch
 - [ ] 5. Fix nestest mismatch
