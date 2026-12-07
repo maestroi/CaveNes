@@ -14,3 +14,4 @@
 - 6a diagnosed 06-suppression: expected "00 - N / 01 - N / 02 - N / 03 - N / 04 - - / 05 V - / 06 V - / 07 V N / 08 V N / 09 V N"; actual "00 - N / 01 - N / 02 - N / 03 - N / 04 - N / 05 V N / 06 V N / 07 V N / 08 V N / 09 V N". Lines 04-06: NMI fires when it should be suppressed (flag read back set but no NMI). No code change yet (6b).
 - [openloop] attempt 1 on "6b. Fix the $2002-read suppression logic (flag set at dot 1 suppressed by read at dot 1)." failed: session failed or timed out (increment likely too big):
 - [openloop] attempt 2 on "6b. Fix the $2002-read suppression logic (flag set at dot 1 suppressed by read at dot 1)." failed: session failed or timed out (increment likely too big): output-limit: Response still truncated after two output token limit continuations
+- 6b.1: $2002 read at dot 1 now returns status with VBL flag cleared (was 0); status still cleared. verify.sh green.
