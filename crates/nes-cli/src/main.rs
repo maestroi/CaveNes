@@ -10,6 +10,9 @@ struct Cli {
     /// Number of frames to run
     #[arg(short, long, default_value_t = 1)]
     frames: u32,
+    /// Write APU output as a 16-bit PCM WAV (one sample per CPU cycle)
+    #[arg(long)]
+    wav: Option<String>,
 }
 
 fn main() {
@@ -17,8 +20,40 @@ fn main() {
     let data = std::fs::read(&cli.rom).expect("failed to read ROM");
     let cart = nes_core::Cartridge::from_bytes(&data).expect("failed to parse ROM");
     let mut console = nes_core::Console::new(&cart).expect("failed to create console");
+    let mut samples: Vec<i16> = Vec::new();
     for _ in 0..cli.frames {
-        console.run(29780);
+        for _ in 0..29780 {
+            console.step();
+            if cli.wav.is_some() {
+                let s = console.apu.output_sample().clamp(-1.0, 1.0);
+                samples.push((s * 32767.0) as i16);
+            }
+        }
+    }
+    if let Some(path) = cli.wav {
+        write_wav(&path, &samples, 1_789_773);
     }
     println!("ran {} frame(s), cpu cycles = {}", cli.frames, console.cpu.cycles);
+}
+
+fn write_wav(path: &str, samples: &[i16], sample_rate: u32) {
+    let data_len = (samples.len() * 2) as u32;
+    let mut out = Vec::with_capacity(44 + data_len as usize);
+    out.extend_from_slice(b"RIFF");
+    out.extend_from_slice(&(36 + data_len).to_le_bytes());
+    out.extend_from_slice(b"WAVE");
+    out.extend_from_slice(b"fmt ");
+    out.extend_from_slice(&16u32.to_le_bytes());
+    out.extend_from_slice(&1u16.to_le_bytes()); // PCM
+    out.extend_from_slice(&1u16.to_le_bytes()); // mono
+    out.extend_from_slice(&sample_rate.to_le_bytes());
+    out.extend_from_slice(&(sample_rate * 2).to_le_bytes()); // byte rate
+    out.extend_from_slice(&2u16.to_le_bytes()); // block align
+    out.extend_from_slice(&16u16.to_le_bytes()); // bits
+    out.extend_from_slice(b"data");
+    out.extend_from_slice(&data_len.to_le_bytes());
+    for s in samples {
+        out.extend_from_slice(&s.to_le_bytes());
+    }
+    std::fs::write(path, out).expect("failed to write WAV");
 }
