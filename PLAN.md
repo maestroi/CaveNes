@@ -9,7 +9,8 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 4. PPU: fix NMI control (04-nmi_control).
 - [x] 5a. Diagnose 05-nmi_timing: run the test, record the exact failing instruction/clock.
 - [x] 5b. Diagnose 05-nmi_timing: pin down the exact dot/scanline where NMI fires vs expected (one PPU clock).
-- [ ] 5c. Fix the PPU clock/dot accounting so NMI fires at the correct dot.
+- [ ] 5c.1. Trace ppu/mod.rs tick(): confirm NMI fires one dot early (dot 1 vs expected dot 2).
+- [ ] 5c.2. Fix the dot/scanline increment order so VBL/NMI set at the correct dot.
 - [ ] 5d. Verify 05-nmi_timing passes via ./scripts/check.sh.
 - [ ] 5e. Lock 05-nmi_timing into ratchet PASSING.
 - [ ] 6. PPU: fix NMI suppression (06-suppression).
