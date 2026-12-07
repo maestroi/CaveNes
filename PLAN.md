@@ -13,7 +13,9 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 5c.2. Fix the dot/scanline increment order so VBL/NMI set at the correct dot.
 - [x] 5d. Verify 05-nmi_timing passes via ./scripts/check.sh.
 - [x] 5e. Lock 05-nmi_timing into ratchet PASSING.
-- [ ] 6. PPU: fix NMI suppression (06-suppression).
+- [ ] 6a. Diagnose 06-suppression: run the test, record the exact failing instruction/clock.
+- [ ] 6b. Fix the $2002-read suppression logic (flag set at dot 1 suppressed by read at dot 1).
+- [ ] 6c. Verify 06-suppression passes via ./scripts/check.sh and lock into ratchet PASSING.
 - [ ] 7. PPU: fix NMI on timing (07-nmi_on_timing).
 - [ ] 8. PPU: fix NMI off timing (08-nmi_off_timing).
 - [ ] 9. PPU: fix even/odd frames (09-even_odd_frames).
