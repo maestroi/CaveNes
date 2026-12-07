@@ -4,3 +4,4 @@
 - 04-nmi_control fixed: NMI fires immediately when ctrl bit 7 is enabled while VBL flag set (transition only, not on re-write). Added to ratchet PASSING.
 - [openloop] attempt 1 on "5. PPU: fix NMI timing (05-nmi_timing)." failed: session failed or timed out
 - 5a diagnosed 05-nmi_timing: NMI fires too early. Expected "00 4,01 4,02 4,03 3,04 3,05 3,06 3,07 3,08 3,09 2"; actual "00 2,01 2,02 2,03 2,04 2,05 2,06 1,07 1,08 1,09 1" (2 instr early lines 00-05, 1 early 06-09). PPU sets nmi_pending at scanline 241 dot 1 (ppu/mod.rs tick); no clock-accuracy fix yet (5b).
+- [openloop] attempt 1 on "5b. Fix NMI timing so 05-nmi_timing passes (one PPU clock accuracy)." failed: session failed or timed out
