@@ -15,3 +15,4 @@
 - [openloop] attempt 1 on "6b. Fix the $2002-read suppression logic (flag set at dot 1 suppressed by read at dot 1)." failed: session failed or timed out (increment likely too big):
 - [openloop] attempt 2 on "6b. Fix the $2002-read suppression logic (flag set at dot 1 suppressed by read at dot 1)." failed: session failed or timed out (increment likely too big): output-limit: Response still truncated after two output token limit continuations
 - 6b.1: $2002 read at dot 1 now returns status with VBL flag cleared (was 0); status still cleared. verify.sh green.
+- 6b.2: added vbl_suppressed flag; read at dot 1 sets it, dot-2 NMI skipped when set; reset at dot-1 flag set. verify.sh green. 06-suppression still fails (lines 05-06 still NMI) — expected, 6b.3 verifies.
