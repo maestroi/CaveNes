@@ -16,6 +16,7 @@ pub struct Ppu {
     pub framebuffer: Vec<u8>, // 256*240, palette indices
     pub nmi_pending: bool,
     pub even_frame: bool,
+    pub vbl_suppressed: bool,
 }
 
 impl Ppu {
@@ -27,6 +28,7 @@ impl Ppu {
             framebuffer: vec![0u8; 256 * 240],
             nmi_pending: false,
             even_frame: true,
+            vbl_suppressed: false,
         }
     }
 
@@ -37,6 +39,7 @@ impl Ppu {
         self.framebuffer = vec![0u8; 256 * 240];
         self.nmi_pending = false;
         self.even_frame = true;
+        self.vbl_suppressed = false;
     }
 
     pub fn nmi_line(&self) -> bool { self.nmi_pending }
@@ -48,6 +51,7 @@ impl Ppu {
                 // Reading $2002 at the exact set dot suppresses the flag set
                 if self.scanline == 241 && self.dot == 1 {
                     self.nmi_pending = false;
+                    self.vbl_suppressed = true;
                     self.status &= !0x80;
                     return v & !0x80;
                 }
@@ -98,9 +102,10 @@ impl Ppu {
         if self.dot == 1 && self.scanline == 241 {
             // VBL flag set at scanline 241 dot 1
             self.status |= 0x80;
+            self.vbl_suppressed = false;
         }
         if self.dot == 2 && self.scanline == 241 {
-            if self.ctrl & 0x80 != 0 {
+            if self.ctrl & 0x80 != 0 && !self.vbl_suppressed {
                 self.nmi_pending = true;
             }
         }
