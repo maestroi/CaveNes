@@ -149,10 +149,11 @@ impl Console {
     }
 
     pub fn render_sprites(&mut self) {
-        if self.ppu.mask & 0x10 == 0 {
+        if self.ppu.mask & 0x02 == 0 {
             return;
         }
-        let sprite_size = if self.ppu.ctrl & 0x20 != 0 { 16 } else { 8 };
+        let sprite_size = if self.ppu.ctrl & 0x04 != 0 { 16 } else { 8 };
+        let sprites_in_front = self.ppu.ctrl & 0x20 != 0;
         for i in 0..64 {
             let base = i * 4;
             let y = self.ppu.oam[base] as i16;
@@ -180,6 +181,8 @@ impl Console {
                     let bit = 7 - (pixel_idx % 4);
                     let pixel = ((lo >> bit) & 1) | ((hi >> bit) & 1) << 1;
                     if pixel == 0 { continue; }
+                    let bg = self.ppu.framebuffer[(scanline * 256 + sx) as usize];
+                    if !sprites_in_front && bg != 0 { continue; }
                     let palette_idx = 4 + palette * 4 + pixel;
                     self.ppu.framebuffer[(scanline * 256 + sx) as usize] = palette_idx;
                 }
