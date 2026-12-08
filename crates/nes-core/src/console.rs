@@ -121,12 +121,16 @@ impl Console {
         if self.ppu.mask & 0x08 == 0 {
             return;
         }
-        let nametable_base = if self.ppu.ctrl & 0x01 != 0 { 0x1000 } else { 0x0000 };
+        let nametable_base = (self.ppu.ctrl & 0x03) as u16 * 0x1000;
+        let scroll_x = self.ppu.scroll & 0x1f;
+        let scroll_y = (self.ppu.scroll >> 8) & 0x1f;
         for scanline in 0..240u16 {
-            let tile_row = scanline / 8;
-            let tile_row_in_tile = scanline % 8;
+            let eff_y = scanline + scroll_y;
+            let tile_row = eff_y / 8;
+            let tile_row_in_tile = eff_y % 8;
             for x in 0..256u16 {
-                let tile_col = x / 8;
+                let eff_x = x + scroll_x;
+                let tile_col = eff_x / 8;
                 let tile_idx = self.nametables[(nametable_base + tile_row * 32 + tile_col) as usize] as u16;
                 let tile_addr = tile_idx * 16 + tile_row_in_tile * 2;
                 let lo = self.mapper.ppu_read(tile_addr);
