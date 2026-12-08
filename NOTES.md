@@ -56,3 +56,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P4a.3: added Ppu.scroll (u16), set alongside addr in the $2005/$2006 write branch (high byte on first write, low on second). addr unchanged (still used for $2007). Verified via ./verify.sh.
 - P4a.4: render_background now uses ppu.scroll (x=scroll&0x1f, y=(scroll>>8)&0x1f) and nametable_base = (ctrl&0x03)*0x1000. Pixel bit logic (x%4) unchanged. Verified via ./verify.sh.
 - P4b: render_background now wraps eff_x/eff_y (%256/%240) and indexes nametables via nametable_index (cartridge mirroring) instead of raw base+offset. Verified via ./verify.sh.
+- P4c: added tests/ppu_scroll.rs — draws known tile 0/2 at scroll x=8,y=8 via $2005/$2006 writes; asserts framebuffer pixels and that scroll=0 differs. Verified via ./verify.sh.

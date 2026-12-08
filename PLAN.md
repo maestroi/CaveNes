@@ -15,7 +15,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P4a.3. ppu/mod.rs: store the scroll position from the $2005/$2006 writes (addr). One function.
 - [x] P4a.4. console.rs render_background: use the stored scroll position and the $2000 nametable bits (ctrl bits 0-1) for the background nametable base. One function.
 - [x] P4b. PPU: render_background uses the scroll position and the cartridge's mirroring.
-- [ ] P4c. Verify: unit test draws a known tile at a scrolled offset.
+- [x] P4c. Verify: unit test draws a known tile at a scrolled offset.
 - [ ] P5a. Sprites: OAM DMA ($4014) and $2003/$2004.
 - [ ] P5b. Sprites: render_sprites honouring flip bits, priority and palette for 8x8 sprites.
 - [ ] P5c. Verify: unit test.
