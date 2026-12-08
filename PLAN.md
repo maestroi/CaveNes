@@ -134,6 +134,7 @@ Rules: one increment per session. If tests fail, stop and report — do not pape
 
 ## Milestone gaps — Tier 1 new increments (2026-12-08)
 
-- [ ] M2/M3a. Fix cartridge.rs:60 mapper formula to `(data[6] >> 4) as u16 | (data[7] & 0xF0) as u16` (currently `(data[7] << 4) | (data[6] >> 4)`, gives mapper 32/IremG101 for mario.nes, which is mapper 0). One edit. Verify: `sh scripts/evidence.sh` + `cargo test -p nes-core --test nestest`.
+- [ ] M2/M3a.1. IremG101 cpu_read (crates/nes-core/src/mapper/mod.rs, the one `let bank_size = 0x2000usize;` line + the `off & 0x1fff` mask): use 16KB banks (bank_size 0x4000, mask 0x3fff) to match mario.nes's 2x16KB PRG. One edit. Verify: `sh scripts/evidence.sh`.
+- [ ] M2/M3a.2. IremG101 cpu_write (crates/nes-core/src/mapper/mod.rs, the `0x8000..=0x8fff` / `0xa000..=0xafff` branches): mask prg_bank0/1 to 1 bit (`val & 0x01`) to match the 2x16KB bank count. One edit. Verify: `sh scripts/evidence.sh`.
 - [ ] M2/M3b. After the mapper fix, check the real frame honestly (inspect the screenshot; `sh scripts/evidence.sh`). If still not a title screen / level 1-1, name the first broken layer in NOTES.md and fix one layer (one edit). Repeat until evidence.sh and the frame show title screen / level 1-1.
 - [ ] M8b. Update COMPATIBILITY.md with real verified results (nestest 8991/8991, blargg 9/16, ppu ratchet, apu 0/8, mario render status) and verify by reading the file.
