@@ -24,7 +24,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P6a. Sprite-0 hit: set $2002 bit 6 when sprite 0's opaque pixel overlaps an opaque background pixel, clear it on the pre-render line (scanline accuracy is enough; Mario needs it for the status bar).
 - [x] P6b. Verify: unit test.
 - [x] P7a. Controller: $4016 strobe and serial read of A, B, Select, Start, Up, Down, Left, Right, with a Console API to set the button state.
-- [ ] P7b. Verify: unit test.
+- [x] P7b. Verify: unit test.
 - [ ] P8a. nes-cli: `--press <button>@<frame>` (repeatable, held for 5 frames) so a headless run can press Start.
 - [ ] P8b. Verify: a screenshot after Start at frame 90 differs from one without.
 - [ ] P9a. Run scripts/mario.sh with Start pressed at frame 90 and look at what the screenshot shows (Tier 1 needs title screen then level 1-1 scenery with 8 or more distinct colours). Record what it shows in NOTES.md.

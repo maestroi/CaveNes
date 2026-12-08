@@ -66,3 +66,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P6a: sprite-0 hit sets status bit 6 (0x40) in render_sprites when sprite 0's opaque pixel overlaps an opaque bg pixel (regardless of priority); cleared in tick() at scanline 240 dot 0 (pre-render line). Unit tests added. Verified via ./verify.sh.
 - P6b: sprite-0 hit unit tests already present (sprite0_hit_sets_status_bit6, sprite0_hit_cleared_on_pre_render_line); both pass, ./verify.sh green. No code change.
 - P7a: added Button enum + Controller::set + Console::set_button. Controller read logic (strobe high -> A bit; strobe low -> shift register A,B,Select,Start,Up,Down,Left,Right) was already correct; no change. Verified via ./verify.sh.
+- P7b: added console.rs unit test controller_strobe_and_serial_read (strobe high reports A; strobe low serializes A,B,Select,Start,Up,Down,Left,Right; strobe high again reports A). Verified via ./verify.sh.

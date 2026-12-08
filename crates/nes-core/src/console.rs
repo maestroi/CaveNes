@@ -251,6 +251,22 @@ mod tests {
     }
 
     #[test]
+    fn controller_strobe_and_serial_read() {
+        use crate::controller::Button;
+        let mut c = console();
+        c.set_button(Button::A, true);
+        c.set_button(Button::Start, true);
+        c.set_button(Button::Right, true);
+        c.write(0x4016, 1);
+        assert_eq!(c.read(0x4016), 0x01); // strobe high: A
+        c.write(0x4016, 0);
+        let seq: Vec<u8> = (0..8).map(|_| c.read(0x4016)).collect();
+        assert_eq!(seq, vec![0x01, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01]);
+        c.write(0x4016, 1);
+        assert_eq!(c.read(0x4016), 0x01); // strobe high again: A still
+    }
+
+    #[test]
     fn oam_dma_copies_256_bytes_and_resets_addr() {
         let mut c = console();
         for i in 0..256u16 {
