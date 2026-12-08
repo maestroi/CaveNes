@@ -682,8 +682,8 @@ impl IremG101 {
     }
     fn ppu_read(&mut self, addr: u16) -> u8 {
         if addr < 0x2000 {
-            let bank = self.chr_banks[(addr >> 9) as usize] as usize;
-            let idx = bank * 0x200 + (addr & 0x01ff) as usize;
+            let bank = self.chr_banks[(addr >> 10) as usize] as usize;
+            let idx = bank * 0x400 + (addr & 0x03ff) as usize;
             if idx < self.chr_rom.len() {
                 self.chr_rom[idx]
             } else if (addr as usize) < self.chr_ram.len() {
