@@ -57,3 +57,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P4a.4: render_background now uses ppu.scroll (x=scroll&0x1f, y=(scroll>>8)&0x1f) and nametable_base = (ctrl&0x03)*0x1000. Pixel bit logic (x%4) unchanged. Verified via ./verify.sh.
 - P4b: render_background now wraps eff_x/eff_y (%256/%240) and indexes nametables via nametable_index (cartridge mirroring) instead of raw base+offset. Verified via ./verify.sh.
 - P4c: added tests/ppu_scroll.rs — draws known tile 0/2 at scroll x=8,y=8 via $2005/$2006 writes; asserts framebuffer pixels and that scroll=0 differs. Verified via ./verify.sh.
+- P5a: added $4014 OAM DMA in console.rs (copies 256 bytes from $xx00 into ppu.oam, resets oam_addr); fixed $2004 write to always write at oam_addr and wrap (was skipping 0xff). Verified via ./verify.sh.
