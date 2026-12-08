@@ -69,7 +69,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 7b.3b.2b.2b.2b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm write() 0x0 immediate-fire (ppu/mod.rs:74-77) is the source, not tick() dot-2.
 - [!] 7b.3b.2b.2b.2. Fix write() 0x0 in ppu/mod.rs only: do not set nmi_pending immediately when the VBL flag is set; let the tick() dot-2 path fire (or per the recorded investigation). Verify 07-nmi_on_timing passes via ./scripts/check.sh and lock into ratchet PASSING.
 - [x] 8a. Investigate 08-nmi_off_timing: run the test, record the exact failing line/dot and which path (write() 0x0 disable vs tick() dot-2) fires the NMI. No code change.
-- [ ] 8b. Fix the one function/edit identified in 8a (e.g. write() 0x0 in ppu/mod.rs).
+- [!] 8b. Fix the one function/edit identified in 8a (e.g. write() 0x0 in ppu/mod.rs).
 - [ ] 8c. If 8b is insufficient, fix the other path (tick() dot-2 in ppu/mod.rs) — one function.
 - [ ] 8d. Verify via ./scripts/check.sh; lock 08-nmi_off_timing into ratchet PASSING if green.
 - [ ] 9. PPU: fix even/odd frames (09-even_odd_frames).
