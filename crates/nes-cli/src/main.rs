@@ -16,6 +16,26 @@ struct Cli {
     /// Write the framebuffer after the last frame as a 256x240 binary PPM
     #[arg(long)]
     screenshot: Option<String>,
+    /// Press a button for 5 frames: <button>@<frame> (repeatable)
+    #[arg(long = "press", value_parser = parse_press)]
+    press: Vec<(nes_core::controller::Button, u32)>,
+}
+
+fn parse_press(s: &str) -> Result<(nes_core::controller::Button, u32), String> {
+    let (b, f) = s.split_once('@').ok_or("expected <button>@<frame>")?;
+    let button = match b.to_ascii_lowercase().as_str() {
+        "a" => nes_core::controller::Button::A,
+        "b" => nes_core::controller::Button::B,
+        "select" => nes_core::controller::Button::Select,
+        "start" => nes_core::controller::Button::Start,
+        "up" => nes_core::controller::Button::Up,
+        "down" => nes_core::controller::Button::Down,
+        "left" => nes_core::controller::Button::Left,
+        "right" => nes_core::controller::Button::Right,
+        _ => return Err(format!("unknown button: {b}")),
+    };
+    let frame: u32 = f.parse().map_err(|_| "bad frame number")?;
+    Ok((button, frame))
 }
 
 fn main() {
@@ -24,7 +44,10 @@ fn main() {
     let cart = nes_core::Cartridge::from_bytes(&data).expect("failed to parse ROM");
     let mut console = nes_core::Console::new(&cart).expect("failed to create console");
     let mut samples: Vec<i16> = Vec::new();
-    for _ in 0..cli.frames {
+    for frame in 0..cli.frames {
+        for &(btn, start) in &cli.press {
+            console.set_button(btn, frame >= start && frame < start + 5);
+        }
         for _ in 0..29780 {
             console.step();
             if cli.wav.is_some() {
