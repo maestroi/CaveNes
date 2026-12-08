@@ -57,7 +57,7 @@ impl Cartridge {
         let battery = flags6 & 0x02 != 0;
         let prg_ram_size = if flags6 & 0x08 != 0 { 8 * 1024 } else { 0 };
         let chr_ram_size = if chr_banks == 0 { 8 * 1024 } else { 0 };
-        let mapper = (data[6] >> 4) as u16 | (data[7] << 4) as u16;
+        let mapper = (data[6] >> 4) as u16 | (data[7] & 0xF0) as u16;
         let prg_rom = data[16..16 + prg_banks * 16384].to_vec();
         let chr_rom = data[16 + prg_banks * 16384..].to_vec();
         if prg_rom.len() != prg_banks * 16384 {
