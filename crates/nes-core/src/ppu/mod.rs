@@ -17,6 +17,7 @@ pub struct Ppu {
     pub nmi_pending: bool,
     pub even_frame: bool,
     pub vbl_suppressed: bool,
+    pub write_toggle: bool,
 }
 
 impl Ppu {
@@ -29,6 +30,7 @@ impl Ppu {
             nmi_pending: false,
             even_frame: true,
             vbl_suppressed: false,
+            write_toggle: false,
         }
     }
 
@@ -40,6 +42,7 @@ impl Ppu {
         self.nmi_pending = false;
         self.even_frame = true;
         self.vbl_suppressed = false;
+        self.write_toggle = false;
     }
 
     pub fn nmi_line(&self) -> bool { self.nmi_pending }
@@ -85,11 +88,13 @@ impl Ppu {
                     self.oam_addr = self.oam_addr.wrapping_add(1);
                 }
             }
-            0x5 => {
-                self.addr = (self.addr & 0x7f00) | ((val as u16) << 8);
-            }
-            0x6 => {
-                self.addr = (self.addr & 0x00ff) | ((val as u16) << 8);
+            0x5 | 0x6 => {
+                if !self.write_toggle {
+                    self.addr = (self.addr & 0x00ff) | ((val as u16) << 8);
+                } else {
+                    self.addr = (self.addr & 0x7f00) | (val as u16);
+                }
+                self.write_toggle = !self.write_toggle;
             }
             0x7 => {} // handled by console
             _ => {}
