@@ -72,7 +72,8 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [!] 8b. Fix the one function/edit identified in 8a (e.g. write() 0x0 in ppu/mod.rs).
 - [!] 8c. If 8b is insufficient, fix the other path (tick() dot-2 in ppu/mod.rs) — one function.
 - [x] 8d. Verify via ./scripts/check.sh; lock 08-nmi_off_timing into ratchet PASSING if green.
-- [ ] 9. PPU: fix even/odd frames (09-even_odd_frames).
+- [ ] 9a. Investigate 09-even_odd_frames: run the test, record the exact failing output and which path (tick() max_dot/even_frame in ppu/mod.rs) is wrong. No code change.
+- [ ] 9b. Fix tick() in ppu/mod.rs: the even/odd frame clock skip (max_dot/even_frame logic) identified in 9a. One function.
 - [ ] 10. PPU: fix even/odd timing (10-even_odd_timing).
 - [ ] 11. APU: fix length counter (1-len_ctr).
 - [ ] 12. APU: fix length table (2-len_table).
