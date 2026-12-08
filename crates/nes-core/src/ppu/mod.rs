@@ -18,6 +18,7 @@ pub struct Ppu {
     pub even_frame: bool,
     pub vbl_suppressed: bool,
     pub write_toggle: bool,
+    pub scroll: u16,
 }
 
 impl Ppu {
@@ -31,6 +32,7 @@ impl Ppu {
             even_frame: true,
             vbl_suppressed: false,
             write_toggle: false,
+            scroll: 0,
         }
     }
 
@@ -43,6 +45,7 @@ impl Ppu {
         self.even_frame = true;
         self.vbl_suppressed = false;
         self.write_toggle = false;
+        self.scroll = 0;
     }
 
     pub fn nmi_line(&self) -> bool { self.nmi_pending }
@@ -91,8 +94,10 @@ impl Ppu {
             0x5 | 0x6 => {
                 if !self.write_toggle {
                     self.addr = (self.addr & 0x00ff) | ((val as u16) << 8);
+                    self.scroll = (self.scroll & 0x00ff) | ((val as u16) << 8);
                 } else {
                     self.addr = (self.addr & 0x7f00) | (val as u16);
+                    self.scroll = (self.scroll & 0x7f00) | (val as u16);
                 }
                 self.write_toggle = !self.write_toggle;
             }
