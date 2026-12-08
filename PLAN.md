@@ -134,7 +134,7 @@ Rules: one increment per session. If tests fail, stop and report — do not pape
 
 ## Milestone gaps — Tier 1 new increments (2026-12-08)
 
-- [ ] M2/M3a.1a. Investigate: read IremG101 cpu_read in crates/nes-core/src/mapper/mod.rs (the `bank_size`/`off & 0x1fff` line + the `0xe000..=0xffff` `_` branch) and record in NOTES.md why the 16KB-bank change drops evidence to 1 colour — the last 8KB window maps to the SECOND half of the last 16KB bank, so the offset must be `0x2000 + (addr - 0xe000)`, not `addr - 0xe000` (reset vector lives at prg_rom[0x7ffc]). No code change.
+- [x] M2/M3a.1a. Investigate: read IremG101 cpu_read in crates/nes-core/src/mapper/mod.rs (the `bank_size`/`off & 0x1fff` line + the `0xe000..=0xffff` `_` branch) and record in NOTES.md why the 16KB-bank change drops evidence to 1 colour — the last 8KB window maps to the SECOND half of the last 16KB bank, so the offset must be `0x2000 + (addr - 0xe000)`, not `addr - 0xe000` (reset vector lives at prg_rom[0x7ffc]). No code change.
 - [ ] M2/M3a.1b. IremG101 cpu_read (crates/nes-core/src/mapper/mod.rs): one edit — `bank_size = 0x4000`, last-bank offset `0x2000 + (addr - 0xe000)` in the `_` branch, mask `0x3fff`. Verify: `sh scripts/evidence.sh`.
 - [ ] M2/M3a.2. IremG101 cpu_write (crates/nes-core/src/mapper/mod.rs, the `0x8000..=0x8fff` / `0xa000..=0xafff` branches): mask prg_bank0/1 to 1 bit (`val & 0x01`) to match the 2x16KB bank count. One edit. Verify: `sh scripts/evidence.sh`.
 - [ ] M2/M3b. After the mapper fix, check the real frame honestly (inspect the screenshot; `sh scripts/evidence.sh`). If still not a title screen / level 1-1, name the first broken layer in NOTES.md and fix one layer (one edit). Repeat until evidence.sh and the frame show title screen / level 1-1.
