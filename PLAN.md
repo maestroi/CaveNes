@@ -93,7 +93,6 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [ ] R2a. Fix the first empty layer named in R1 (one function, one edit).
 - [ ] R3b. If fewer than 4 colours, repeat R1 on the next layer (print the numbers again, name the next empty or wrong layer in NOTES.md). No code change.
 - [ ] R3c. Fix the next layer named in R3b in one edit.
-- [ ] R3d. Run `sh scripts/evidence.sh` and paste the output into NOTES.md.
 - [ ] R4. Run `sh scripts/evidence.sh`. If it reports at least 4 colours, write that number into evidence.min. If it reports fewer, mark this item blocked.
 
 ## Deferred (not planned: cycle-accuracy is too hard for this model; do not pick these up)
