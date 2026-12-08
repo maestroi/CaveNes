@@ -79,3 +79,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P11b: added `--tui-once` flag to nes-cli (prints one frame via draw_frame, no raw mode/keys). `--frames 120 --tui-once` prints one frame to stdout (blank — mario.nes still renders blank, known mapper-32 issue). Verified via ./verify.sh.
 - P12a: nes-desktop now opens an SDL2 audio playback device (44100 Hz mono, f32 callback) and fills it with console.apu.output_sample() each frame (shared Arc<Mutex<f32>>). Exactness not required; sample is constant per frame. Verified via ./verify.sh.
 - P12b: cargo check -p nes-desktop green (only pre-existing dead_code warning in nes-core); ./verify.sh green. No code change.
+- P13: Tier 1 results recorded in COMPATIBILITY.md. mario.nes runs 300 frames but renders blank (1 distinct colour) — Tier 1 not met; mapper 32 static mapping is the known blocker. ./verify.sh green.
