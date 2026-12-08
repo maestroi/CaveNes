@@ -27,7 +27,10 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 7b.3b.2b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
 - [x] 7b.3b.2b.2a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
 - [x] 7b.3b.2b.2b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and which path (write() 0x0 immediate-fire vs tick() dot-2) fires the early NMI.
-- [ ] 7b.3b.2b.2b.2. Fix the early NMI in ppu/mod.rs (one function, only the path the investigation confirms): set nmi_pending at scanline 241 dot 2 only when ctrl bit 7 set and not suppressed; keep status clear at 261 dot 2.
+- [ ] 7b.3b.2b.2b.2a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm the early NMI comes from write() 0x0 immediate-fire (not tick() dot-2).
+- [ ] 7b.3b.2b.2b.2b. Fix write() 0x0 immediate-fire in ppu/mod.rs only: do not set nmi_pending immediately when the VBL flag is set but the NMI should fire via the tick() dot-2 path (or per the recorded investigation).
+- [ ] 7b.3b.2b.2b.2c. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
+- [ ] 7b.3b.2b.2b.2d. Lock 07-nmi_on_timing into ratchet PASSING.
 - [ ] 7b.3b.2b.2b.3. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
 - [ ] 7b.3b.2b.2c. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
 - [ ] 7b.3b.2b.3. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
