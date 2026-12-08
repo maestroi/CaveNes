@@ -26,7 +26,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P7a. Controller: $4016 strobe and serial read of A, B, Select, Start, Up, Down, Left, Right, with a Console API to set the button state.
 - [x] P7b. Verify: unit test.
 - [x] P8a. nes-cli: `--press <button>@<frame>` (repeatable, held for 5 frames) so a headless run can press Start.
-- [ ] P8b. Verify: a screenshot after Start at frame 90 differs from one without.
+- [x] P8b. Verify: a screenshot after Start at frame 90 differs from one without.
 - [ ] P9a. Run scripts/mario.sh with Start pressed at frame 90 and look at what the screenshot shows (Tier 1 needs title screen then level 1-1 scenery with 8 or more distinct colours). Record what it shows in NOTES.md.
 - [ ] P9b. Fix the single most important visible problem found in P9a and record the rest in NOTES.md.
 - [ ] P10a. nes-desktop: keyboard input (arrows, Z=B, X=A, Enter=Start, Right Shift=Select) wired to the controller API, 60 fps frame pacing.
