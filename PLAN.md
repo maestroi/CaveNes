@@ -8,7 +8,8 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P1. nes-cli: add `--screenshot <file.ppm>` that writes the framebuffer after the last frame as a 256x240 binary PPM (header `P6\n256 240\n255\n`), using the NES palette (reuse the palette table nes-desktop uses, move it into nes-core if needed).
 - [x] P1.2. Verify: `cargo run -p nes-cli -- roms/mario.nes --frames 120 --screenshot /tmp/m.ppm` writes a 184335-byte file.
 - [x] P2. Add scripts/mario.sh (not part of check.sh): runs mario.nes for 300 frames with --screenshot and prints how many distinct colours the PPM has. Run it and record the starting result in NOTES.md.
-- [ ] P3. nestest: find the first mismatching log line in tests/nestest.rs. The official-opcode part of nestest ends near line 5000; if the first mismatch is earlier, fix that one opcode, otherwise note in NOTES.md that the remaining mismatches are unofficial opcodes (not needed for Mario).
+- [ ] P3a. Run `cargo test -p nes-core --test nestest` and record the first mismatching log line (or "none") in NOTES.md.
+- [ ] P3b. If P3a found a mismatch before the official-opcode boundary (~line 5000), fix that one opcode in crates/nes-core/src/cpu/execute.rs (exact function named in P3a's NOTES.md entry); otherwise record in NOTES.md that nestest passes fully (8991/8991) and no unofficial-opcode tail remains.
 - [ ] P4a. PPU: $2005/$2006 writes (with the write toggle) and the $2000 nametable bits set the scroll position.
 - [ ] P4b. PPU: render_background uses the scroll position and the cartridge's mirroring.
 - [ ] P4c. Verify: unit test draws a known tile at a scrolled offset.
