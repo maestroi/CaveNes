@@ -89,26 +89,32 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 8d. Verify via ./scripts/check.sh; lock 08-nmi_off_timing into ratchet PASSING if green.
 - [x] 9a. Investigate 09-even_odd_frames: run the test, record the exact failing output and which path (tick() max_dot/even_frame in ppu/mod.rs) is wrong. No code change.
 - [!] 9b.1. tick() in ppu/mod.rs: fix the max_dot condition — odd frame skips 1 clock when rendering enabled (mask & 0x08), else 341. One edit.
-- [ ] 9b.2. tick() in ppu/mod.rs: fix the even_frame toggle timing (toggle at the correct scanline boundary, not scanline >= 262). One edit.
-- [ ] 10. PPU: fix even/odd timing (10-even_odd_timing).
-- [ ] 11. APU: fix length counter (1-len_ctr).
-- [ ] 12. APU: fix length table (2-len_table).
-- [ ] 13. APU: fix IRQ flag (3-irq_flag).
-- [ ] 14. APU: fix jitter (4-jitter).
-- [ ] 15. APU: fix length timing (5-len_timing).
-- [ ] 16. APU: fix IRQ flag timing (6-irq_flag_timing).
-- [ ] 17. APU: fix DMC basics (7-dmc_basics).
-- [ ] 18. APU: fix DMC rates (8-dmc_rates, timeout).
-- [ ] 19. CPU: fix immediate (03-immediate, 6B ARR #n).
-- [ ] 20. CPU: fix zero page (04-zero_page, E7 ISC z).
-- [ ] 21. CPU: fix absolute (06-absolute, EF ISC abs).
-- [ ] 22. CPU: fix ind_x (08-ind_x, E3 ISC (z,X)).
-- [ ] 23. CPU: fix ind_y (09-ind_y, F3 ISC (z),Y).
-- [ ] 24. CPU: fix zp_xy timeout (05-zp_xy).
-- [ ] 25. CPU: fix abs_xy timeout (07-abs_xy).
-- [ ] 26a. Diagnose cpu_timing_test: decide screen-based check vs document deferral.
-- [ ] 26b. Implement the chosen approach (screen-based check or deferral note).
-- [ ] 26b.2. Verify mario.nes renders a real game (screenshot/manual check).
-- [ ] 27b. Desktop: update COMPATIBILITY.md with real results.
+- [ ] R1. Find which layer of the picture is empty. In a throwaway test or eprintln (remove it afterwards), run roms/mario.nes for 300 frames with start pressed at 90 (as scripts/evidence.sh does) and print: ppu.ctrl, ppu.mask, how many nametable bytes are non-zero, how many palette bytes are non-zero, how many framebuffer bytes are non-zero. Paste the real output into NOTES.md and name the first empty layer. No code change.
+- [ ] R2. Fix the first empty layer named in R1 (one function, one edit). Run `sh scripts/evidence.sh` and paste its real output into NOTES.md.
+- [ ] R3. Run `sh scripts/evidence.sh`. If it reports fewer than 4 colours, repeat R1 on the next layer (print the numbers again, name the next empty or wrong layer in NOTES.md) and fix it in one edit. Paste the output.
+- [ ] R4. Run `sh scripts/evidence.sh`. If it reports at least 4 colours, write that number into evidence.min. If it reports fewer, mark this item blocked.
+
+## Deferred (not planned: cycle-accuracy is too hard for this model; do not pick these up)
+- (deferred) 9b.2. tick() in ppu/mod.rs: fix the even_frame toggle timing (toggle at the correct scanline boundary, not scanline >= 262). One edit.
+- (deferred) 10. PPU: fix even/odd timing (10-even_odd_timing).
+- (deferred) 11. APU: fix length counter (1-len_ctr).
+- (deferred) 12. APU: fix length table (2-len_table).
+- (deferred) 13. APU: fix IRQ flag (3-irq_flag).
+- (deferred) 14. APU: fix jitter (4-jitter).
+- (deferred) 15. APU: fix length timing (5-len_timing).
+- (deferred) 16. APU: fix IRQ flag timing (6-irq_flag_timing).
+- (deferred) 17. APU: fix DMC basics (7-dmc_basics).
+- (deferred) 18. APU: fix DMC rates (8-dmc_rates, timeout).
+- (deferred) 19. CPU: fix immediate (03-immediate, 6B ARR #n).
+- (deferred) 20. CPU: fix zero page (04-zero_page, E7 ISC z).
+- (deferred) 21. CPU: fix absolute (06-absolute, EF ISC abs).
+- (deferred) 22. CPU: fix ind_x (08-ind_x, E3 ISC (z,X)).
+- (deferred) 23. CPU: fix ind_y (09-ind_y, F3 ISC (z),Y).
+- (deferred) 24. CPU: fix zp_xy timeout (05-zp_xy).
+- (deferred) 25. CPU: fix abs_xy timeout (07-abs_xy).
+- (deferred) 26a. Diagnose cpu_timing_test: decide screen-based check vs document deferral.
+- (deferred) 26b. Implement the chosen approach (screen-based check or deferral note).
+- (deferred) 26b.2. Verify mario.nes renders a real game (screenshot/manual check).
+- (deferred) 27b. Desktop: update COMPATIBILITY.md with real results.
 
 Rules: one increment per session. If tests fail, stop and report — do not paper over.
