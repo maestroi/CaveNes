@@ -50,7 +50,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P14c.1. Investigate: run `sh scripts/evidence.sh`, record the output in NOTES.md.
 - [x] P14c.2a. Investigate: trace IremG101 cpu_write/ppu_read for mario.nes (temporary eprintln in crates/nes-core/src/mapper/mod.rs, one function each), record in NOTES.md what the mapper does vs what mario.nes expects (CHR bank size, PRG bank size, CHR bank count). No code change.
 - [x] P14c.2b. IremG101 ppu_read (crates/nes-core/src/mapper/mod.rs): fix CHR bank selection — 1KB banks (idx = bank*0x400 + (addr & 0x3ff), index = addr >> 10). One edit.
-- [ ] P14c.2c. IremG101 cpu_write (crates/nes-core/src/mapper/mod.rs): fix chr_banks index — 1KB banks ((addr & 0x0fff) >> 10). One edit.
+- [x] P14c.2c. IremG101 cpu_write (crates/nes-core/src/mapper/mod.rs): fix chr_banks index — 1KB banks ((addr & 0x0fff) >> 10). One edit.
 - [ ] P14c.3. Verify: run `sh scripts/evidence.sh`, paste the output into NOTES.md.
 - [ ] P14c.4. If evidence.sh reports at least 8 colours, write 8 into evidence.min and paste the output into NOTES.md.
 
