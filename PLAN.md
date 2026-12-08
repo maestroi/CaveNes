@@ -35,7 +35,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P10b. Verify: `cargo check -p nes-desktop` is green.
 - [x] P11a. nes-cli `--tui`: draw the framebuffer in the terminal with ANSI 24-bit colour and half-block characters (two pixel rows per character row, downscaled to fit), reading keys from the terminal in raw mode; works over SSH.
 - [x] P11b. Verify: `--frames 120 --tui-once` prints one frame to stdout.
-- [ ] P12a. Basic audio in nes-desktop: mix pulse, triangle and noise into the SDL2 audio queue (exactness does not matter).
+- [x] P12a. Basic audio in nes-desktop: mix pulse, triangle and noise into the SDL2 audio queue (exactness does not matter).
 - [ ] P12b. Verify: `cargo check -p nes-desktop` is green.
 - [ ] P13. Update COMPATIBILITY.md with the real Tier 1 results (what renders, what is playable, what is not).
 
