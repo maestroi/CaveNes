@@ -17,7 +17,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P4b. PPU: render_background uses the scroll position and the cartridge's mirroring.
 - [x] P4c. Verify: unit test draws a known tile at a scrolled offset.
 - [x] P5a. Sprites: OAM DMA ($4014) and $2003/$2004.
-- [ ] P5b. Sprites: render_sprites honouring flip bits, priority and palette for 8x8 sprites.
+- [x] P5b. Sprites: render_sprites honouring flip bits, priority and palette for 8x8 sprites.
 - [ ] P5c. Verify: unit test.
 - [ ] P6a. Sprite-0 hit: set $2002 bit 6 when sprite 0's opaque pixel overlaps an opaque background pixel, clear it on the pre-render line (scanline accuracy is enough; Mario needs it for the status bar).
 - [ ] P6b. Verify: unit test.
