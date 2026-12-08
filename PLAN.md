@@ -88,7 +88,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [!] 8c. If 8b is insufficient, fix the other path (tick() dot-2 in ppu/mod.rs) — one function.
 - [x] 8d. Verify via ./scripts/check.sh; lock 08-nmi_off_timing into ratchet PASSING if green.
 - [x] 9a. Investigate 09-even_odd_frames: run the test, record the exact failing output and which path (tick() max_dot/even_frame in ppu/mod.rs) is wrong. No code change.
-- [ ] 9b.1. tick() in ppu/mod.rs: fix the max_dot condition — odd frame skips 1 clock when rendering enabled (mask & 0x08), else 341. One edit.
+- [!] 9b.1. tick() in ppu/mod.rs: fix the max_dot condition — odd frame skips 1 clock when rendering enabled (mask & 0x08), else 341. One edit.
 - [ ] 9b.2. tick() in ppu/mod.rs: fix the even_frame toggle timing (toggle at the correct scanline boundary, not scanline >= 262). One edit.
 - [ ] 10. PPU: fix even/odd timing (10-even_odd_timing).
 - [ ] 11. APU: fix length counter (1-len_ctr).
