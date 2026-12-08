@@ -19,7 +19,9 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 6b.3. Verify 06-suppression passes via ./scripts/check.sh (no ratchet change yet).
 - [x] 6c. Verify 06-suppression passes via ./scripts/check.sh and lock into ratchet PASSING.
 - [x] 7a. Diagnose 07-nmi_on_timing: run the test, record the exact failing output (expected vs actual).
-- [ ] 7b. Fix NMI-on timing in ppu/mod.rs (one function).
+- [ ] 7b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and which path (write 0x0 immediate-fire vs tick dot-2) fires the early NMI.
+- [ ] 7b.2. Fix the early NMI in ppu/mod.rs write() (0x0 immediate-fire) — one function.
+- [ ] 7b.3. If 7b.2 is insufficient, fix the tick() dot-2 NMI path — one function.
 - [ ] 7c. Verify 07-nmi_on_timing passes via ./scripts/check.sh and lock into ratchet PASSING.
 - [ ] 8. PPU: fix NMI off timing (08-nmi_off_timing).
 - [ ] 9. PPU: fix even/odd frames (09-even_odd_frames).
