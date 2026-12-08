@@ -19,7 +19,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P5a. Sprites: OAM DMA ($4014) and $2003/$2004.
 - [x] P5b. Sprites: render_sprites honouring flip bits, priority and palette for 8x8 sprites.
 - [x] P5c.1. Investigate: list tests/ and check whether sprite/OAM tests exist; record in NOTES.md what is missing.
-- [ ] P5c.2. Add a unit test for $4014 OAM DMA in console.rs (one file).
+- [x] P5c.2. Add a unit test for $4014 OAM DMA in console.rs (one file).
 - [ ] P5c.3. Add a unit test for render_sprites flip bits, priority and palette in console.rs (one file).
 - [ ] P6a. Sprite-0 hit: set $2002 bit 6 when sprite 0's opaque pixel overlaps an opaque background pixel, clear it on the pre-render line (scanline accuracy is enough; Mario needs it for the status bar).
 - [ ] P6b. Verify: unit test.

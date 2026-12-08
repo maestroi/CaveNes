@@ -218,3 +218,42 @@ impl Console {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn console() -> Console {
+        let mut img = Vec::new();
+        img.extend_from_slice(b"NES");
+        img.push(0x1A);
+        img.push(2);
+        img.push(1);
+        img.push(0);
+        img.push(0);
+        img.extend_from_slice(&[0u8; 8]);
+        let mut prg = vec![0xEAu8; 32 * 1024];
+        prg[0x7FFC] = 0x00;
+        prg[0x7FFD] = 0x80;
+        prg[0x7FFE] = 0x00;
+        prg[0x7FFF] = 0x90;
+        img.extend_from_slice(&prg);
+        img.extend_from_slice(&vec![0u8; 8 * 1024]);
+        let cart = Cartridge::from_bytes(&img).unwrap();
+        Console::new(&cart).unwrap()
+    }
+
+    #[test]
+    fn oam_dma_copies_256_bytes_and_resets_addr() {
+        let mut c = console();
+        for i in 0..256u16 {
+            c.ram[i as usize] = (i & 0xff) as u8;
+        }
+        c.ppu.oam_addr = 0x42;
+        c.write(0x4014, 0x00);
+        assert_eq!(c.ppu.oam_addr, 0);
+        for i in 0..256u16 {
+            assert_eq!(c.ppu.oam[i as usize], (i & 0xff) as u8);
+        }
+    }
+}
