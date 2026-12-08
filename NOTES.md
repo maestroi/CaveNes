@@ -59,3 +59,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P4c: added tests/ppu_scroll.rs — draws known tile 0/2 at scroll x=8,y=8 via $2005/$2006 writes; asserts framebuffer pixels and that scroll=0 differs. Verified via ./verify.sh.
 - P5a: added $4014 OAM DMA in console.rs (copies 256 bytes from $xx00 into ppu.oam, resets oam_addr); fixed $2004 write to always write at oam_addr and wrap (was skipping 0xff). Verified via ./verify.sh.
 - P5b: render_sprites now checks mask bit 1 (sprite enable), sprite size from ctrl bit 2 (0x04), and priority from ctrl bit 5 (0x20): sprites behind background only draw where bg pixel is 0. Flip bits and palette (4+palette*4+pixel) were already handled. Verified via ./verify.sh.
+- [openloop] attempt 1 on "P5c. Verify: unit test." failed: session failed or timed out (increment likely too big): thrashing: same shell call 4 times in a row: {"command":"grep -n \"mask & 0x02\" crates/nes-core/src/console.rs"}
