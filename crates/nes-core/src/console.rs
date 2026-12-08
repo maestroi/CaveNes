@@ -257,3 +257,92 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod sprite_tests {
+    use super::*;
+
+    fn console() -> Console {
+        let mut img = Vec::new();
+        img.extend_from_slice(b"NES");
+        img.push(0x1A);
+        img.push(2);
+        img.push(1);
+        img.push(0);
+        img.push(0);
+        img.extend_from_slice(&[0u8; 8]);
+        let mut prg = vec![0xEAu8; 32 * 1024];
+        prg[0x7FFC] = 0x00;
+        prg[0x7FFD] = 0x80;
+        prg[0x7FFE] = 0x00;
+        prg[0x7FFF] = 0x90;
+        img.extend_from_slice(&prg);
+        img.extend_from_slice(&vec![0u8; 8 * 1024]);
+        let cart = Cartridge::from_bytes(&img).unwrap();
+        Console::new(&cart).unwrap()
+    }
+
+    fn set_chr(c: &mut Console, tile: u8, rows: [(u8, u8); 8]) {
+        match &mut c.mapper {
+            Mapper::Nrom(m) => {
+                for (r, (lo, hi)) in rows.iter().enumerate() {
+                    m.chr_rom[tile as usize * 16 + r * 2] = *lo;
+                    m.chr_rom[tile as usize * 16 + r * 2 + 1] = *hi;
+                }
+            }
+            _ => panic!("expected Nrom"),
+        }
+    }
+
+    #[test]
+    fn render_sprites_flip_priority_palette() {
+        let mut c = console();
+        // tile 0: row 0 all pixels 1, rest 0 (flip_v test)
+        set_chr(&mut c, 0, [(0xFF, 0x00), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]);
+        // tile 1: row 0 bit 4 set (flip_h test: dx=0 reads bit 4 with flip, bit 7 without)
+        set_chr(&mut c, 1, [(0x10, 0x00), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]);
+        c.ppu.mask = 0x02;
+        c.ppu.ctrl = 0;
+        for i in 0..64 { c.ppu.oam[i * 4] = 0xFF; }
+
+        // flip_h: no flip -> pixels at dx 4-7; flip_h -> dx 0-3
+        c.ppu.oam[0..4].copy_from_slice(&[0, 1, 0x00, 0]);
+        c.render_sprites();
+        assert_eq!(c.ppu.framebuffer[0], 0);
+        assert_eq!(c.ppu.framebuffer[7], 5);
+        c.ppu.framebuffer.fill(0);
+        c.ppu.oam[0..4].copy_from_slice(&[0, 1, 0x40, 0]);
+        c.render_sprites();
+        assert_eq!(c.ppu.framebuffer[0], 5);
+        assert_eq!(c.ppu.framebuffer[7], 0);
+
+        // flip_v: no flip -> pixel at y=0; flip_v -> pixel at y=7
+        c.ppu.framebuffer.fill(0);
+        c.ppu.oam[0..4].copy_from_slice(&[0, 0, 0x00, 0]);
+        c.render_sprites();
+        assert_eq!(c.ppu.framebuffer[0], 5);
+        assert_eq!(c.ppu.framebuffer[7 * 256], 0);
+        c.ppu.framebuffer.fill(0);
+        c.ppu.oam[0..4].copy_from_slice(&[0, 0, 0x80, 0]);
+        c.render_sprites();
+        assert_eq!(c.ppu.framebuffer[0], 0);
+        assert_eq!(c.ppu.framebuffer[7 * 256], 5);
+
+        // priority: bg pixel set, sprites behind (ctrl=0) -> not drawn; in front (ctrl=0x20) -> drawn
+        c.ppu.framebuffer.fill(0);
+        c.ppu.framebuffer[0] = 5;
+        c.ppu.oam[0..4].copy_from_slice(&[0, 0, 0x02, 0]);
+        c.ppu.ctrl = 0;
+        c.render_sprites();
+        assert_eq!(c.ppu.framebuffer[0], 5);
+        c.ppu.ctrl = 0x20;
+        c.render_sprites();
+        assert_eq!(c.ppu.framebuffer[0], 13);
+
+        // palette: attrs palette=2 -> palette_idx = 4 + 8 + 1 = 13
+        c.ppu.framebuffer.fill(0);
+        c.ppu.oam[0..4].copy_from_slice(&[0, 0, 0x02, 0]);
+        c.render_sprites();
+        assert_eq!(c.ppu.framebuffer[0], 13);
+    }
+}
