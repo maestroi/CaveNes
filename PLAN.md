@@ -1,7 +1,25 @@
 # PLAN — NES emulator increments
 
-Goal: all hardware test ROMs pass AND desktop renders a real game.
+Goal: first a playable mario.nes (Tier 1), then hardware accuracy (Tier 2, stretch).
 One increment per session. Verify with `./scripts/check.sh` (prints only failures). Commit if green.
+
+## Tier 1: playable (do these first; each is one focused change)
+
+- [ ] P1. nes-cli: add `--screenshot <file.ppm>` that writes the framebuffer after the last frame as a 256x240 binary PPM (header `P6\n256 240\n255\n`), using the NES palette (reuse the palette table nes-desktop uses, move it into nes-core if needed). Verify: `cargo run -p nes-cli -- roms/mario.nes --frames 120 --screenshot /tmp/m.ppm` writes a 184335-byte file.
+- [ ] P2. Add scripts/mario.sh (not part of check.sh): runs mario.nes for 300 frames with --screenshot and prints how many distinct colours the PPM has. Run it and record the starting result in NOTES.md.
+- [ ] P3. nestest: find the first mismatching log line in tests/nestest.rs. The official-opcode part of nestest ends near line 5000; if the first mismatch is earlier, fix that one opcode, otherwise note in NOTES.md that the remaining mismatches are unofficial opcodes (not needed for Mario).
+- [ ] P4. PPU background scrolling: $2005/$2006 writes (with the write toggle) and the $2000 nametable bits set the scroll position, and render_background uses them, with the cartridge's mirroring. Verify with a unit test that draws a known tile at a scrolled offset.
+- [ ] P5. Sprites: OAM DMA ($4014), $2003/$2004, and render_sprites honouring flip bits, priority and palette for 8x8 sprites. Verify with a unit test.
+- [ ] P6. Sprite-0 hit: set $2002 bit 6 when sprite 0's opaque pixel overlaps an opaque background pixel, clear it on the pre-render line (scanline accuracy is enough; Mario needs it for the status bar). Verify with a unit test.
+- [ ] P7. Controller: $4016 strobe and serial read of A, B, Select, Start, Up, Down, Left, Right, with a Console API to set the button state. Verify with a unit test.
+- [ ] P8. nes-cli: `--press <button>@<frame>` (repeatable, held for 5 frames) so a headless run can press Start. Verify: a screenshot after Start at frame 90 differs from one without.
+- [ ] P9. Run scripts/mario.sh with Start pressed at frame 90 and look at what the screenshot shows (Tier 1 needs title screen then level 1-1 scenery with 8 or more distinct colours). Fix the single most important visible problem you find and record the rest in NOTES.md.
+- [ ] P10. nes-desktop: keyboard input (arrows, Z=B, X=A, Enter=Start, Right Shift=Select) wired to the controller API, 60 fps frame pacing. Verify: `cargo check -p nes-desktop` is green.
+- [ ] P11. nes-cli `--tui`: draw the framebuffer in the terminal with ANSI 24-bit colour and half-block characters (two pixel rows per character row, downscaled to fit), reading keys from the terminal in raw mode; works over SSH. Verify: `--frames 120 --tui-once` prints one frame to stdout.
+- [ ] P12. Basic audio in nes-desktop: mix pulse, triangle and noise into the SDL2 audio queue (exactness does not matter). Verify: `cargo check -p nes-desktop` is green.
+- [ ] P13. Update COMPATIBILITY.md with the real Tier 1 results (what renders, what is playable, what is not).
+
+## Tier 2: accuracy (stretch; only after Tier 1; a hard item gets blocked, not forced)
 
 - [x] 1. Desktop render fix: framebuffer stores palette indices (0-31); main.rs reads `palette[(idx*2).min(31)]` — wrong. Use `palette[idx] & 0x0f`. Verify mario.nes renders.
 - [x] 2. PPU: fix $2002 mirror (01-vbl_basics).
