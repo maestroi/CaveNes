@@ -42,7 +42,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P14b.0a. crates/nes-core/src/cartridge.rs line 60: the mapper number is computed as (data[6] >> 4) | (data[7] << 4), which for flags7=0x02 gives 32 instead of 0 (the u8 shift is also wrong). Replace it with (data[6] >> 4) as u16 | (data[7] & 0xF0) as u16. One edit.
 - [x] P14b.0b. Run sh scripts/evidence.sh and paste the output into NOTES.md.
 - [x] P14b.2a.1. Investigate: read IremG101 cpu_write in crates/nes-core/src/mapper/mod.rs (one function) and record in NOTES.md what the code does with each register (0x8000-0x8FFF PRG bank0, 0x9000-0x9FFF mirroring/mode, 0xA000-0xAFFF PRG bank1, 0xB000-0xBFFF CHR bank). No code change.
-- [ ] P14b.2a.2. Investigate: add a temporary eprintln trace of cpu_write to 0x8000-0xBFFF in crates/nes-core/src/mapper/mod.rs (one function), run `cargo run -q -p nes-cli -- roms/mario.nes --frames 300 --press start@90`, record the writes mario.nes makes in NOTES.md, then remove the trace. No code change to the mapper.
+- [x] P14b.2a.2. Investigate: add a temporary eprintln trace of cpu_write to 0x8000-0xBFFF in crates/nes-core/src/mapper/mod.rs (one function), run `cargo run -q -p nes-cli -- roms/mario.nes --frames 300 --press start@90`, record the writes mario.nes makes in NOTES.md, then remove the trace. No code change to the mapper.
 - [ ] P14b.2b. IremG101 cpu_write (mapper/mod.rs): apply the one edit identified in P14b.2a. One function.
 - [ ] P14b.3a. IremG101 ppu_read (mapper/mod.rs): fix CHR bank selection (one function).
 - [ ] P14b.3b. Run `sh scripts/evidence.sh` and paste the output into NOTES.md.
