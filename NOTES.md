@@ -50,3 +50,4 @@
 - [openloop] attempt 1 on "P3. nestest: find the first mismatching log line in tests/nestest.rs. The official-opcode part of nestest ends near line 5000; if the first mismatch is earlier, fix that one opcode, otherwise note in NOTES.md that the remaining mismatches are unofficial opcodes (not needed for Mario)." failed: session failed or timed out (increment likely too big): output-limit: Response still truncated after two output token limit continuations
 P3a: nestest passes fully — matched 8991/8991, no mismatching log line ("none").
 P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opcode fix needed.
+- [openloop] attempt 1 on "P4a. PPU: $2005/$2006 writes (with the write toggle) and the $2000 nametable bits set the scroll position." failed: session failed or timed out (increment likely too big): output-limit: Response still truncated after two output token limit continuations
