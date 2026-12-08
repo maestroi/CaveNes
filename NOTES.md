@@ -55,3 +55,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P4a.2: added write_toggle to Ppu; $2005/$2006 writes now alternate high/low byte (first write sets high byte, second sets low). Fixed the old bug where both addresses wrote the high byte. Verified via ./verify.sh.
 - P4a.3: added Ppu.scroll (u16), set alongside addr in the $2005/$2006 write branch (high byte on first write, low on second). addr unchanged (still used for $2007). Verified via ./verify.sh.
 - P4a.4: render_background now uses ppu.scroll (x=scroll&0x1f, y=(scroll>>8)&0x1f) and nametable_base = (ctrl&0x03)*0x1000. Pixel bit logic (x%4) unchanged. Verified via ./verify.sh.
+- P4b: render_background now wraps eff_x/eff_y (%256/%240) and indexes nametables via nametable_index (cartridge mirroring) instead of raw base+offset. Verified via ./verify.sh.
