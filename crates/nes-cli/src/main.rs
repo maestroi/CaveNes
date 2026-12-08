@@ -22,6 +22,9 @@ struct Cli {
     /// Draw the framebuffer in the terminal (ANSI 24-bit, half-blocks) and read keys
     #[arg(long)]
     tui: bool,
+    /// Print one frame to stdout and exit
+    #[arg(long)]
+    tui_once: bool,
 }
 
 fn parse_press(s: &str) -> Result<(nes_core::controller::Button, u32), String> {
@@ -64,6 +67,11 @@ fn main() {
     }
     if cli.tui {
         run_tui(&mut console);
+        return;
+    }
+    if cli.tui_once {
+        let (rows, cols) = terminal_size();
+        draw_frame(&console, cols, rows);
         return;
     }
     if let Some(path) = cli.screenshot {
