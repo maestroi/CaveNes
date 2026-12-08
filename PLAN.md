@@ -92,7 +92,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] R1. Find which layer of the picture is empty. In a throwaway test or eprintln (remove it afterwards), run roms/mario.nes for 300 frames with start pressed at 90 (as scripts/evidence.sh does) and print: ppu.ctrl, ppu.mask, how many nametable bytes are non-zero, how many palette bytes are non-zero, how many framebuffer bytes are non-zero. Paste the real output into NOTES.md and name the first empty layer. No code change.
 - [x] R2a. Fix the first empty layer named in R1 (one function, one edit).
 - [x] R3b. If fewer than 4 colours, repeat R1 on the next layer (print the numbers again, name the next empty or wrong layer in NOTES.md). No code change.
-- [ ] R3c. Fix the next layer named in R3b in one edit.
+- [x] R3c. Fix the next layer named in R3b in one edit.
 - [ ] R4. Run `sh scripts/evidence.sh`. If it reports at least 4 colours, write that number into evidence.min. If it reports fewer, mark this item blocked.
 
 ## Deferred (not planned: cycle-accuracy is too hard for this model; do not pick these up)
