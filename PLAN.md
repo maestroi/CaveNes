@@ -44,7 +44,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P14b.2a.1. Investigate: read IremG101 cpu_write in crates/nes-core/src/mapper/mod.rs (one function) and record in NOTES.md what the code does with each register (0x8000-0x8FFF PRG bank0, 0x9000-0x9FFF mirroring/mode, 0xA000-0xAFFF PRG bank1, 0xB000-0xBFFF CHR bank). No code change.
 - [x] P14b.2a.2. Investigate: add a temporary eprintln trace of cpu_write to 0x8000-0xBFFF in crates/nes-core/src/mapper/mod.rs (one function), run `cargo run -q -p nes-cli -- roms/mario.nes --frames 300 --press start@90`, record the writes mario.nes makes in NOTES.md, then remove the trace. No code change to the mapper.
 - [x] P14b.2b.1. crates/nes-core/src/cartridge.rs parse_ines (line 60): fix the mapper number formula to (data[7] << 4) | (data[6] >> 4) (currently (data[6] >> 4) | (data[7] & 0xF0), which yields 0 for flags6=0x01/flags7=0x02). One edit.
-- [ ] P14b.2b.2. crates/nes-core/src/mapper/mod.rs IremG101 cpu_write (0xB000-0xBFFF branch): fix the chr_banks index so 0xB000-0xBFFF maps to 8 banks (currently addr & 0x0007, so 0xB008+ re-writes idx 0). One edit.
+- [x] P14b.2b.2. crates/nes-core/src/mapper/mod.rs IremG101 cpu_write (0xB000-0xBFFF branch): fix the chr_banks index so 0xB000-0xBFFF maps to 8 banks (currently addr & 0x0007, so 0xB008+ re-writes idx 0). One edit.
 - [ ] P14b.3a. IremG101 ppu_read (mapper/mod.rs): fix CHR bank selection (one function).
 - [ ] P14b.3b. Run `sh scripts/evidence.sh` and paste the output into NOTES.md.
 - [ ] P14c.1. Investigate: run `sh scripts/evidence.sh`, record the output in NOTES.md.
