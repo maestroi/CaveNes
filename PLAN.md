@@ -5,18 +5,30 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 
 ## Tier 1: playable (do these first; each is one focused change)
 
-- [ ] P1. nes-cli: add `--screenshot <file.ppm>` that writes the framebuffer after the last frame as a 256x240 binary PPM (header `P6\n256 240\n255\n`), using the NES palette (reuse the palette table nes-desktop uses, move it into nes-core if needed). Verify: `cargo run -p nes-cli -- roms/mario.nes --frames 120 --screenshot /tmp/m.ppm` writes a 184335-byte file.
+- [ ] P1. nes-cli: add `--screenshot <file.ppm>` that writes the framebuffer after the last frame as a 256x240 binary PPM (header `P6\n256 240\n255\n`), using the NES palette (reuse the palette table nes-desktop uses, move it into nes-core if needed).
+- [ ] P1.2. Verify: `cargo run -p nes-cli -- roms/mario.nes --frames 120 --screenshot /tmp/m.ppm` writes a 184335-byte file.
 - [ ] P2. Add scripts/mario.sh (not part of check.sh): runs mario.nes for 300 frames with --screenshot and prints how many distinct colours the PPM has. Run it and record the starting result in NOTES.md.
 - [ ] P3. nestest: find the first mismatching log line in tests/nestest.rs. The official-opcode part of nestest ends near line 5000; if the first mismatch is earlier, fix that one opcode, otherwise note in NOTES.md that the remaining mismatches are unofficial opcodes (not needed for Mario).
-- [ ] P4. PPU background scrolling: $2005/$2006 writes (with the write toggle) and the $2000 nametable bits set the scroll position, and render_background uses them, with the cartridge's mirroring. Verify with a unit test that draws a known tile at a scrolled offset.
-- [ ] P5. Sprites: OAM DMA ($4014), $2003/$2004, and render_sprites honouring flip bits, priority and palette for 8x8 sprites. Verify with a unit test.
-- [ ] P6. Sprite-0 hit: set $2002 bit 6 when sprite 0's opaque pixel overlaps an opaque background pixel, clear it on the pre-render line (scanline accuracy is enough; Mario needs it for the status bar). Verify with a unit test.
-- [ ] P7. Controller: $4016 strobe and serial read of A, B, Select, Start, Up, Down, Left, Right, with a Console API to set the button state. Verify with a unit test.
-- [ ] P8. nes-cli: `--press <button>@<frame>` (repeatable, held for 5 frames) so a headless run can press Start. Verify: a screenshot after Start at frame 90 differs from one without.
-- [ ] P9. Run scripts/mario.sh with Start pressed at frame 90 and look at what the screenshot shows (Tier 1 needs title screen then level 1-1 scenery with 8 or more distinct colours). Fix the single most important visible problem you find and record the rest in NOTES.md.
-- [ ] P10. nes-desktop: keyboard input (arrows, Z=B, X=A, Enter=Start, Right Shift=Select) wired to the controller API, 60 fps frame pacing. Verify: `cargo check -p nes-desktop` is green.
-- [ ] P11. nes-cli `--tui`: draw the framebuffer in the terminal with ANSI 24-bit colour and half-block characters (two pixel rows per character row, downscaled to fit), reading keys from the terminal in raw mode; works over SSH. Verify: `--frames 120 --tui-once` prints one frame to stdout.
-- [ ] P12. Basic audio in nes-desktop: mix pulse, triangle and noise into the SDL2 audio queue (exactness does not matter). Verify: `cargo check -p nes-desktop` is green.
+- [ ] P4a. PPU: $2005/$2006 writes (with the write toggle) and the $2000 nametable bits set the scroll position.
+- [ ] P4b. PPU: render_background uses the scroll position and the cartridge's mirroring.
+- [ ] P4c. Verify: unit test draws a known tile at a scrolled offset.
+- [ ] P5a. Sprites: OAM DMA ($4014) and $2003/$2004.
+- [ ] P5b. Sprites: render_sprites honouring flip bits, priority and palette for 8x8 sprites.
+- [ ] P5c. Verify: unit test.
+- [ ] P6a. Sprite-0 hit: set $2002 bit 6 when sprite 0's opaque pixel overlaps an opaque background pixel, clear it on the pre-render line (scanline accuracy is enough; Mario needs it for the status bar).
+- [ ] P6b. Verify: unit test.
+- [ ] P7a. Controller: $4016 strobe and serial read of A, B, Select, Start, Up, Down, Left, Right, with a Console API to set the button state.
+- [ ] P7b. Verify: unit test.
+- [ ] P8a. nes-cli: `--press <button>@<frame>` (repeatable, held for 5 frames) so a headless run can press Start.
+- [ ] P8b. Verify: a screenshot after Start at frame 90 differs from one without.
+- [ ] P9a. Run scripts/mario.sh with Start pressed at frame 90 and look at what the screenshot shows (Tier 1 needs title screen then level 1-1 scenery with 8 or more distinct colours). Record what it shows in NOTES.md.
+- [ ] P9b. Fix the single most important visible problem found in P9a and record the rest in NOTES.md.
+- [ ] P10a. nes-desktop: keyboard input (arrows, Z=B, X=A, Enter=Start, Right Shift=Select) wired to the controller API, 60 fps frame pacing.
+- [ ] P10b. Verify: `cargo check -p nes-desktop` is green.
+- [ ] P11a. nes-cli `--tui`: draw the framebuffer in the terminal with ANSI 24-bit colour and half-block characters (two pixel rows per character row, downscaled to fit), reading keys from the terminal in raw mode; works over SSH.
+- [ ] P11b. Verify: `--frames 120 --tui-once` prints one frame to stdout.
+- [ ] P12a. Basic audio in nes-desktop: mix pulse, triangle and noise into the SDL2 audio queue (exactness does not matter).
+- [ ] P12b. Verify: `cargo check -p nes-desktop` is green.
 - [ ] P13. Update COMPATIBILITY.md with the real Tier 1 results (what renders, what is playable, what is not).
 
 ## Tier 2: accuracy (stretch; only after Tier 1; a hard item gets blocked, not forced)
@@ -49,8 +61,9 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 7b.3b.2b.2b.2b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm write() 0x0 immediate-fire (ppu/mod.rs:74-77) is the source, not tick() dot-2.
 - [!] 7b.3b.2b.2b.2. Fix write() 0x0 in ppu/mod.rs only: do not set nmi_pending immediately when the VBL flag is set; let the tick() dot-2 path fire (or per the recorded investigation). Verify 07-nmi_on_timing passes via ./scripts/check.sh and lock into ratchet PASSING.
 - [x] 8a. Investigate 08-nmi_off_timing: run the test, record the exact failing line/dot and which path (write() 0x0 disable vs tick() dot-2) fires the NMI. No code change.
-- [ ] 8b. Fix the one function/edit identified in 8a (e.g. write() 0x0 in ppu/mod.rs). Verify via ./scripts/check.sh; lock 08-nmi_off_timing into ratchet PASSING if green.
-- [ ] 8c. If 8b is insufficient, fix the other path (tick() dot-2 in ppu/mod.rs) — one function. Verify via ./scripts/check.sh; lock into ratchet PASSING if green.
+- [ ] 8b. Fix the one function/edit identified in 8a (e.g. write() 0x0 in ppu/mod.rs).
+- [ ] 8c. If 8b is insufficient, fix the other path (tick() dot-2 in ppu/mod.rs) — one function.
+- [ ] 8d. Verify via ./scripts/check.sh; lock 08-nmi_off_timing into ratchet PASSING if green.
 - [ ] 9. PPU: fix even/odd frames (09-even_odd_frames).
 - [ ] 10. PPU: fix even/odd timing (10-even_odd_timing).
 - [ ] 11. APU: fix length counter (1-len_ctr).
@@ -69,7 +82,8 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [ ] 24. CPU: fix zp_xy timeout (05-zp_xy).
 - [ ] 25. CPU: fix abs_xy timeout (07-abs_xy).
 - [ ] 26a. Diagnose cpu_timing_test: decide screen-based check vs document deferral.
-- [ ] 26b. Implement the chosen approach (screen-based check or deferral note). Verify mario.nes renders a real game (screenshot/manual check).
+- [ ] 26b. Implement the chosen approach (screen-based check or deferral note).
+- [ ] 26b.2. Verify mario.nes renders a real game (screenshot/manual check).
 - [ ] 27b. Desktop: update COMPATIBILITY.md with real results.
 
 Rules: one increment per session. If tests fail, stop and report — do not paper over.
