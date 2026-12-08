@@ -125,13 +125,13 @@ impl Console {
         let scroll_x = self.ppu.scroll & 0x1f;
         let scroll_y = (self.ppu.scroll >> 8) & 0x1f;
         for scanline in 0..240u16 {
-            let eff_y = scanline + scroll_y;
+            let eff_y = (scanline + scroll_y) % 240;
             let tile_row = eff_y / 8;
             let tile_row_in_tile = eff_y % 8;
             for x in 0..256u16 {
-                let eff_x = x + scroll_x;
+                let eff_x = (x + scroll_x) % 256;
                 let tile_col = eff_x / 8;
-                let tile_idx = self.nametables[(nametable_base + tile_row * 32 + tile_col) as usize] as u16;
+                let tile_idx = self.nametables[self.nametable_index(0x2000 + nametable_base + tile_row * 32 + tile_col)] as u16;
                 let tile_addr = tile_idx * 16 + tile_row_in_tile * 2;
                 let lo = self.mapper.ppu_read(tile_addr);
                 let hi = self.mapper.ppu_read(tile_addr + 1);
