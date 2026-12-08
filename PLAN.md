@@ -29,16 +29,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 7b.3b.2b.2b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and which path (write() 0x0 immediate-fire vs tick() dot-2) fires the early NMI.
 - [x] 7b.3b.2b.2b.2a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm the early NMI comes from write() 0x0 immediate-fire (not tick() dot-2).
 - [x] 7b.3b.2b.2b.2b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm write() 0x0 immediate-fire (ppu/mod.rs:74-77) is the source, not tick() dot-2.
-- [ ] 7b.3b.2b.2b.2b.2. Fix write() 0x0 in ppu/mod.rs only: do not set nmi_pending immediately when the VBL flag is set; let the tick() dot-2 path fire (or per the recorded investigation).
-- [ ] 7b.3b.2b.2b.2b.3. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
-- [ ] 7b.3b.2b.2b.2c. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
-- [ ] 7b.3b.2b.2b.2d. Lock 07-nmi_on_timing into ratchet PASSING.
-- [ ] 7b.3b.2b.2b.3. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
-- [ ] 7b.3b.2b.2c. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
-- [ ] 7b.3b.2b.3. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
-- [ ] 7b.3b.2c. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
-- [ ] 7b.3c. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
-- [ ] 7b.4. Verify 07-nmi_on_timing passes via ./scripts/check.sh and lock into ratchet PASSING.
+- [ ] 7b.3b.2b.2b.2. Fix write() 0x0 in ppu/mod.rs only: do not set nmi_pending immediately when the VBL flag is set; let the tick() dot-2 path fire (or per the recorded investigation). Verify 07-nmi_on_timing passes via ./scripts/check.sh and lock into ratchet PASSING.
 - [ ] 8. PPU: fix NMI off timing (08-nmi_off_timing).
 - [ ] 9. PPU: fix even/odd frames (09-even_odd_frames).
 - [ ] 10. PPU: fix even/odd timing (10-even_odd_timing).
@@ -58,8 +49,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [ ] 24. CPU: fix zp_xy timeout (05-zp_xy).
 - [ ] 25. CPU: fix abs_xy timeout (07-abs_xy).
 - [ ] 26a. Diagnose cpu_timing_test: decide screen-based check vs document deferral.
-- [ ] 26b. Implement the chosen approach (screen-based check or deferral note).
-- [ ] 27a. Desktop: verify mario.nes renders a real game (screenshot/manual check).
+- [ ] 26b. Implement the chosen approach (screen-based check or deferral note). Verify mario.nes renders a real game (screenshot/manual check).
 - [ ] 27b. Desktop: update COMPATIBILITY.md with real results.
 
 Rules: one increment per session. If tests fail, stop and report — do not paper over.
