@@ -83,16 +83,17 @@ fn main() {
 }
 
 fn set_key(console: &mut nes_core::Console, key: Keycode, down: bool) {
-    let c = &mut console.controller;
-    match key {
-        Keycode::Up => c.up = down,
-        Keycode::Down => c.down = down,
-        Keycode::Left => c.left = down,
-        Keycode::Right => c.right = down,
-        Keycode::Z => c.a = down,
-        Keycode::X => c.b = down,
-        Keycode::Return => c.start = down,
-        Keycode::Backspace => c.select = down,
-        _ => {}
-    }
+    use nes_core::controller::Button;
+    let button = match key {
+        Keycode::Up => Button::Up,
+        Keycode::Down => Button::Down,
+        Keycode::Left => Button::Left,
+        Keycode::Right => Button::Right,
+        Keycode::Z => Button::B,
+        Keycode::X => Button::A,
+        Keycode::Return => Button::Start,
+        Keycode::RShift => Button::Select,
+        _ => return,
+    };
+    console.set_button(button, down);
 }
