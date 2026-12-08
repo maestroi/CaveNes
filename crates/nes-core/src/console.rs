@@ -89,6 +89,12 @@ impl Console {
                     self.nametable_write(addr, val);
                 }
             }
+            0x4014 => {
+                for i in 0..256u16 {
+                    self.ppu.oam[i as usize] = self.ram[((val as u16) << 8 | i) as usize & 0x07ff];
+                }
+                self.ppu.oam_addr = 0;
+            }
             0x4016 => self.controller.write(val),
             0x4017 => {},
             0x4000..=0x401f => self.apu.write(addr, val),

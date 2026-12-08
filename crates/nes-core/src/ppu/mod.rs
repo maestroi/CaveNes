@@ -86,10 +86,8 @@ impl Ppu {
             0x2 => {}
             0x3 => { self.oam_addr = val; }
             0x4 => {
-                if self.oam_addr < 0xff {
-                    self.oam[self.oam_addr as usize] = val;
-                    self.oam_addr = self.oam_addr.wrapping_add(1);
-                }
+                self.oam[self.oam_addr as usize] = val;
+                self.oam_addr = self.oam_addr.wrapping_add(1);
             }
             0x5 | 0x6 => {
                 if !self.write_toggle {
