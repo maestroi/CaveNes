@@ -11,7 +11,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P3a. Run `cargo test -p nes-core --test nestest` and record the first mismatching log line (or "none") in NOTES.md.
 - [x] P3b. If P3a found a mismatch before the official-opcode boundary (~line 5000), fix that one opcode in crates/nes-core/src/cpu/execute.rs (exact function named in P3a's NOTES.md entry); otherwise record in NOTES.md that nestest passes fully (8991/8991) and no unofficial-opcode tail remains.
 - [x] P4a.1. Investigate: record in NOTES.md how $2005/$2006 writes (with the write toggle) and the $2000 nametable bits should set the scroll position (read ppu/mod.rs write() and console.rs render_background). No code change.
-- [ ] P4a.2. ppu/mod.rs write(): add the $2005/$2006 write toggle so the two addresses alternate high/low bits. One function.
+- [x] P4a.2. ppu/mod.rs write(): add the $2005/$2006 write toggle so the two addresses alternate high/low bits. One function.
 - [ ] P4a.3. ppu/mod.rs: store the scroll position from the $2005/$2006 writes (addr). One function.
 - [ ] P4a.4. console.rs render_background: use the stored scroll position and the $2000 nametable bits (ctrl bits 0-1) for the background nametable base. One function.
 - [ ] P4b. PPU: render_background uses the scroll position and the cartridge's mirroring.
