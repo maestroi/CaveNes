@@ -129,6 +129,9 @@ impl Ppu {
         if self.dot == 2 && self.scanline == 261 {
             self.status &= !0x80;
         }
+        if self.dot == 0 && self.scanline == 240 {
+            self.status &= !0x40;
+        }
     }
 
     pub fn clear_nmi(&mut self) { self.nmi_pending = false; }

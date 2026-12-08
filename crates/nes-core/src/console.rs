@@ -154,6 +154,7 @@ impl Console {
         }
         let sprite_size = if self.ppu.ctrl & 0x04 != 0 { 16 } else { 8 };
         let sprites_in_front = self.ppu.ctrl & 0x20 != 0;
+        let mut sprite0_hit = false;
         for i in 0..64 {
             let base = i * 4;
             let y = self.ppu.oam[base] as i16;
@@ -182,12 +183,14 @@ impl Console {
                     let pixel = ((lo >> bit) & 1) | ((hi >> bit) & 1) << 1;
                     if pixel == 0 { continue; }
                     let bg = self.ppu.framebuffer[(scanline * 256 + sx) as usize];
+                    if i == 0 && bg != 0 { sprite0_hit = true; }
                     if !sprites_in_front && bg != 0 { continue; }
                     let palette_idx = 4 + palette * 4 + pixel;
                     self.ppu.framebuffer[(scanline * 256 + sx) as usize] = palette_idx;
                 }
             }
         }
+        if sprite0_hit { self.ppu.status |= 0x40; }
     }
 
     pub fn step(&mut self) {
@@ -344,5 +347,33 @@ mod sprite_tests {
         c.ppu.oam[0..4].copy_from_slice(&[0, 0, 0x02, 0]);
         c.render_sprites();
         assert_eq!(c.ppu.framebuffer[0], 13);
+    }
+
+    #[test]
+    fn sprite0_hit_sets_status_bit6() {
+        let mut c = console();
+        set_chr(&mut c, 0, [(0xFF, 0x00), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]);
+        c.ppu.mask = 0x02;
+        c.ppu.ctrl = 0;
+        for i in 0..64 { c.ppu.oam[i * 4] = 0xFF; }
+        c.ppu.framebuffer[0] = 5; // opaque bg
+        c.ppu.oam[0..4].copy_from_slice(&[0, 0, 0x00, 0]);
+        c.render_sprites();
+        assert_eq!(c.ppu.status & 0x40, 0x40);
+        // no overlap -> no hit
+        c.ppu.status = 0;
+        c.ppu.framebuffer.fill(0);
+        c.render_sprites();
+        assert_eq!(c.ppu.status & 0x40, 0);
+    }
+
+    #[test]
+    fn sprite0_hit_cleared_on_pre_render_line() {
+        let mut c = console();
+        c.ppu.status = 0x40;
+        c.ppu.scanline = 239;
+        c.ppu.dot = 340;
+        c.ppu.tick(); // -> scanline 240 dot 0
+        assert_eq!(c.ppu.status & 0x40, 0);
     }
 }
