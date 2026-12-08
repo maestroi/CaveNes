@@ -674,7 +674,7 @@ impl IremG101 {
             }
             0xa000..=0xafff => self.prg_bank1 = val & 0x0f,
             0xb000..=0xbfff => {
-                let idx = (addr & 0x0007) as usize;
+                let idx = ((addr & 0x0fff) >> 9) as usize;
                 if idx < 8 { self.chr_banks[idx] = val & 0xff; }
             }
             _ => {}
