@@ -41,7 +41,8 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P14a. Mario renders one black colour (see `sh scripts/evidence.sh`). Investigate only: record in NOTES.md, from real output (eprintln or a throwaway test, then remove it), the mapper number nes-core detects for roms/mario.nes (its header has junk bytes 10-15; the loader must ignore them, and mapper 32 looks wrong), PPU ctrl/mask after 300 frames, whether $2001 ever enables rendering, and the count of non-zero nametable bytes and palette entries.
 - [x] P14b.0a. crates/nes-core/src/cartridge.rs line 60: the mapper number is computed as (data[6] >> 4) | (data[7] << 4), which for flags7=0x02 gives 32 instead of 0 (the u8 shift is also wrong). Replace it with (data[6] >> 4) as u16 | (data[7] & 0xF0) as u16. One edit.
 - [x] P14b.0b. Run sh scripts/evidence.sh and paste the output into NOTES.md.
-- [ ] P14b.2. IremG101 cpu_write (mapper/mod.rs): fix the bank-switch register handling (one function).
+- [ ] P14b.2a. Investigate IremG101 cpu_write (mapper/mod.rs): record in NOTES.md the exact bank-switch register bug (what mario.nes writes vs what the code does). No code change.
+- [ ] P14b.2b. IremG101 cpu_write (mapper/mod.rs): apply the one edit identified in P14b.2a. One function.
 - [ ] P14b.3a. IremG101 ppu_read (mapper/mod.rs): fix CHR bank selection (one function).
 - [ ] P14b.3b. Run `sh scripts/evidence.sh` and paste the output into NOTES.md.
 - [ ] P14c.1. Investigate: run `sh scripts/evidence.sh`, record the output in NOTES.md.
