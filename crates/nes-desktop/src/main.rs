@@ -6,6 +6,8 @@ use nes_core::PALETTE;
 use sdl2::keyboard::Keycode;
 use sdl2::rect::Rect;
 use sdl2::video::Window;
+use sdl2::audio::{AudioCallback, AudioSpecDesired};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 #[derive(Parser)]
@@ -19,6 +21,15 @@ struct Cli {
 }
 
 
+
+struct ApuSample { current: Arc<Mutex<f32>> }
+impl AudioCallback for ApuSample {
+    type Channel = f32;
+    fn callback(&mut self, out: &mut [f32]) {
+        let v = *self.current.lock().unwrap();
+        for x in out.iter_mut() { *x = v; }
+    }
+}
 
 fn main() {
     let cli = Cli::parse();
@@ -39,6 +50,11 @@ fn main() {
         .create_texture_streaming(sdl2::pixels::PixelFormatEnum::RGB24, (256, 240))
         .expect("texture failed");
 
+    let audio = sdl.audio().expect("audio init failed");
+    let current_sample = Arc::new(Mutex::new(0.0f32));
+    let audio_device = audio.open_playback(None, AudioSpecDesired { freq: Some(44100), channels: Some(1), samples: None }, |_| ApuSample { current: current_sample.clone() }).expect("audio open failed");
+    audio_device.resume();
+
     let mut event_pump = sdl.event_pump().expect("event pump failed");
     let mut running = true;
     let mut frame_start = Instant::now();
@@ -57,6 +73,8 @@ fn main() {
         for _ in 0..29780 {
             console.step();
         }
+
+        *current_sample.lock().unwrap() = console.apu.output_sample();
 
         // Build RGB24 buffer from framebuffer + palette.
         let mut buf = vec![0u8; 256 * 240 * 3];
