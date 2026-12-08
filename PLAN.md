@@ -25,7 +25,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 7b.3b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
 - [x] 7b.3b.2a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
 - [x] 7b.3b.2b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
-- [ ] 7b.3b.2b.2a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
+- [x] 7b.3b.2b.2a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
 - [ ] 7b.3b.2b.2b. Fix tick() dot-2 NMI path in ppu/mod.rs only (one function): set nmi_pending at scanline 241 dot 2 only when ctrl bit 7 set and not suppressed; keep status clear at 261 dot 2.
 - [ ] 7b.3b.2b.2c. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
 - [ ] 7b.3b.2b.3. Verify 07-nmi_on_timing passes via ./scripts/check.sh.
