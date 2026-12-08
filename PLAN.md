@@ -47,7 +47,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P14b.2b.2. crates/nes-core/src/mapper/mod.rs IremG101 cpu_write (0xB000-0xBFFF branch): fix the chr_banks index so 0xB000-0xBFFF maps to 8 banks (currently addr & 0x0007, so 0xB008+ re-writes idx 0). One edit.
 - [x] P14b.3a. IremG101 ppu_read (mapper/mod.rs): fix CHR bank selection (one function).
 - [x] P14b.3b. Run `sh scripts/evidence.sh` and paste the output into NOTES.md.
-- [ ] P14c.1. Investigate: run `sh scripts/evidence.sh`, record the output in NOTES.md.
+- [x] P14c.1. Investigate: run `sh scripts/evidence.sh`, record the output in NOTES.md.
 - [ ] P14c.2. Fix the next root cause (one function).
 - [ ] P14c.3. Verify: run `sh scripts/evidence.sh`, paste the output into NOTES.md.
 - [ ] P14c.4. If evidence.sh reports at least 8 colours, write 8 into evidence.min and paste the output into NOTES.md.

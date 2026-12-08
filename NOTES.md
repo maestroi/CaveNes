@@ -104,3 +104,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P14b.2b.2: IremG101 cpu_write 0xB000-0xBFFF branch now indexes chr_banks with ((addr & 0x0fff) >> 9) (8 banks of 512B) instead of addr & 0x0007 (which re-wrote idx 0 for 0xB008+). ./verify.sh green (evidence: 1 distinct colour).
 - P14b.3a: IremG101 ppu_read used addr>>10 (1KB banks) and bank*0x400; cpu_write uses 512B banks (idx=(addr&0x0fff)>>9). Fixed to addr>>9 / bank*0x200 + (addr&0x1ff). ./verify.sh green; evidence still 1 distinct colour (expected — evidence check is P14b.3b).
 - P14b.3b: evidence.sh after P14b.3a (ppu_read CHR bank fix): "evidence: 1 distinct colours in the mario frame (required >= 1)". Still blank — next root cause is P14c. ./verify.sh green.
+- P14c.1: evidence.sh after P14b.3b: "evidence: 1 distinct colours in the mario frame (required >= 1)". Still blank — next root cause is P14c.2. ./verify.sh green.
