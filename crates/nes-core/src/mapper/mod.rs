@@ -11,6 +11,7 @@ pub enum Mapper {
     CnRom(CnRom),
     Mm3(Mm3),
     AxRom(AxRom),
+    IremG101(IremG101),
 }
 
 impl Mapper {
@@ -30,6 +31,7 @@ impl Mapper {
             3 => Mapper::CnRom(CnRom::new(cart)),
             4 => Mapper::Mm3(Mm3::new(cart)),
             7 => Mapper::AxRom(AxRom::new(cart)),
+            32 => Mapper::IremG101(IremG101::new(cart)),
             m => return Err(crate::cartridge::CartridgeError::UnsupportedMapper(m)),
         };
         Ok(mapper)
@@ -43,6 +45,7 @@ impl Mapper {
             Mapper::CnRom(m) => m.mirroring,
             Mapper::Mm3(m) => m.mirroring,
             Mapper::AxRom(m) => m.mirroring,
+            Mapper::IremG101(m) => m.mirroring,
         }
     }
 
@@ -54,6 +57,7 @@ impl Mapper {
             Mapper::CnRom(x) => x.mirroring = m,
             Mapper::Mm3(x) => x.mirroring = m,
             Mapper::AxRom(x) => x.mirroring = m,
+            Mapper::IremG101(x) => x.mirroring = m,
         }
     }
 
@@ -65,6 +69,7 @@ impl Mapper {
             Mapper::CnRom(m) => m.cpu_read(addr),
             Mapper::Mm3(m) => m.cpu_read(addr),
             Mapper::AxRom(m) => m.cpu_read(addr),
+            Mapper::IremG101(m) => m.cpu_read(addr),
         }
     }
 
@@ -76,6 +81,7 @@ impl Mapper {
             Mapper::CnRom(m) => m.cpu_write(addr, val),
             Mapper::Mm3(m) => m.cpu_write(addr, val),
             Mapper::AxRom(m) => m.cpu_write(addr, val),
+            Mapper::IremG101(m) => m.cpu_write(addr, val),
         }
     }
 
@@ -87,6 +93,7 @@ impl Mapper {
             Mapper::CnRom(m) => m.ppu_read(addr),
             Mapper::Mm3(m) => m.ppu_read(addr),
             Mapper::AxRom(m) => m.ppu_read(addr),
+            Mapper::IremG101(m) => m.ppu_read(addr),
         }
     }
 
@@ -98,6 +105,7 @@ impl Mapper {
             Mapper::CnRom(m) => m.ppu_write(addr, val),
             Mapper::Mm3(m) => m.ppu_write(addr, val),
             Mapper::AxRom(m) => m.ppu_write(addr, val),
+            Mapper::IremG101(m) => m.ppu_write(addr, val),
         }
     }
 
@@ -580,6 +588,66 @@ impl AxRom {
             if idx < self.chr_rom.len() {
                 self.chr_rom[idx]
             } else if addr < self.chr_ram.len() as u16 {
+                self.chr_ram[addr as usize]
+            } else {
+                0
+            }
+        } else {
+            0
+        }
+    }
+    fn ppu_write(&mut self, addr: u16, val: u8) {
+        if addr < 0x2000 && addr < self.chr_ram.len() as u16 {
+            self.chr_ram[addr as usize] = val;
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct IremG101 {
+    pub prg_rom: Vec<u8>,
+    pub chr_rom: Vec<u8>,
+    pub prg_ram: Vec<u8>,
+    pub chr_ram: Vec<u8>,
+    pub mirroring: Mirroring,
+}
+
+impl IremG101 {
+    fn new(cart: &Cartridge) -> Self {
+        Self {
+            prg_rom: cart.prg_rom.clone(),
+            chr_rom: cart.chr_rom.clone(),
+            prg_ram: vec![0u8; cart.prg_ram_size.max(8 * 1024)],
+            chr_ram: vec![0u8; cart.chr_ram_size.max(8 * 1024)],
+            mirroring: cart.mirroring,
+        }
+    }
+    fn cpu_read(&mut self, addr: u16) -> u8 {
+        if addr < 0x8000 {
+            if addr >= 0x6000 {
+                let offset = (addr - 0x6000) as usize;
+                if offset < self.prg_ram.len() {
+                    return self.prg_ram[offset];
+                }
+            }
+            return 0;
+        }
+        let offset = (addr - 0x8000) as usize;
+        if offset < self.prg_rom.len() { self.prg_rom[offset] } else { 0 }
+    }
+    fn cpu_write(&mut self, addr: u16, val: u8) {
+        if addr >= 0x6000 && addr < 0x8000 {
+            let offset = (addr - 0x6000) as usize;
+            if offset < self.prg_ram.len() {
+                self.prg_ram[offset] = val;
+            }
+        }
+    }
+    fn ppu_read(&mut self, addr: u16) -> u8 {
+        if addr < 0x2000 {
+            if (addr as usize) < self.chr_rom.len() {
+                self.chr_rom[addr as usize]
+            } else if (addr as usize) < self.chr_ram.len() {
                 self.chr_ram[addr as usize]
             } else {
                 0
