@@ -74,3 +74,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P9b.2: IremG101 cpu_write now handles $8000-$8FFF (PRG bank0), $9000-$9FFF (mirroring + PRG mode), $A000-$AFFF (PRG bank1), $B000-$BFFF (per-1KB CHR bank select). Reads wired to the registers (PRG fixed second-to-last/last banks, CHR 1KB banks). mario.nes still runs (5 frames, 553302 cycles). Verified via ./verify.sh.
 - P9b.3: scripts/mario.sh (300 frames) runs; screenshot has 1 distinct colour (blank/near-black) — mapper 32 loads but rendering still not a real game (Tier 1 not met). Verified via ./verify.sh.
 - P10a: nes-desktop keyboard wired to controller API via console.set_button; mapping now arrows, Z=B, X=A, Enter=Start, Right Shift=Select (was Z=A/X=B/Backspace=Select). 60 fps pacing (16.666ms) already present. Verified via ./verify.sh.
+- P10b: cargo check -p nes-desktop green (only pre-existing dead_code warning in nes-core); ./verify.sh green. No code change.
