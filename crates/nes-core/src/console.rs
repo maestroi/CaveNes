@@ -78,7 +78,12 @@ impl Console {
             0x2000..=0x3fff => {
                 if addr < 0x3000 && (addr & 0x0007) < 8 {
                     if addr & 0x0007 == 0x07 {
-                        self.mapper.ppu_write(self.ppu.addr, val);
+                        let a = self.ppu.addr;
+                        if a >= 0x3F00 {
+                            self.palette[(a - 0x3F00) as usize] = val;
+                        } else {
+                            self.nametable_write(0x2000 + a, val);
+                        }
                         self.ppu.advance_addr();
                     } else {
                         self.ppu.write(addr, val);
