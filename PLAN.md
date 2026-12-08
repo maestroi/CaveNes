@@ -74,7 +74,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 7a. Diagnose 07-nmi_on_timing: run the test, record the exact failing output (expected vs actual).
 - [x] 7b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and which path (write 0x0 immediate-fire vs tick dot-2) fires the early NMI.
 - [!] 7b.2. Fix the early NMI in ppu/mod.rs write() (0x0 immediate-fire) — one function.
-- [ ] 7b.2a. Remove the write() 0x0 immediate-fire branch entirely (ppu/mod.rs:81-83); let tick() dot-2 path fire NMI. Verify 07-nmi_on_timing passes via cargo test -p nes-core --test ppu_vbl_nmi.
+- [!] 7b.2a. Remove the write() 0x0 immediate-fire branch entirely (ppu/mod.rs:81-83); let tick() dot-2 path fire NMI. Verify 07-nmi_on_timing passes via cargo test -p nes-core --test ppu_vbl_nmi.
 - [x] 7b.3a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and which path (write 0x0 immediate-fire vs tick dot-2) fires the early NMI.
 - [x] 7b.3b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
 - [x] 7b.3b.2a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm whether tick() dot-2 (ppu/mod.rs) or write() immediate-fire fires the early NMI.
@@ -84,17 +84,17 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] 7b.3b.2b.2b.2a. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm the early NMI comes from write() 0x0 immediate-fire (not tick() dot-2).
 - [x] 7b.3b.2b.2b.2b.1. Investigate 07-nmi_on_timing: run the test, record the exact failing line/dot and confirm write() 0x0 immediate-fire (ppu/mod.rs:74-77) is the source, not tick() dot-2.
 - [!] 7b.3b.2b.2b.2. Fix write() 0x0 in ppu/mod.rs only: do not set nmi_pending immediately when the VBL flag is set; let the tick() dot-2 path fire (or per the recorded investigation). Verify 07-nmi_on_timing passes via ./scripts/check.sh and lock into ratchet PASSING.
-- [ ] 7b.3b.2b.2b.2a. Same fix, smaller step: delete the `if val & 0x80 != 0 && !was_enabled && self.status & 0x80 != 0 { self.nmi_pending = true; }` block in write() 0x0 (ppu/mod.rs); keep everything else. Verify 07-nmi_on_timing passes.
+- [!] 7b.3b.2b.2b.2a. Same fix, smaller step: delete the `if val & 0x80 != 0 && !was_enabled && self.status & 0x80 != 0 { self.nmi_pending = true; }` block in write() 0x0 (ppu/mod.rs); keep everything else. Verify 07-nmi_on_timing passes.
 - [x] 8a. Investigate 08-nmi_off_timing: run the test, record the exact failing line/dot and which path (write() 0x0 disable vs tick() dot-2) fires the NMI. No code change.
 - [!] 8b. Fix the one function/edit identified in 8a (e.g. write() 0x0 in ppu/mod.rs).
-- [ ] 8b.1. Fix tick() dot-2 NMI path (ppu/mod.rs:115-119): fire only when ctrl bit 7 is set at dot 2 (after any CPU write at that dot); verify 08-nmi_off_timing passes via cargo test -p nes-core --test ppu_vbl_nmi.
+- [!] 8b.1. Fix tick() dot-2 NMI path (ppu/mod.rs:115-119): fire only when ctrl bit 7 is set at dot 2 (after any CPU write at that dot); verify 08-nmi_off_timing passes via cargo test -p nes-core --test ppu_vbl_nmi.
 - [!] 8c. If 8b is insufficient, fix the other path (tick() dot-2 in ppu/mod.rs) — one function.
-- [ ] 8c.1. If 8b.1 fails, move the dot-2 NMI check to dot 3 (or re-check ctrl after the write) in tick(); verify 08-nmi_off_timing passes.
+- [!] 8c.1. If 8b.1 fails, move the dot-2 NMI check to dot 3 (or re-check ctrl after the write) in tick(); verify 08-nmi_off_timing passes.
 - [x] 8d. Verify via ./scripts/check.sh; lock 08-nmi_off_timing into ratchet PASSING if green.
 - [x] 9a. Investigate 09-even_odd_frames: run the test, record the exact failing output and which path (tick() max_dot/even_frame in ppu/mod.rs) is wrong. No code change.
 - [!] 9b.1. tick() in ppu/mod.rs: fix the max_dot condition — odd frame skips 1 clock when rendering enabled (mask & 0x08), else 341. One edit.
-- [ ] 9b.1a. Investigate 09-even_odd_frames: record the exact failing line/dot and which path (max_dot vs even_frame toggle at scanline>=262) is wrong. No code change.
-- [ ] 9b.1b. Fix the path named in 9b.1a (one edit in tick()); verify 09-even_odd_frames passes via cargo test -p nes-core --test ppu_vbl_nmi.
+- [!] 9b.1a. Investigate 09-even_odd_frames: record the exact failing line/dot and which path (max_dot vs even_frame toggle at scanline>=262) is wrong. No code change.
+- [!] 9b.1b. Fix the path named in 9b.1a (one edit in tick()); verify 09-even_odd_frames passes via cargo test -p nes-core --test ppu_vbl_nmi.
 - [x] R1. Find which layer of the picture is empty. In a throwaway test or eprintln (remove it afterwards), run roms/mario.nes for 300 frames with start pressed at 90 (as scripts/evidence.sh does) and print: ppu.ctrl, ppu.mask, how many nametable bytes are non-zero, how many palette bytes are non-zero, how many framebuffer bytes are non-zero. Paste the real output into NOTES.md and name the first empty layer. No code change.
 - [x] R2a. Fix the first empty layer named in R1 (one function, one edit).
 - [x] R3b. If fewer than 4 colours, repeat R1 on the next layer (print the numbers again, name the next empty or wrong layer in NOTES.md). No code change.
@@ -103,9 +103,9 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 
 ## Milestone gaps (from ACCEPTANCE.md)
 
-- [ ] 06b. Verify 06-suppression passes (currently fails: lines 05-06 still NMI); fix the dot-1 suppression path in ppu/mod.rs if needed. Verify via cargo test -p nes-core --test ppu_vbl_nmi.
-- [ ] M7. blargg instr_test-v5: fix 07-abs_xy (E3 ISC abs,X / F3 ISC abs,Y timeout) — one function in cpu/execute.rs; verify `cargo test -p nes-core --test blargg` shows 16/16. (Note: deferred item 25 covers this; picking it up only if the milestone is required.)
-- [ ] M8. Update COMPATIBILITY.md with real verified results (nestest 8991/8991, instr 15/16, ppu 4/10, mario 7 colours); verify by reading the file.
+- [!] 06b. Verify 06-suppression passes (currently fails: lines 05-06 still NMI); fix the dot-1 suppression path in ppu/mod.rs if needed. Verify via cargo test -p nes-core --test ppu_vbl_nmi.
+- [!] M7. blargg instr_test-v5: fix 07-abs_xy (E3 ISC abs,X / F3 ISC abs,Y timeout) — one function in cpu/execute.rs; verify `cargo test -p nes-core --test blargg` shows 16/16. (Note: deferred item 25 covers this; picking it up only if the milestone is required.)
+- [!] M8. Update COMPATIBILITY.md with real verified results (nestest 8991/8991, instr 15/16, ppu 4/10, mario 7 colours); verify by reading the file.
 
 ## Deferred (not planned: cycle-accuracy is too hard for this model; do not pick these up)
 - (deferred) 9b.2. tick() in ppu/mod.rs: fix the even_frame toggle timing (toggle at the correct scanline boundary, not scanline >= 262). One edit.
