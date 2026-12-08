@@ -67,3 +67,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P6b: sprite-0 hit unit tests already present (sprite0_hit_sets_status_bit6, sprite0_hit_cleared_on_pre_render_line); both pass, ./verify.sh green. No code change.
 - P7a: added Button enum + Controller::set + Console::set_button. Controller read logic (strobe high -> A bit; strobe low -> shift register A,B,Select,Start,Up,Down,Left,Right) was already correct; no change. Verified via ./verify.sh.
 - P7b: added console.rs unit test controller_strobe_and_serial_read (strobe high reports A; strobe low serializes A,B,Select,Start,Up,Down,Left,Right; strobe high again reports A). Verified via ./verify.sh.
+- P8a: added --press <button>@<frame> (repeatable, held 5 frames) to nes-cli; parses button name + frame, sets via console.set_button each frame. Verified via ./verify.sh + smoke run on nestest.nes.
