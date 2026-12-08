@@ -610,6 +610,10 @@ pub struct IremG101 {
     pub prg_ram: Vec<u8>,
     pub chr_ram: Vec<u8>,
     pub mirroring: Mirroring,
+    pub prg_bank0: u8,
+    pub prg_bank1: u8,
+    pub prg_mode: bool,
+    pub chr_banks: [u8; 8],
 }
 
 impl IremG101 {
@@ -620,6 +624,10 @@ impl IremG101 {
             prg_ram: vec![0u8; cart.prg_ram_size.max(8 * 1024)],
             chr_ram: vec![0u8; cart.chr_ram_size.max(8 * 1024)],
             mirroring: cart.mirroring,
+            prg_bank0: 0,
+            prg_bank1: 0,
+            prg_mode: false,
+            chr_banks: [0; 8],
         }
     }
     fn cpu_read(&mut self, addr: u16) -> u8 {
@@ -632,21 +640,52 @@ impl IremG101 {
             }
             return 0;
         }
-        let offset = (addr - 0x8000) as usize;
-        if offset < self.prg_rom.len() { self.prg_rom[offset] } else { 0 }
+        let bank_size = 0x2000usize;
+        let last_bank = (self.prg_rom.len() / bank_size).saturating_sub(1) as u8;
+        let second_last = last_bank.saturating_sub(1);
+        let (bank, off) = match addr {
+            0x8000..=0x9fff => {
+                if self.prg_mode { (second_last, addr - 0x8000) } else { (self.prg_bank0, addr - 0x8000) }
+            }
+            0xa000..=0xbfff => (self.prg_bank1, addr - 0xa000),
+            0xc000..=0xdfff => {
+                if self.prg_mode { (self.prg_bank0, addr - 0xc000) } else { (second_last, addr - 0xc000) }
+            }
+            _ => (last_bank, addr - 0xe000),
+        };
+        let idx = bank as usize * bank_size + (off & 0x1fff) as usize;
+        if idx < self.prg_rom.len() { self.prg_rom[idx] } else { 0 }
     }
     fn cpu_write(&mut self, addr: u16, val: u8) {
-        if addr >= 0x6000 && addr < 0x8000 {
-            let offset = (addr - 0x6000) as usize;
-            if offset < self.prg_ram.len() {
-                self.prg_ram[offset] = val;
+        if addr < 0x8000 {
+            if addr >= 0x6000 {
+                let offset = (addr - 0x6000) as usize;
+                if offset < self.prg_ram.len() {
+                    self.prg_ram[offset] = val;
+                }
             }
+            return;
+        }
+        match addr {
+            0x8000..=0x8fff => self.prg_bank0 = val & 0x0f,
+            0x9000..=0x9fff => {
+                self.mirroring = if val & 1 != 0 { Mirroring::Horizontal } else { Mirroring::Vertical };
+                self.prg_mode = val & 2 != 0;
+            }
+            0xa000..=0xafff => self.prg_bank1 = val & 0x0f,
+            0xb000..=0xbfff => {
+                let idx = (addr & 0x0007) as usize;
+                if idx < 8 { self.chr_banks[idx] = val & 0xff; }
+            }
+            _ => {}
         }
     }
     fn ppu_read(&mut self, addr: u16) -> u8 {
         if addr < 0x2000 {
-            if (addr as usize) < self.chr_rom.len() {
-                self.chr_rom[addr as usize]
+            let bank = self.chr_banks[(addr >> 10) as usize] as usize;
+            let idx = bank * 0x400 + (addr & 0x03ff) as usize;
+            if idx < self.chr_rom.len() {
+                self.chr_rom[idx]
             } else if (addr as usize) < self.chr_ram.len() {
                 self.chr_ram[addr as usize]
             } else {
