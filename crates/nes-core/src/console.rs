@@ -215,6 +215,10 @@ impl Console {
         }
     }
 
+    pub fn set_button(&mut self, button: crate::controller::Button, pressed: bool) {
+        self.controller.set(button, pressed);
+    }
+
     pub fn run(&mut self, cycles: u64) {
         for _ in 0..cycles {
             self.step();

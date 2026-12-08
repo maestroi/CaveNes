@@ -12,4 +12,4 @@ pub mod ppu;
 pub use console::Console;
 pub use palette::PALETTE;
 pub use cartridge::{Cartridge, CartridgeError, Mirroring};
-pub use controller::Controller;
+pub use controller::{Button, Controller};

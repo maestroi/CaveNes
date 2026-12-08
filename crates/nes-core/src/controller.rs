@@ -46,3 +46,21 @@ impl Controller {
         if bit { 0x01 } else { 0x00 }
     }
 }
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Button { A, B, Select, Start, Up, Down, Left, Right }
+
+impl Controller {
+    pub fn set(&mut self, button: Button, pressed: bool) {
+        match button {
+            Button::A => self.a = pressed,
+            Button::B => self.b = pressed,
+            Button::Select => self.select = pressed,
+            Button::Start => self.start = pressed,
+            Button::Up => self.up = pressed,
+            Button::Down => self.down = pressed,
+            Button::Left => self.left = pressed,
+            Button::Right => self.right = pressed,
+        }
+    }
+}
