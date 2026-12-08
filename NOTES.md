@@ -80,3 +80,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P12a: nes-desktop now opens an SDL2 audio playback device (44100 Hz mono, f32 callback) and fills it with console.apu.output_sample() each frame (shared Arc<Mutex<f32>>). Exactness not required; sample is constant per frame. Verified via ./verify.sh.
 - P12b: cargo check -p nes-desktop green (only pre-existing dead_code warning in nes-core); ./verify.sh green. No code change.
 - P13: Tier 1 results recorded in COMPATIBILITY.md. mario.nes runs 300 frames but renders blank (1 distinct colour) — Tier 1 not met; mapper 32 static mapping is the known blocker. ./verify.sh green.
+- [openloop] attempt 1 on "8b. Fix the one function/edit identified in 8a (e.g. write() 0x0 in ppu/mod.rs)." failed: session failed or timed out (increment likely too big): thrashing: same shell call 4 times in a row: {"command":"sed -n '1,60p' crates/nes-core/src/cpu/step.rs"}
