@@ -13,6 +13,9 @@ struct Cli {
     /// Write APU output as a 16-bit PCM WAV (one sample per CPU cycle)
     #[arg(long)]
     wav: Option<String>,
+    /// Write the framebuffer after the last frame as a 256x240 binary PPM
+    #[arg(long)]
+    screenshot: Option<String>,
 }
 
 fn main() {
@@ -33,7 +36,21 @@ fn main() {
     if let Some(path) = cli.wav {
         write_wav(&path, &samples, 1_789_773);
     }
+    if let Some(path) = cli.screenshot {
+        write_ppm(&path, &console);
+    }
     println!("ran {} frame(s), cpu cycles = {}", cli.frames, console.cpu.cycles);
+}
+
+fn write_ppm(path: &str, console: &nes_core::Console) {
+    let mut out = Vec::with_capacity(256 * 240 * 3 + 32);
+    out.extend_from_slice(b"P6\n256 240\n255\n");
+    for &idx in &console.ppu.framebuffer {
+        let pal_byte = console.palette[idx as usize];
+        let (r, g, b) = nes_core::PALETTE[(pal_byte & 0x0f) as usize];
+        out.extend_from_slice(&[r, g, b]);
+    }
+    std::fs::write(path, out).expect("failed to write PPM");
 }
 
 fn write_wav(path: &str, samples: &[i16], sample_rate: u32) {
