@@ -38,6 +38,9 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 - [x] P12a. Basic audio in nes-desktop: mix pulse, triangle and noise into the SDL2 audio queue (exactness does not matter).
 - [x] P12b. Verify: `cargo check -p nes-desktop` is green.
 - [x] P13. Update COMPATIBILITY.md with the real Tier 1 results (what renders, what is playable, what is not).
+- [ ] P14a. Mario renders one black colour (see `sh scripts/evidence.sh`). Investigate only: record in NOTES.md, from real output (eprintln or a throwaway test, then remove it), the mapper number nes-core detects for roms/mario.nes (its header has junk bytes 10-15; the loader must ignore them, and mapper 32 looks wrong), PPU ctrl/mask after 300 frames, whether $2001 ever enables rendering, and the count of non-zero nametable bytes and palette entries.
+- [ ] P14b. Fix the first root cause recorded by P14a (one function). Evidence: paste the `sh scripts/evidence.sh` output into NOTES.md.
+- [ ] P14c. Repeat P14a/P14b style (investigate, then one fix) until `sh scripts/evidence.sh` reports at least 8 colours, then write 8 into evidence.min and paste the output into NOTES.md.
 
 ## Tier 2: accuracy (stretch; only after Tier 1; a hard item gets blocked, not forced)
 

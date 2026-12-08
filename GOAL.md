@@ -20,3 +20,5 @@ A working NES emulator in Rust, built entirely by the caveling local model, that
 - Rust workspace: crates/nes-core (emulator), nes-cli (headless + terminal), nes-desktop (SDL2).
 - Keep scanline-level PPU timing good enough for Mario first (vblank NMI, sprite-0 hit, scroll); exact dot timing is Tier 2.
 - Verify with `cargo check --workspace`, `cargo test --workspace`; keep changes small and commit verified increments.
+
+Evidence rule: nothing counts as working because a test passes or a note says so. Rendering and input are only done when `sh scripts/evidence.sh` (a real frame of roms/mario.nes) shows it; never mark such an increment done without pasting that output into NOTES.md.
