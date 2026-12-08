@@ -70,3 +70,4 @@ P3b: nestest passes fully (8991/8991), no unofficial-opcode tail remains; no opc
 - P8a: added --press <button>@<frame> (repeatable, held 5 frames) to nes-cli; parses button name + frame, sets via console.set_button each frame. Verified via ./verify.sh + smoke run on nestest.nes.
 - P9a: scripts/mario.sh with Start@90 fails to produce a screenshot: mario.nes fails to load — UnsupportedMapper(32) (pre-existing; mapper 32 not implemented). No PPM, no colour count. Tier 1 title/level-1-1 check blocked on mapper 32.
 - [openloop] attempt 1 on "P9b. Fix the single most important visible problem found in P9a and record the rest in NOTES.md." failed: session failed or timed out (increment likely too big): output-limit: Response still truncated after two output token limit continuations
+- P9b.1: added IremG101 mapper (mapper 32) with static PRG/CHR mapping, no bank switching; mario.nes loads and runs (5 frames, 553302 cycles). Verified via ./verify.sh.
