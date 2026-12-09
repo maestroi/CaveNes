@@ -149,7 +149,7 @@ Rules: one increment per session. If tests fail, stop and report — do not pape
 ## Milestone gaps — Tier 1 (2026-12-09)
 
 - [x] T1-1a. Investigate: run `sh scripts/evidence.sh` and inspect `.git/openloop-evidence/frame.ppm` (downsampled ASCII + colour census); name the next broken render layer in NOTES.md (rasterizer is already fixed; record the real next layer, no code change).
-- [ ] T1-1b. Fix the layer named in T1-1a (one function, one edit; do NOT touch mapper/mod.rs). Verify: `sh scripts/evidence.sh` colour count rises past 5.
+- [x] T1-1b. Fix the layer named in T1-1a (one function, one edit; do NOT touch mapper/mod.rs). Verify: `sh scripts/evidence.sh` colour count rises past 5.
 - [ ] T1-1c. Investigate again: if still not a title screen / level 1-1, record the next broken layer in NOTES.md (no code change).
 - [ ] T1-1d. Fix the layer named in T1-1c (one function, one edit; do NOT touch mapper/mod.rs). Verify: `sh scripts/evidence.sh` rises past the T1-1b count.
 - [ ] T1-2. Milestone 8 (M8): re-verify COMPATIBILITY.md matches reality by reading the file once (nestest 8991/8991, blargg 9/16, ppu 4/10, mario 5 colours, not playable). One file, no code change.

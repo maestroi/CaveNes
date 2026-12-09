@@ -85,7 +85,7 @@ fn write_ppm(path: &str, console: &nes_core::Console) {
     out.extend_from_slice(b"P6\n256 240\n255\n");
     for &idx in &console.ppu.framebuffer {
         let pal_byte = console.palette[idx as usize];
-        let (r, g, b) = nes_core::PALETTE[(pal_byte & 0x0f) as usize];
+        let (r, g, b) = nes_core::PALETTE[pal_byte as usize];
         out.extend_from_slice(&[r, g, b]);
     }
     std::fs::write(path, out).expect("failed to write PPM");
