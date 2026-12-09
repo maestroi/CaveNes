@@ -14,7 +14,7 @@
 - apu_test: 1-len_ctr (#3), 2-len_table (#1), 3-irq_flag (#4), 4-jitter (#3), 5-len_timing (#3), 6-irq_flag_timing (#3), 7-dmc_basics (#2) fail; 8-dmc_rates timeout
 
 ## Tier 1 (playable mario.nes) — 2026-12-08
-- mario.nes loads (mapper 32 IremG101, static PRG/CHR, no bank switching) and runs 300 frames (~33.7M cycles).
-- Renders: NOT a real game — 300-frame screenshot has 1 distinct colour (blank/near-black). Title screen / level 1-1 scenery NOT achieved.
-- Playable: NO — no visible game output; controller input wired (--press, desktop keyboard) but nothing renders.
-- Not working: mapper 32 bank switching (static mapping only); PPU/CPU accuracy gaps above.
+- mario.nes loads as mapper 0/NROM per the current loader: header flags6=0x01/flags7=0x02 decodes to mapper 32 per the standard iNES formula (flags7<<4)|(flags6>>4) — flagged honestly; the current loader uses (flags6>>4)|(flags7&0xF0) = 0 and does NOT implement mapper 32. Runs 300 frames (~33.7M cycles).
+- Renders: NOT a real game — 300-frame screenshot has 5 distinct colours (partial/broken render: gray field with scattered red/green shapes). Title screen / level 1-1 scenery NOT achieved.
+- Playable: NO — controller input wired (--press, desktop keyboard) but nothing renders.
+- Not working: mapper 32/IremG101 bank switching (static mapper 0 mapping instead); PPU/CPU accuracy gaps above.
