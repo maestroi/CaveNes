@@ -189,8 +189,11 @@ fn run_tui(console: &mut nes_core::Console) {
         }
         draw_frame(console, cols, rows);
         std::thread::sleep(std::time::Duration::from_millis(16));
-        for _ in 0..29780 {
+        let mut saw_pre = false;
+        loop {
             console.step();
+            if console.ppu.scanline >= 240 { saw_pre = true; }
+            if saw_pre && console.ppu.scanline == 0 && console.ppu.dot == 0 { break; }
         }
     }
 }
