@@ -17,7 +17,8 @@ pub struct Ppu {
     pub nmi_pending: bool,
     pub even_frame: bool,
     pub vbl_suppressed: bool,
-    pub write_toggle: bool,
+    pub scroll_toggle: bool,
+    pub addr_toggle: bool,
     pub scroll: u16,
 }
 
@@ -31,7 +32,8 @@ impl Ppu {
             nmi_pending: false,
             even_frame: true,
             vbl_suppressed: false,
-            write_toggle: false,
+            scroll_toggle: false,
+            addr_toggle: false,
             scroll: 0,
         }
     }
@@ -44,7 +46,8 @@ impl Ppu {
         self.nmi_pending = false;
         self.even_frame = true;
         self.vbl_suppressed = false;
-        self.write_toggle = false;
+        self.scroll_toggle = false;
+        self.addr_toggle = false;
         self.scroll = 0;
     }
 
@@ -89,15 +92,21 @@ impl Ppu {
                 self.oam[self.oam_addr as usize] = val;
                 self.oam_addr = self.oam_addr.wrapping_add(1);
             }
-            0x5 | 0x6 => {
-                if !self.write_toggle {
-                    self.addr = (self.addr & 0x00ff) | ((val as u16) << 8);
+            0x5 => {
+                if !self.scroll_toggle {
                     self.scroll = (self.scroll & 0x00ff) | ((val as u16) << 8);
                 } else {
-                    self.addr = (self.addr & 0x7f00) | (val as u16);
                     self.scroll = (self.scroll & 0x7f00) | (val as u16);
                 }
-                self.write_toggle = !self.write_toggle;
+                self.scroll_toggle = !self.scroll_toggle;
+            }
+            0x6 => {
+                if !self.addr_toggle {
+                    self.addr = (self.addr & 0x00ff) | ((val as u16) << 8);
+                } else {
+                    self.addr = (self.addr & 0x7f00) | (val as u16);
+                }
+                self.addr_toggle = !self.addr_toggle;
             }
             0x7 => {} // handled by console
             _ => {}

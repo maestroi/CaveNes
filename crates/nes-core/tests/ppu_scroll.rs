@@ -45,6 +45,7 @@ fn draws_known_tile_at_scrolled_offset() {
 
     // scroll x=8, y=8 via $2005/$2006 writes
     c.write(0x2005, 0x08);
+    c.write(0x2005, 0x08); // scroll low byte (separate latch from addr)
     c.write(0x2006, 0x08);
     assert_eq!(c.ppu.scroll, 0x0808);
 
