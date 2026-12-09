@@ -155,3 +155,12 @@ Rules: one increment per session. If tests fail, stop and report — do not pape
 - [x] T1-1d.2. console.rs step() (the `scanline == 0 && dot == 0` render call, ~line 217): render at the pre-render line instead (scanline 240/dot 0) so the frame reflects the state set during the frame. One edit. Verify: `sh scripts/evidence.sh`.
 - [x] T1-1d.3. console.rs render_background (~line 149): `bit = 7 - (x % 8)` -> `7 - (eff_x % 8)` (one edit). Verify: `sh scripts/evidence.sh`.
 - [x] T1-2. Milestone 8 (M8): re-verify COMPATIBILITY.md matches reality by reading the file once (nestest 8991/8991, blargg 9/16, ppu 4/10, mario 5 colours, not playable). One file, no code change.
+
+## Milestone gaps — Tier 1 re-plan (2026-12-09)
+
+Parked per HINTS.md (not re-added as new steps): blocked Tier 2 ppu_vbl_nmi items (06b, 7b.2, 7b.2a, 7b.3b.2b.2, 7b.3b.2b.2a, 8b, 8b.1, 8c, 8c.1, 9b.1, 9b.1a, 9b.1b) and blocked M7 (blargg 07-abs_xy, 16/16) — Tier 2 is parked until Tier 1 is verified. Blocked M2/M3a.1b and M2/M3a.2 (IremG101 cpu_read/cpu_write, mapper/mod.rs) are NOT re-added: HINTS.md forbids touching mapper/mod.rs for mario.nes (mapper 0/NROM per the current loader).
+
+- [ ] M8-close. Milestone 8: re-read COMPATIBILITY.md and confirm every number matches reality (nestest 8991/8991, blargg 15/16, ppu 4/10, mario 6 colours, honest mapper flag); fix any stale number. One file, no code change.
+- [ ] T1-3. Milestones 2/3 (title screen / level 1-1): inspect .git/openloop-evidence/frame.ppm (census + ASCII) and a throwaway trace (ctrl/mask/scroll/nametable count/sprite count); name the next broken render layer in NOTES.md; fix one function (do NOT touch mapper/mod.rs). Verify: `sh scripts/evidence.sh` colour count rises past 6.
+- [ ] T1-4. Milestone 4 (scripted input): run `sh scripts/evidence.sh`-style runs with --press start@90 vs --press start@90 --press right@120; record in NOTES.md that the two frames differ. No code change unless broken.
+- [ ] T1-5. Milestone 5 (frontends): `cargo check --workspace` green and `cargo run -q -p nes-cli -- roms/mario.nes --frames 5 --tui-once` prints one frame; record in NOTES.md. No code change.
