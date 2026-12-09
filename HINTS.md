@@ -39,3 +39,35 @@ Pitfalls / dead ends (do not repeat):
 (d) do not touch mapper/mod.rs (mario.nes is mapper 0/NROM);
 (e) ppu_scroll / Horizontal arm untouched;
 (f) no unmasked formula (e.g. `0x400 + offset`) — computes idx 0x2c00 for this address and panics (vec is 4096 bytes).
+
+## T2-07-abs_xy.2a.2
+
+Root cause (crates/nes-core/src/cpu/execute.rs:541): the 0x9c arm (official SYA abs,X) reads `self.a = self.read_abs_x(console, addr)` but never updates Z/N — missing `self.set_zn(self.a)`. This alone makes blargg report `9C SYA abs,X` failing.
+
+**Important honesty note:** the specified one-line edit (set_zn on the 0x9c arm only) will NOT make `07-abs_xy` Ok. The 0x9e arm (execute.rs:543) is still the unofficial SHX write (`write_abs_y(..., self.x & ((a>>8) as u8).wrapping_add(1))` — never reads memory, never sets X or flags), so the test will still report `9E SXA abs,Y` failing. The prior 2a.2 attempt hit exactly this.
+
+Exact edit (the specified one, 0x9c arm):
+```rust
+// before (line 541)
+0x9c => { let addr = self.read_abs_addr(console); self.a = self.read_abs_x(console, addr); cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
+// after
+0x9c => { let addr = self.read_abs_addr(console); self.a = self.read_abs_x(console, addr); self.set_zn(self.a); cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
+```
+To actually reach `07-abs_xy Ok`, the 0x9e arm must also be fixed (official SXA abs,Y):
+```rust
+// before (line 543)
+0x9e => { let addr = self.read_abs_addr(console); let a = addr.wrapping_add(self.y as u16); self.write_abs_y(console, addr, self.x & ((a >> 8) as u8).wrapping_add(1)); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
+// after
+0x9e => { let addr = self.read_abs_addr(console); self.x = self.read_abs_y(console, addr); self.set_zn(self.x); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
+```
+
+Verify: `cargo test -p nes-core --test blargg -- --nocapture`
+- After only the 0x9c edit: `07-abs_xy: Err("code 0x01: 9E SXA abs,Y\n\n07-abs_xy\n\nFailed\n")` — 9C drops off the error list, 9E remains.
+- After both edits: `07-abs_xy: Ok(())` and all 16 Ok.
+
+Pitfalls / dead ends (from NOTES.md, do not repeat):
+(a) Do NOT re-introduce SHY/SHX writes (`write_abs_x/y` + `self.y/self.x & ((a>>8)+1)`) — that was the original bug; blargg reports the opcode that still fails, so fix the reported opcode, not the whole arm.
+(b) Do NOT touch the shared helpers (read_abs_x/read_abs_y/page_cross/read_abs_addr) — they are correct (addr+offset, wrapping_add, page_cross compares 0xff00, cycles 5/6 + 1 on page cross).
+(c) Do NOT touch the PASSING ratchet set — 07-abs_xy is not in it; a failing test here does not fail the suite.
+(d) SXA sets X (and Z/N from X), not A — `self.x`, not `self.a`, and flags come from X.
+(e) The ratchet test asserts only the PASSING set, so `./verify.sh` stays green even with 07-abs_xy failing — do not mistake that for success; only the `--nocapture` output decides.
