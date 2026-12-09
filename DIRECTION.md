@@ -1,0 +1,3 @@
+**Focus:** Fix the render blocker — console.rs `nametable_index` Vertical arm (`offset & 0x1fff` → `offset & 0x03ff`) so render_background reads the nametable the game populates (0x2800, nametables[0x0800..0x0fff]); prove with `sh scripts/evidence.sh`.
+**Parked:** Tier 2 (ppu_vbl_nmi 06-10, blargg 07-abs_xy, cpu_timing, apu_test) and the mapper/mod.rs edits — parked until Tier 1 is verified; milestone 4 input-differs and milestone 5 desktop frontend stay blocked/unchecked.
+**Watch:** The colour-count gate passes (8 ≥ 7) while the frame is a partial gray/red/green field — do not mark milestones 2/3/4/5 done on count alone; judge the actual pixels.
