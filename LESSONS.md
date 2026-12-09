@@ -1,17 +1,19 @@
 # CaveNES playbook
 
 ## Where things live
-- crates/nes-core/src/console.rs: bus routing; $2007 write -> palette (addr>=0x3F00) else nametable (0x2000+addr); step() = CPU instr + PPU cycles*3 ticks + render at scanline 240/dot 0 (console.rs:218); render_background (eff_x=(x+scroll_x)%256, bit=7-(eff_x%8), nametable_base=(ctrl&0x03)*0x1000, mirror via nametable_index); render_sprites (sprite_base=0x1000 when ctrl&0x10, bit=7-(pixel_idx%8), mask bit1, size ctrl bit2, priority ctrl bit5, flip bits, palette 4+p*4+pixel, sprite-0 hit -> status 0x40); $4014 OAM DMA (256B, resets oam_addr); $2004 writes at oam_addr, wraps.
-- crates/nes-core/src/ppu/mod.rs: write() 0x0 immediate-fire (ctrl bit7 enabled while VBL flag set -> nmi_pending); separate scroll_toggle/addr_toggle for $2005/$2006 (real NES uses separate latches); tick(): VBL flag @241 dot1, nmi_pending @241 dot2 (ctrl bit7 && !vbl_suppressed), status cleared @261 dot2, sprite-0 hit cleared @240 dot0, max_dot=340 when !even_frame && mask&0x08 else 341, even_frame toggles >=262; read() $2002 @241 dot1 clears flag + sets vbl_suppressed.
-- crates/nes-core/src/mapper/mod.rs: mappers 0/1/2/3/4/7/32 (IremG101=32, static); IremG101 cpu_read: bank_size=0x2000, off & 0x1fff (8KB banks, wrong for mario.nes's 2x16KB); ppu_read/cpu_write: 1KB CHR banks ((addr&0x0fff)>>10); cartridge.rs:60: mapper = (flags6>>4)|(flags7&0xF0) (mario.nes -> 0; standard formula gives 32 — flagged, do NOT "fix").
-- crates/nes-cli/src/main.rs: --frames/--screenshot/--press btn@frame (held 5fr)/--tui/--tui-once/--wav; frame loop breaks when PPU wraps scanline 240->0 after seeing scanline>=240 (saw_pre); write_ppm drops the &0x0f mask (palette is 6-bit); draw_frame still masks &0x0f (stale).
+- crates/nes-core/src/console.rs: bus routing; $2007 write -> palette (addr>=0x3F00) else nametable (0x2000+addr); step() = CPU instr + PPU cycles*3 ticks; render at scanline 240/dot 0 (console.rs:218); render_background (eff_x=(x+scroll_x)%256, bit=7-(eff_x%8), nametable_base=(ctrl&0x03)*0x1000, nametable_index mirroring); render_sprites (sprite_base=0x1000 when ctrl&0x10, bit=7-(pixel_idx%8), mask bit1, size ctrl bit2, priority ctrl bit5, flip bits, palette 4+p*4+pixel, sprite-0 hit -> status 0x40); $4014 OAM DMA (256B, resets oam_addr); $2004 writes at oam_addr, wraps.
+- crates/nes-core/src/ppu/mod.rs: write() 0x0 immediate-fire (ctrl bit7 enabled while VBL flag set -> nmi_pending); separate scroll_toggle/addr_toggle for $2005/$2006; tick(): VBL flag @241 dot1, nmi_pending @241 dot2 (ctrl bit7 && !vbl_suppressed), status cleared @261 dot2, sprite-0 hit cleared @240 dot0, max_dot=340 when !even_frame && mask&0x08 else 341, even_frame toggles >=262; read() $2002 @241 dot1 clears flag + sets vbl_suppressed.
+- crates/nes-core/src/cartridge.rs:60: mapper = (flags6>>4)|(flags7&0xF0) — mario.nes loads as mapper 0; standard iNES formula (flags7<<4)|(flags6>>4) gives 32/IremG101 (evidence 7->5 when "fixed"). Do NOT "fix" without recording the evidence change.
+- crates/nes-core/src/mapper/mod.rs: mappers 0/1/2/3/4/7/32 (IremG101=32, static). IremG101: cpu_read bank_size=0x2000/mask 0x1fff; cpu_write 0xB000-0xBFFF indexes chr_banks via (addr&0x0fff)>>10 (1KB banks); ppu_read uses addr>>10. bank_size 0x4000 must also fix last-bank offset to 0x2000+(addr-0xe000) + mask 0x3fff, else reset vector drops (evidence 7->1).
+- crates/nes-cli/src/main.rs: --frames/--screenshot/--press btn@frame (held 5fr)/--tui/--tui-once/--wav; frame loop breaks when PPU wraps scanline 240->0 after seeing scanline>=240 (saw_pre); write_ppm drops the &0x0f mask (palette 6-bit); draw_frame still masks &0x0f (stale).
 - crates/nes-desktop/src/main.rs: keyboard via console.set_button (arrows, Z=B, X=A, Enter=Start, Right Shift=Select); SDL2 audio; palette mask &0x0f at :83 (stale).
-- Tests (crates/nes-core/tests/): nestest (8991/8991); blargg 15/16 (only 07-abs_xy fails: code 0x01, 9C SYA abs,X / 9E SXA abs,Y; PASSING=9 names understates); ppu_vbl_nmi 4/10 (01-04 pass; PASSING=01-04); cpu_ops, mapper_irq, ppu_scroll (writes $2005 twice: high+low, then asserts). Harness: ROM -> step -> $6001..$6003 == DE B0 61, $6000 (0=pass, 0x80/0x81=running, else fail); add to PASSING only after it passes.
+- Tests (crates/nes-core/tests/): nestest (8991/8991); blargg 15/16 (only 07-abs_xy fails: code 0x01, 9C SYA abs,X / 9E SXA abs,Y; PASSING=9 names understates); ppu_vbl_nmi 4/10 (PASSING=01-04 only); cpu_ops, mapper_irq, ppu_scroll (writes $2005 twice: high+low, asserts 0x0808). Harness: ROM -> step -> $6001..$6003 == DE B0 61, $6000 (0=pass, 0x80/0x81=running, else fail); add to PASSING only after it passes.
 
 ## Commands
 - ./verify.sh (cargo check + test + evidence gate); ./scripts/check.sh (failures only); cargo test --workspace.
 - sh scripts/evidence.sh: 300-frame mario.nes (Start@90), distinct-colour gate; evidence.min is a ratchet (currently 1), never lower it.
 - cargo run -p nes-cli -- <rom> [--frames N] [--screenshot out.ppm] [--press btn@frame] [--tui] [--tui-once] [--wav out.wav]; scripts/mario.sh.
+- cargo test -p nes-core --test ppu_vbl_nmi -- --nocapture (per-test detail).
 
 ## Conventions
 - One function/edit per increment; investigate first (record exact failing line/dot in NOTES.md), then fix; commit verified increments; NOTES.md = history, this file = playbook.
@@ -20,7 +22,6 @@
 
 ## Known gaps / dead ends
 - blargg 15/16 (only 07-abs_xy); ppu_vbl_nmi 4/10: 05-nmi_timing (NMI ~1-2 instr early, needs clock accuracy), 06-suppression (lines 05-06 still NMI), 07-nmi_on_timing (early NMI from write() 0x0 immediate-fire @261 dot0/1 while flag set — NOT tick dot-2; do NOT remove the immediate-fire path blindly), 08-nmi_off_timing (tick dot-2 fires before disable write @dot2/3), 09/10-even_odd (max_dot/even_frame toggle @>=262 suspect).
-- mario.nes: 8 distinct colours, NOT a title screen (milestones 2/3 unmet; evidence.min=1). CLI mask fixed; TUI/desktop still mask 0x0f.
-- right@120 inert: game stuck in wait loop 0xc077-0xd712 (zp $20 never set; JSR target 0xd328 is a ROR chain at $0500-$0503, not zp $20); milestone 4 unmet. Do NOT "fix" the mapper formula — it loads mario.nes as mapper 0 (evidence 8); standard iNES formula gives 32 (would drop evidence 7->1).
-- IremG101: bank_size 0x2000->0x4000 must also fix last-bank offset to 0x2000+(addr-0xe000) + mask 0x3fff, else reset vector drops (evidence 7->1).
-- CLI loop is frame-bounded (saw_pre break); NMI does fire in the CLI run — the "NMI never fires" note is stale.
+- mario.nes: evidence gate green at 8 distinct colours (required >= 1); NOT a title screen (milestones 2/3 unmet). CLI mask fixed; TUI/desktop still mask 0x0f.
+- right@120 inert: game stuck in wait loop 0xc077-0xd712 (zp $20 never set; JSR target 0xd328 right-shifts a 4-byte timer at $0500-$0503, never zp $20); milestone 4 unmet.
+- NMI DOES fire in the CLI run (traced: NMI set @241 dot2, handler pc 0xd5e1->0xc07d) — the "NMI never fires" note is stale.
