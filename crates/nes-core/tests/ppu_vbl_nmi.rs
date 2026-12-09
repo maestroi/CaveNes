@@ -1,4 +1,4 @@
-const PASSING: &[&str] = &["01-vbl_basics", "02-vbl_set_time", "03-vbl_clear_time", "04-nmi_control"];
+const PASSING: &[&str] = &["01-vbl_basics", "02-vbl_set_time", "03-vbl_clear_time", "04-nmi_control", "05-nmi_timing"];
 
 fn run_ppu(path: &str) -> Result<(), String> {
     let rom = std::fs::read(path).map_err(|e| e.to_string())?;

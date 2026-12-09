@@ -171,7 +171,7 @@ Parked per HINTS.md (not re-added as new steps): blocked Tier 2 ppu_vbl_nmi item
 - [x] T1-4c.2a. Investigate the unrecorded exit-path detail (no code change): read ROM bytes at 0xd328-0xd342 (JSR target of the wait loop, 0xc077) to record in NOTES.md which zp byte it increments and whether that is zp $20 — the only remaining unknown before any fix is possible.
 - [x] 5e.1.
 - [x] 5e.2. Fix ppu/mod.rs tick() (the `dot == 1`/`dot == 2` status/NMI block) so VBL/NMI fire at the correct dot — one edit. Verify: `cargo test -p nes-core --test ppu_vbl_nmi` shows 05-nmi_timing Ok.
-- [ ] 5e.3. Lock 05-nmi_timing into ratchet PASSING in crates/nes-core/tests/ppu_vbl_nmi.rs (one list entry). Verify: cargo test -p nes-core --test ppu_vbl_nmi passes.
+- [x] 5e.3. Lock 05-nmi_timing into ratchet PASSING in crates/nes-core/tests/ppu_vbl_nmi.rs (one list entry). Verify: cargo test -p nes-core --test ppu_vbl_nmi passes.
 - [ ] T1-4c.2. Fix the one function named in T1-4c.1 (one edit; no mapper/mod.rs).
 - [ ] T1-4c.2b. Verify: `cargo check -p nes-cli` green and `sh scripts/evidence.sh` green.
 - [ ] T1-4c.3. Run the `sh scripts/evidence.sh`-style runs (--press start@90 vs --press start@90 --press right@120), record in NOTES.md that the two frames differ. No code change.
