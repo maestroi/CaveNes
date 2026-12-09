@@ -169,6 +169,7 @@ Parked per HINTS.md (not re-added as new steps): blocked Tier 2 ppu_vbl_nmi item
 - [x] T1-4b.2. nes-cli/src/main.rs run_tui() (~line 189, the same fixed `for _ in 0..29780` loop): same one-edit fix as T1-4b.1 (loop until the PPU completes one frame). Verify: `cargo check -p nes-cli` green.
 - [x] T1-4c.1. Investigate (no code change, no large reads): trace the wait loop at PC 0xc077-0xd712 (temporary eprintln, removed) to record the exact exit condition it waits on (a memory flag, NMI count, or a $4016 serial-read bit) and why it never fires even with Start pressed; record in NOTES.md.
 - [x] T1-4c.2a. Investigate the unrecorded exit-path detail (no code change): read ROM bytes at 0xd328-0xd342 (JSR target of the wait loop, 0xc077) to record in NOTES.md which zp byte it increments and whether that is zp $20 — the only remaining unknown before any fix is possible.
-- [ ] T1-4c.2. Fix the one function named in T1-4c.1 (one edit; no mapper/mod.rs). Verify: `cargo check -p nes-cli` green and `sh scripts/evidence.sh` green.
+- [ ] T1-4c.2. Fix the one function named in T1-4c.1 (one edit; no mapper/mod.rs).
+- [ ] T1-4c.2b. Verify: `cargo check -p nes-cli` green and `sh scripts/evidence.sh` green.
 - [ ] T1-4c.3. Run the `sh scripts/evidence.sh`-style runs (--press start@90 vs --press start@90 --press right@120), record in NOTES.md that the two frames differ. No code change.
 - [ ] T1-5. Milestone 5 (frontends): `cargo check --workspace` green and `cargo run -q -p nes-cli -- roms/mario.nes --frames 5 --tui-once` prints one frame; record in NOTES.md. No code change.
