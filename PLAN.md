@@ -212,3 +212,13 @@ Unmet Tier 1 milestones (checks run this pass): 2/3 title screen + level 1-1 (ev
 - [x] T1-m4b. If T1-m4a finds an emulator-side cause of the inert press, fix one edit (no mapper/mod.rs).
 - [x] T1-m4b. Verify: re-run the two 300-frame runs (`--press start@90` vs `--press start@90 --press right@120`) and `cmp` the PPMs; frames now differ, or record honestly in NOTES.md that they don't (milestone 4 stays blocked, leave unchecked).
 - [x] T1-m5. Milestone 5 (frontends): verify `cargo check --workspace` green and `cargo run -q -p nes-cli -- roms/mario.nes --frames 5 --tui-once` prints one frame; confirm nes-desktop compiles (`cargo check -p nes-desktop`, no run — no display headless); record honest status in NOTES.md. No code change.
+
+## Milestone gaps — planning pass 2026-12-09
+
+Reconsidered blocked items: Tier 2 ppu_vbl_nmi items (06b, 7b.2, 7b.2a, 7b.3b.2b.2, 7b.3b.2b.2a, 8b, 8b.1, 8c, 8c.1, 9b.1, 9b.1a, 9b.1b) stay parked per HINTS.md — not re-added. M7 (blargg 07-abs_xy, 15/16) stays parked (deferred 25). M2/M3a.1b and M2/M3a.2 stay blocked (mapper/mod.rs forbidden). T1-m23b.1 stays blocked (boot wait loop 0xc077-0xd712, game-side; no emulator edit exists).
+
+Milestone checks run this pass: 1 boot met (PPM written); 6 nestest 8991/8991 met; 8 COMPATIBILITY.md mostly met (one stale line, see M8-stale); 5 frontends met (cargo check --workspace green, tui-once prints, nes-desktop compiles — no run headless); 2/3 unmet (evidence.sh 8 colours, partial frame, NOT a title screen); 4 unmet (start@90 differs from no-press, 1178 bytes, but right@120 inert — frames identical, cmp 0 diff); 7 blargg 15/16 unmet (07-abs_xy).
+
+- [ ] M8-stale. COMPATIBILITY.md: fix two stale lines — "evidence.min is 1" (evidence.min is 7 now) and "~33.7M cycles" (real: 162463803); verify by reading the file.
+- [ ] M2/3-record. Milestones 2/3 (roms/mario.nes): `sh scripts/evidence.sh`; record in NOTES.md that the frame is still not a title screen / level 1-1 (8 colours, partial render, boot wait loop 0xc077-0xd712, no emulator edit exists). No code change.
+- [ ] M4-record. Milestone 4 (roms/mario.nes): re-run --press start@90 vs --press right@120 vs no-press, 300 frames, cmp; record in NOTES.md (start@90 differs 1178 bytes; right@120 inert, cmp 0). Milestone stays blocked. No code change.
