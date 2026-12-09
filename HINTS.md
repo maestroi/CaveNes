@@ -10,25 +10,32 @@ Tier 1 is NOT met, and Tier 2 is parked. GOAL.md says accuracy work (blargg ppu_
 
 ## T1-m23b.1
 
-Root cause (console.rs:122-129, `nametable_index` Vertical arm):
-the landed fix is
+Root cause (console.rs:122-130, `nametable_index` Vertical arm):
+the increment text (`offset & 0x1fff` -> `offset & 0x0fff`) is STALE. The landed code is already correct for 2KB Vertical mirroring:
+
 ```rust
-let i = offset & 0x0fff; if i >= 0x800 { i - 0x800 } else { i }
+// Vertical: 0x2000/0x2800 -> nt0; 0x2400/0x2C00 -> nt1 (2KB tables).
+let i = offset & 0x0fff;
+if (i >= 0x400 && i < 0x800) || i >= 0xc00 { 0x800 + (i & 0x3ff) } else { i & 0x3ff }
 ```
-which is NOT correct NES Vertical mirroring for 2KB nametables. It maps 0x2400-0x27ff (offset 0x400-0x7ff) and 0x2c00-0x2fff (offset 0xc00-0xfff) BOTH into idx 0x400-0x7ff (nt0's upper half), instead of 0x2400/0x2c00 -> nt1 (idx 0x800-0xbff). 0x2000/0x2800 -> nt0 is right, everything else is wrong. The increment text (`offset & 0x1fff` -> `offset & 0x0fff`) is stale: the landed Vertical arm already contains `0x0fff`; a plain `offset & 0x0fff` (what attempts 1/3 applied) is wrong and sends the game's populated region to idx 0x800, which render never reads.
 
-Exact edit — replace the Vertical arm only:
-```rust
-// Vertical: 0x2000/0x2800 -> nt0 (idx 0..0x3ff); 0x2400/0x2c00 -> nt1 (idx 0x800..0xbff)
-crate::cartridge::Mirroring::Vertical => {
-    let i = offset & 0x0fff;
-    if (i >= 0x400 && i < 0x800) || i >= 0xc00 { 0x800 + (i & 0x3ff) } else { i & 0x3ff }
-},
+It maps offset 0x000-0x3ff -> 0..0x3ff; 0x400-0x7ff -> 0x800..0xbff; 0x800-0xbff -> 0..0x3ff; 0xc00-0xfff -> 0x800..0xbff. This is the correct 2KB Vertical mapping; DO NOT re-apply the increment's stale text. The game's populated region (ppu.addr=0x2800 -> nametable_write(0x4800)) lands at idx 0..0x3ff and stays readable by render_background (ctrl=0x90 -> base 0). Do NOT touch render_background base (that is T1-m23b.2, next increment) or mapper/mod.rs.
+
+No emulator edit makes the frame a title screen. After 300 frames (start@90): ctrl=0x90, mask=0x1e, scroll=0x0000, nametable_nz=973 (all in idx 0..0x3ff), palette_nz=32, oam_nz=253 (62 sprites at y=0xf4, all off-screen), top tile 0x24 with CHR rows verified identical to ROM. The game never exits the boot/attract wait loop 0xc077-0xd712 (pc=0xc077 at frame 299; zp $20 set by NMI handler 0xc0a7 but re-cleared by the boot routine 0xc051; loop exit flag in the $0500-$0503 right-shift chain never lands). This is game-side, not an emulator bug.
+
+Exact verify command (both must pass; record the before/after lines):
 ```
-This gives: offset 0x000-0x3ff -> 0..0x3ff; 0x400-0x7ff -> 0x800..0xbff; 0x800-0xbff -> 0..0x3ff; 0xc00-0xfff -> 0x800..0xbff. Correct for 2KB Vertical mirroring. Do NOT also touch render_background (T1-m23b.2 is the next increment, not this one), do NOT touch mapper/mod.rs.
+cargo test -p nes-core
+sh scripts/evidence.sh
+```
+Expected: all test suites ok (ppu_scroll + ppu_vbl_nmi pass); `evidence: 8 distinct colours in the mario frame (required >= 7)`, exit 0 — unchanged, NOT >8. Do NOT lower evidence.min (ratchet).
 
-CRITICAL pitfall: the game writes ppu.addr=0x2800 (nametable_write(0x4800), console.rs:85) -> offset 0x2800, which is OUT of the valid 4KB nametable range. The `i & 0x0fff` mask first collapses it to 0x0800, and the `(i >= 0x400 && i < 0x800) || i >= 0xc00` test then fails -> idx = 0x0800 & 0x3ff = 0. So the game's populated region stays at idx 0..0x3ff and render (reads idx 0..0x3ff) keeps reading it. Do NOT replace the mask with a bare `offset & 0x0fff` (attempts 1/3) — the game's writes land at idx 0x800 and the frame goes empty; do NOT use an unmasked correct-mapping formula (e.g. `0x400 + offset`) — it computes idx 0x2c00 for this address and panics (vec is 4096 bytes).
+Do NOT mark T1-m23b.1 met without a real title-screen render: the frame census stays 8 triples (006800 x19885, e4e4e4 x14501, fc0000 x13596, 000000 x13437, +4 rare) — a dithered gray/red/black field, not a title screen. Milestones 2/3 remain unmet and honestly unclaimed.
 
-Verify: `cargo test -p nes-core` (expect all suites ok; ppu_scroll passes because it uses Horizontal mirroring, not Vertical) then `sh scripts/evidence.sh` (expect `evidence: 8 distinct colours ... (required >= 7)`, unchanged — the frame must not go empty; tile 0x24's CHR row 0 is transparent so 8 colours is expected). Do NOT lower evidence.min.
-
-Dead ends from NOTES.md to avoid: (a) plain `offset & 0x0fff` mask — rejected twice (attempts 1, 3); (b) `offset & 0x03ff` — rejected (aliases all four halves onto nt0, last-write-wins); (c) render_background base edit `(ctrl & 0x03) * 0x1000` -> `* 0x0800` is the NEXT increment (T1-m23b.2), not this one; (d) do not touch mapper/mod.rs (mapper 0/NROM for mario.nes); (e) ppu_scroll/Horizontal arm untouched.
+Pitfalls / dead ends (do not repeat):
+(a) plain `offset & 0x0fff` mask (attempts 1/3) — sends the game's 0x2800 write to idx 0x800, which render never reads -> frame goes empty;
+(b) `offset & 0x03ff` — aliases all four halves onto nt0 (last-write-wins);
+(c) render_background base `(ctrl & 0x03) * 0x1000` -> `* 0x0800` is the NEXT increment (T1-m23b.2), not this one;
+(d) do not touch mapper/mod.rs (mario.nes is mapper 0/NROM);
+(e) ppu_scroll / Horizontal arm untouched;
+(f) no unmasked formula (e.g. `0x400 + offset`) — computes idx 0x2c00 for this address and panics (vec is 4096 bytes).
