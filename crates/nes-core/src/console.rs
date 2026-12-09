@@ -123,8 +123,11 @@ impl Console {
         let offset = (addr - 0x2000) as usize;
         match self.mapper.mirroring() {
             crate::cartridge::Mirroring::Horizontal => offset & 0x0fff,
-            // Vertical: 0x2000/0x2800 -> nt0, 0x2400/0x2C00 -> nt1 (2KB tables).
-            crate::cartridge::Mirroring::Vertical => { let i = offset & 0x0fff; if i >= 0x800 { i - 0x800 } else { i } },
+            // Vertical: 0x2000/0x2800 -> nt0; 0x2400/0x2C00 -> nt1 (2KB tables).
+            crate::cartridge::Mirroring::Vertical => {
+                let i = offset & 0x0fff;
+                if (i >= 0x400 && i < 0x800) || i >= 0xc00 { 0x800 + (i & 0x3ff) } else { i & 0x3ff }
+            },
             crate::cartridge::Mirroring::FourScreen => offset & 0x1fff,
         }
     }
