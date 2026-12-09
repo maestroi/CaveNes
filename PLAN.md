@@ -173,7 +173,7 @@ Parked per HINTS.md (not re-added as new steps): blocked Tier 2 ppu_vbl_nmi item
 - [x] 5e.2. Fix ppu/mod.rs tick() (the `dot == 1`/`dot == 2` status/NMI block) so VBL/NMI fire at the correct dot — one edit. Verify: `cargo test -p nes-core --test ppu_vbl_nmi` shows 05-nmi_timing Ok.
 - [x] 5e.3. Lock 05-nmi_timing into ratchet PASSING in crates/nes-core/tests/ppu_vbl_nmi.rs (one list entry). Verify: cargo test -p nes-core --test ppu_vbl_nmi passes.
 - [x] T1-4c.2a2. Record the T1-4c.1 dead end in NOTES.md (one file, no code change): the wait loop at 0xc077-0xd712 waits on zp $20 != 0, which no emulator-side path sets (JSR target right-shifts the $0500-$0503 carry-chain timer; only clears elsewhere). State that no emulator edit can exit it.
-- [ ] T1-4c.2a3. Mark milestone 4 (scripted input changes the frame) as blocked in NOTES.md/COMPATIBILITY.md (one file, no code change): right@120 is inert because the game never exits the wait loop; evidence: frames identical (cmp), start@90 vs no-press differ by 1 byte.
+- [x] T1-4c.2a3. Mark milestone 4 (scripted input changes the frame) as blocked in NOTES.md/COMPATIBILITY.md (one file, no code change): right@120 is inert because the game never exits the wait loop; evidence: frames identical (cmp), start@90 vs no-press differ by 1 byte.
 - [ ] T1-4c.2a4. Re-check the T1-4c.3 acceptance claim: confirm the frames-differ test is impossible via emulator edits (one line, no code change); leave milestone 4 unchecked honestly.
 - [ ] T1-4c.2b. Verify: `cargo check -p nes-cli` green and `sh scripts/evidence.sh` green.
 - [ ] T1-4c.3. Run the `sh scripts/evidence.sh`-style runs (--press start@90 vs --press start@90 --press right@120), record in NOTES.md that the two frames differ. No code change.

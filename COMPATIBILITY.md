@@ -18,3 +18,4 @@
 - Renders: NOT a real game — 300-frame screenshot has 6 distinct colours (partial/broken render: gray field with scattered red/green shapes). Title screen / level 1-1 scenery NOT achieved.
 - Playable: NO — controller input wired (--press, desktop keyboard) but nothing renders.
 - Not working: mapper 32/IremG101 bank switching (static mapper 0 mapping instead); PPU/CPU accuracy gaps above.
+- Milestone 4 (scripted input changes the frame): BLOCKED — right@120 is inert (frames identical via cmp, 0 differing bytes). start@90 vs no-press differ (1178 bytes, not 1; earlier "1 byte" note stale). Root cause: game never exits wait loop 0xc077-0xd712 (zp $20 never set; JSR target 0xd328 right-shifts the $0500-$0503 timer, never zp $20). No emulator edit can exit it.
