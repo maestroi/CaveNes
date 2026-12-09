@@ -176,6 +176,6 @@ Parked per HINTS.md (not re-added as new steps): blocked Tier 2 ppu_vbl_nmi item
 - [x] T1-4c.2a3. Mark milestone 4 (scripted input changes the frame) as blocked in NOTES.md/COMPATIBILITY.md (one file, no code change): right@120 is inert because the game never exits the wait loop; evidence: frames identical (cmp), start@90 vs no-press differ by 1 byte.
 - [x] T1-4c.2a4. Re-check the T1-4c.3 acceptance claim: confirm the frames-differ test is impossible via emulator edits (one line, no code change); leave milestone 4 unchecked honestly.
 - [x] T1-4c.2b. Verify: `cargo check -p nes-cli` green and `sh scripts/evidence.sh` green.
-- [ ] T1-4c.3a. Run the two runs (`--press start@90` vs `--press start@90 --press right@120`, 300 frames, screenshot each) and `cmp` the two PPMs; record byte counts and diff count in NOTES.md. No code change.
+- [x] T1-4c.3a. Run the two runs (`--press start@90` vs `--press start@90 --press right@120`, 300 frames, screenshot each) and `cmp` the two PPMs; record byte counts and diff count in NOTES.md. No code change.
 - [ ] T1-4c.3b. Record the honest result in NOTES.md: frames are identical (cmp), right@120 is inert, milestone 4 stays blocked/unchecked — one file, no code change.
 - [ ] T1-5. Milestone 5 (frontends): `cargo check --workspace` green and `cargo run -q -p nes-cli -- roms/mario.nes --frames 5 --tui-once` prints one frame; record in NOTES.md. No code change.
