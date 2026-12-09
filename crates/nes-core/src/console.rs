@@ -146,7 +146,7 @@ impl Console {
                 let tile_addr = tile_idx * 16 + tile_row_in_tile * 2;
                 let lo = self.mapper.ppu_read(tile_addr);
                 let hi = self.mapper.ppu_read(tile_addr + 1);
-                let bit = 7 - (x % 4);
+                let bit = 7 - (x % 8);
                 let pixel = ((lo >> bit) & 1) | ((hi >> bit) & 1) << 1;
                 self.ppu.framebuffer[(scanline * 256 + x) as usize] = pixel;
             }
@@ -184,7 +184,7 @@ impl Console {
                     if sx < 0 || sx >= 256 { continue; }
                     let sx = sx as u16;
                     let pixel_idx = if flip_h { 7 - dx } else { dx };
-                    let bit = 7 - (pixel_idx % 4);
+                    let bit = 7 - (pixel_idx % 8);
                     let pixel = ((lo >> bit) & 1) | ((hi >> bit) & 1) << 1;
                     if pixel == 0 { continue; }
                     let bg = self.ppu.framebuffer[(scanline * 256 + sx) as usize];
@@ -333,16 +333,16 @@ mod sprite_tests {
         c.ppu.ctrl = 0;
         for i in 0..64 { c.ppu.oam[i * 4] = 0xFF; }
 
-        // flip_h: no flip -> pixels at dx 4-7; flip_h -> dx 0-3
+        // flip_h: no flip -> pixel at dx 3; flip_h -> pixel at dx 4
         c.ppu.oam[0..4].copy_from_slice(&[0, 1, 0x00, 0]);
         c.render_sprites();
-        assert_eq!(c.ppu.framebuffer[0], 0);
-        assert_eq!(c.ppu.framebuffer[7], 5);
+        assert_eq!(c.ppu.framebuffer[3], 5);
+        assert_eq!(c.ppu.framebuffer[7], 0);
         c.ppu.framebuffer.fill(0);
         c.ppu.oam[0..4].copy_from_slice(&[0, 1, 0x40, 0]);
         c.render_sprites();
-        assert_eq!(c.ppu.framebuffer[0], 5);
-        assert_eq!(c.ppu.framebuffer[7], 0);
+        assert_eq!(c.ppu.framebuffer[4], 5);
+        assert_eq!(c.ppu.framebuffer[0], 0);
 
         // flip_v: no flip -> pixel at y=0; flip_v -> pixel at y=7
         c.ppu.framebuffer.fill(0);
