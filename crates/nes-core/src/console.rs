@@ -214,7 +214,7 @@ impl Console {
         let nmi = self.ppu.nmi_line();
         self.cpu.set_nmi_line(nmi);
         if nmi { self.ppu.clear_nmi(); }
-        if self.ppu.scanline == 0 && self.ppu.dot == 0 {
+        if self.ppu.scanline == 240 && self.ppu.dot == 0 {
             self.render_background();
             self.render_sprites();
         }
