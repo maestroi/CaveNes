@@ -1,6 +1,6 @@
 # COMPATIBILITY
 - CPU instruction tests: blargg instr_test-v5 (crates/nes-core/tests/blargg.rs)
-- PPU tests: RUN (test-roms/ppu_vbl_nmi) — 1/10 pass
+- PPU tests: RUN (test-roms/ppu_vbl_nmi) — 4/10 pass
 - APU tests: NOT RUN (test-roms/apu_test) — no harness; 0/8 pass
 - Mapper tests: NOT RUN
 
@@ -10,7 +10,7 @@
 
 ## Hardware test ROMs (test-roms/, run via $6000 protocol)
 - cpu_timing_test: timeout (screen-only ROM, no $6000 status)
-- ppu_vbl_nmi: 03-vbl_clear_time passes; 01-vbl_basics (#5 $2002 mirror), 02-vbl_set_time (#1), 04-nmi_control (#3), 05-nmi_timing (#1), 06-suppression (#1), 07-nmi_on_timing (#1), 08-nmi_off_timing (#1), 09-even_odd_frames (#3), 10-even_odd_timing (#2) fail
+- ppu_vbl_nmi: 4/10 pass — 01-vbl_basics, 02-vbl_set_time, 03-vbl_clear_time, 04-nmi_control pass; 05-nmi_timing, 06-suppression, 07-nmi_on_timing, 08-nmi_off_timing, 09-even_odd_frames, 10-even_odd_timing fail
 - apu_test: 1-len_ctr (#3), 2-len_table (#1), 3-irq_flag (#4), 4-jitter (#3), 5-len_timing (#3), 6-irq_flag_timing (#3), 7-dmc_basics (#2) fail; 8-dmc_rates timeout
 
 ## Tier 1 (playable mario.nes) — 2026-12-08
