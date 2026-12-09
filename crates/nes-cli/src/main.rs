@@ -54,12 +54,15 @@ fn main() {
         for &(btn, start) in &cli.press {
             console.set_button(btn, frame >= start && frame < start + 5);
         }
-        for _ in 0..29780 {
+        let mut saw_pre = false;
+        loop {
             console.step();
             if cli.wav.is_some() {
                 let s = console.apu.output_sample().clamp(-1.0, 1.0);
                 samples.push((s * 32767.0) as i16);
             }
+            if console.ppu.scanline >= 240 { saw_pre = true; }
+            if saw_pre && console.ppu.scanline == 0 && console.ppu.dot == 0 { break; }
         }
     }
     if let Some(path) = cli.wav {
