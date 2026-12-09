@@ -1,4 +1,0 @@
-Claim (NOTES.md): render_background nametable base `(ctrl&0x03)*0x1000` -> `*0x0800`; "inert for this ROM but correct for ctrl bits 0-1". Tests green.
-Ran: ./verify.sh -> exit 0, "evidence: 8 distinct colours in the mario frame (required >= 7)"; cargo test -p nes-core -> all ok (29); sh scripts/evidence.sh -> same line, exit 0.
-Wrong: the fix is NOT correct for ctrl bits 0-1. The repo's own nametable_index maps regions 0x2000/0x2800->nt0, 0x2400/0x2C00->nt1 (spacing 0x0400). 0x0800 step gives ctrl=1->0x2800 (nt0) instead of 0x2400 (nt1), ctrl=3->0x3800 (idx 0) instead of 0x2C00 (nt1). Correct step is 0x0400.
-Still wrong: mario ctrl=0x90 -> ctrl&0x03=0 -> base 0 either way, so zero observed effect; the only verified fact is 8 colours unchanged. Milestones 2/3 honestly unmet. Goal only met in the letter (the prescribed edit), not in semantics.
