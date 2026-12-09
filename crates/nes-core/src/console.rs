@@ -136,7 +136,7 @@ impl Console {
         if self.ppu.mask & 0x08 == 0 {
             return;
         }
-        let nametable_base = (self.ppu.ctrl & 0x03) as u16 * 0x1000;
+        let nametable_base = (self.ppu.ctrl & 0x03) as u16 * 0x0800;
         let scroll_x = self.ppu.scroll & 0x1f;
         let scroll_y = (self.ppu.scroll >> 8) & 0x1f;
         for scanline in 0..240u16 {
