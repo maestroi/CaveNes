@@ -145,3 +145,8 @@ Rules: one increment per session. If tests fail, stop and report — do not pape
 - [x] M8b.1. COMPATIBILITY.md conformance section: replace the stale `nestest: 6351/8991` line with the real verified `8991/8991` and confirm the blargg `9/16` line matches the ratchet PASSING list (tests/blargg.rs). One file, no code change.
 - [x] M8b.2. COMPATIBILITY.md hardware test ROMs section: replace the ppu_vbl_nmi line ("1/10 pass") with the real ratchet-verified 4/10 (01-vbl_basics, 02-vbl_set_time, 03-vbl_clear_time, 04-nmi_control pass; 05-10 fail), and keep apu_test at 0/8. One file, no code change.
 - [x] M8b.3. COMPATIBILITY.md Tier 1 section: replace the stale mapper-32/static-mapping claim and 1-colour result with the real status: mapper 0/NROM per the current loader (header flags6=0x01/flags7=0x02 decodes to 32 per standard iNES — flag this honestly), 300-frame render 5 distinct colours, not a title screen / level 1-1, playable: NO. One file, no code change.
+
+## Milestone gaps — Tier 1 (2026-12-09)
+
+- [ ] T1-1. Tier 1 render (milestones 2/3): `sh scripts/evidence.sh` prints 5 distinct colours (not a title screen / level 1-1). Inspect `.git/openloop-evidence/frame.ppm` (`sh scripts/mario.sh`), name the first broken render layer in NOTES.md, fix one function, verify `sh scripts/evidence.sh` colour count rises past 5. Repeat until the frame shows a title screen / level 1-1 (sky-blue background, green/brown ground, pipes, Mario sprite). Do not touch mapper/mod.rs (HINTS: mario.nes is mapper 0).
+- [ ] T1-2. Milestone 8 (M8): re-verify COMPATIBILITY.md matches reality by reading the file once (nestest 8991/8991, blargg 9/16, ppu 4/10, mario 5 colours, not playable). One file, no code change.
