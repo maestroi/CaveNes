@@ -142,4 +142,6 @@ Rules: one increment per session. If tests fail, stop and report — do not pape
 - [x] M2/M3b.1. After the mapper fix, check the real frame honestly (inspect the screenshot; `sh scripts/evidence.sh`) and record the result in NOTES.md. No code change.
 - [x] M2/M3b.2. If still not a title screen / level 1-1, name the first broken layer in NOTES.md. No code change.
 - [x] M2/M3b.3. Fix one layer named in M2/M3b.2 (one edit). Verify: `sh scripts/evidence.sh`.
-- [ ] M8b. Update COMPATIBILITY.md with real verified results (nestest 8991/8991, blargg 9/16, ppu ratchet, apu 0/8, mario render status) and verify by reading the file.
+- [ ] M8b.1. COMPATIBILITY.md conformance section: replace the stale `nestest: 6351/8991` line with the real verified `8991/8991` and confirm the blargg `9/16` line matches the ratchet PASSING list (tests/blargg.rs). One file, no code change.
+- [ ] M8b.2. COMPATIBILITY.md hardware test ROMs section: replace the ppu_vbl_nmi line ("1/10 pass") with the real ratchet-verified 4/10 (01-vbl_basics, 02-vbl_set_time, 03-vbl_clear_time, 04-nmi_control pass; 05-10 fail), and keep apu_test at 0/8. One file, no code change.
+- [ ] M8b.3. COMPATIBILITY.md Tier 1 section: replace the stale mapper-32/static-mapping claim and 1-colour result with the real status: mapper 0/NROM per the current loader (header flags6=0x01/flags7=0x02 decodes to 32 per standard iNES — flag this honestly), 300-frame render 5 distinct colours, not a title screen / level 1-1, playable: NO. One file, no code change.
