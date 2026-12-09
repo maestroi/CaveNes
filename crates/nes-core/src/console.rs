@@ -176,7 +176,8 @@ impl Console {
                 let scanline = scanline as u16;
                 let tile_row = if flip_v { (height - 1 - dy) % 8 } else { dy % 8 };
                 let tile_idx = if sprite_size == 16 && dy >= 8 { tile + 1 } else { tile };
-                let tile_addr = tile_idx * 16 + tile_row * 2;
+                let sprite_base = if self.ppu.ctrl & 0x10 != 0 { 0x1000 } else { 0 };
+                let tile_addr = sprite_base + tile_idx * 16 + tile_row * 2;
                 let lo = self.mapper.ppu_read(tile_addr);
                 let hi = self.mapper.ppu_read(tile_addr + 1);
                 for dx in 0..8 {

@@ -162,7 +162,7 @@ Parked per HINTS.md (not re-added as new steps): blocked Tier 2 ppu_vbl_nmi item
 
 - [x] M8-close. Milestone 8: re-read COMPATIBILITY.md and confirm every number matches reality (nestest 8991/8991, blargg 15/16, ppu 4/10, mario 6 colours, honest mapper flag); fix any stale number. One file, no code change.
 - [x] T1-3a. Investigate (no code change, no large reads): census + ASCII of .git/openloop-evidence/frame.ppm; one throwaway trace at render time (ctrl/mask/scroll/nametable nonzero count/sprite count); name the next broken render layer in NOTES.md. (Diagnosis already recorded up to T1-1d.3 — do not re-investigate those.)
-- [ ] T1-3b. Fix the layer named in T1-3a — one function, one edit (do NOT touch mapper/mod.rs). Verify: `sh scripts/evidence.sh` colour count rises past 6.
+- [x] T1-3b. Fix the layer named in T1-3a — one function, one edit (do NOT touch mapper/mod.rs). Verify: `sh scripts/evidence.sh` colour count rises past 6.
 - [ ] T1-3c. If T1-3b leaves the count at 6, fix the next layer named in NOTES.md — one function, one edit (do NOT touch mapper/mod.rs). Verify: `sh scripts/evidence.sh` colour count rises past 6.
 - [ ] T1-4. Milestone 4 (scripted input): run `sh scripts/evidence.sh`-style runs with --press start@90 vs --press start@90 --press right@120; record in NOTES.md that the two frames differ. No code change unless broken.
 - [ ] T1-5. Milestone 5 (frontends): `cargo check --workspace` green and `cargo run -q -p nes-cli -- roms/mario.nes --frames 5 --tui-once` prints one frame; record in NOTES.md. No code change.
