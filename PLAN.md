@@ -209,7 +209,7 @@ Unmet Tier 1 milestones (checks run this pass): 2/3 title screen + level 1-1 (ev
 - [x] T1-m23b.0p2. If input is delivered but the boot loop 0xc077-0xd712 still never exits, record the ONE emulator file/function + ONE edit that would make the frame a title screen (or confirm none exists — already recorded in T1-m23b.0); no code change.
 - [!] T1-m23b.1. Apply that one edit (one function, no mapper/mod.rs); verify `sh scripts/evidence.sh` colour count rises past 8 and the frame looks like a title screen; record honestly in NOTES.md (do NOT mark met without a real render).
 - [x] T1-m4a. Milestone 4 (input changes frame): re-run `--press start@90` vs `--press start@90 --press right@120` (300 frames, screenshot each) and `cmp` the PPMs; record byte counts and diff count in NOTES.md. No code change.
-- [ ] T1-m4b. If T1-m4a finds an emulator-side cause of the inert press, fix one edit (no mapper/mod.rs).
+- [x] T1-m4b. If T1-m4a finds an emulator-side cause of the inert press, fix one edit (no mapper/mod.rs).
 - [ ] T1-m4b. Verify: re-run the two 300-frame runs and `cmp` the PPMs; frames now differ, or record honestly in NOTES.md that they don't (milestone 4 stays blocked, leave unchecked).
 - [ ] T1-m5a. Milestone 5 (frontends): verify `cargo check --workspace` green and `cargo run -q -p nes-cli -- roms/mario.nes --frames 5 --tui-once` prints one frame; record honest status in NOTES.md. No code change.
 - [ ] T1-m5b. Milestone 5 (frontends): confirm nes-desktop compile status (`cargo check -p nes-desktop`, no run — no display headless); record honest status in NOTES.md. No code change.
