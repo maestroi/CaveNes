@@ -104,6 +104,7 @@ One increment per session. Verify with `./scripts/check.sh` (prints only failure
 ## Milestone gaps (from ACCEPTANCE.md)
 
 - [!] 06b. Verify 06-suppression passes (currently fails: lines 05-06 still NMI); fix the dot-1 suppression path in ppu/mod.rs if needed. Verify via cargo test -p nes-core --test ppu_vbl_nmi.
+- [ ] re-verify: 6b.3/6c (06-suppression) — `cargo test -p nes-core --test ppu_vbl_nmi -- --nocapture` shows 06-suppression Err("code 0x01: 00 - N / 01 - N / 02 - N / 03 - N / 04 - - / 05 V N / 06 V N / 07 V N / 08 V N / 09 V N") (expected Ok; not in ratchet PASSING).
 - [!] M7. blargg instr_test-v5: fix 07-abs_xy (E3 ISC abs,X / F3 ISC abs,Y timeout) — one function in cpu/execute.rs; verify `cargo test -p nes-core --test blargg` shows 16/16. (Note: deferred item 25 covers this; picking it up only if the milestone is required.)
 - [!] M8. Update COMPATIBILITY.md with real verified results (nestest 8991/8991, instr 15/16, ppu 4/10, mario 7 colours); verify by reading the file.
 
