@@ -146,7 +146,7 @@ impl Console {
                 let tile_addr = tile_idx * 16 + tile_row_in_tile * 2;
                 let lo = self.mapper.ppu_read(tile_addr);
                 let hi = self.mapper.ppu_read(tile_addr + 1);
-                let bit = 7 - (x % 8);
+                let bit = 7 - (eff_x % 8);
                 let pixel = ((lo >> bit) & 1) | ((hi >> bit) & 1) << 1;
                 self.ppu.framebuffer[(scanline * 256 + x) as usize] = pixel;
             }

@@ -153,5 +153,5 @@ Rules: one increment per session. If tests fail, stop and report — do not pape
 - [x] T1-1c. Investigate again: if still not a title screen / level 1-1, record the next broken layer in NOTES.md (no code change).
 - [x] T1-1d.1. ppu/mod.rs write() (the `0x5 | 0x6` branch, ~line 92): split into separate `0x5`/`0x6` arms with per-address latches (one function, one edit; do NOT touch mapper/mod.rs). Verify: `cargo test -p nes-core --test ppu_scroll`.
 - [x] T1-1d.2. console.rs step() (the `scanline == 0 && dot == 0` render call, ~line 217): render at the pre-render line instead (scanline 240/dot 0) so the frame reflects the state set during the frame. One edit. Verify: `sh scripts/evidence.sh`.
-- [ ] T1-1d.3. console.rs render_background (~line 149): `bit = 7 - (x % 8)` -> `7 - (eff_x % 8)` (one edit). Verify: `sh scripts/evidence.sh`.
+- [x] T1-1d.3. console.rs render_background (~line 149): `bit = 7 - (x % 8)` -> `7 - (eff_x % 8)` (one edit). Verify: `sh scripts/evidence.sh`.
 - [ ] T1-2. Milestone 8 (M8): re-verify COMPATIBILITY.md matches reality by reading the file once (nestest 8991/8991, blargg 9/16, ppu 4/10, mario 5 colours, not playable). One file, no code change.
