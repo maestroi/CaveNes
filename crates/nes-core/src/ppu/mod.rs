@@ -121,7 +121,7 @@ impl Ppu {
             self.status |= 0x80;
             self.vbl_suppressed = false;
         }
-        if self.dot == 2 && self.scanline == 241 {
+        if self.dot == 10 && self.scanline == 241 {
             if self.ctrl & 0x80 != 0 && !self.vbl_suppressed {
                 self.nmi_pending = true;
             }
