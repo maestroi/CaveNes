@@ -141,5 +141,5 @@ Rules: one increment per session. If tests fail, stop and report — do not pape
 - [x] M2/M3a.Verify. `cargo test -p nes-core --test nestest` and look at the real frame (`sh scripts/evidence.sh`); a lower distinct-colour count after this fix is expected (evidence.min is now 1), judge the picture, not the count.
 - [x] M2/M3b.1. After the mapper fix, check the real frame honestly (inspect the screenshot; `sh scripts/evidence.sh`) and record the result in NOTES.md. No code change.
 - [x] M2/M3b.2. If still not a title screen / level 1-1, name the first broken layer in NOTES.md. No code change.
-- [ ] M2/M3b.3. Fix one layer named in M2/M3b.2 (one edit). Verify: `sh scripts/evidence.sh`.
+- [x] M2/M3b.3. Fix one layer named in M2/M3b.2 (one edit). Verify: `sh scripts/evidence.sh`.
 - [ ] M8b. Update COMPATIBILITY.md with real verified results (nestest 8991/8991, blargg 9/16, ppu ratchet, apu 0/8, mario render status) and verify by reading the file.
