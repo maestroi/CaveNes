@@ -170,7 +170,7 @@ Parked per HINTS.md (not re-added as new steps): blocked Tier 2 ppu_vbl_nmi item
 - [x] T1-4c.1. Investigate (no code change, no large reads): trace the wait loop at PC 0xc077-0xd712 (temporary eprintln, removed) to record the exact exit condition it waits on (a memory flag, NMI count, or a $4016 serial-read bit) and why it never fires even with Start pressed; record in NOTES.md.
 - [x] T1-4c.2a. Investigate the unrecorded exit-path detail (no code change): read ROM bytes at 0xd328-0xd342 (JSR target of the wait loop, 0xc077) to record in NOTES.md which zp byte it increments and whether that is zp $20 — the only remaining unknown before any fix is possible.
 - [x] 5e.1.
-- [ ] 5e.2. Fix ppu/mod.rs tick() (the `dot == 1`/`dot == 2` status/NMI block) so VBL/NMI fire at the correct dot — one edit. Verify: `cargo test -p nes-core --test ppu_vbl_nmi` shows 05-nmi_timing Ok.
+- [x] 5e.2. Fix ppu/mod.rs tick() (the `dot == 1`/`dot == 2` status/NMI block) so VBL/NMI fire at the correct dot — one edit. Verify: `cargo test -p nes-core --test ppu_vbl_nmi` shows 05-nmi_timing Ok.
 - [ ] 5e.3. Lock 05-nmi_timing into ratchet PASSING in crates/nes-core/tests/ppu_vbl_nmi.rs (one list entry). Verify: cargo test -p nes-core --test ppu_vbl_nmi passes.
 - [ ] T1-4c.2. Fix the one function named in T1-4c.1 (one edit; no mapper/mod.rs).
 - [ ] T1-4c.2b. Verify: `cargo check -p nes-cli` green and `sh scripts/evidence.sh` green.
