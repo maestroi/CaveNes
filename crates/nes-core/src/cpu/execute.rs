@@ -538,7 +538,7 @@ impl Cpu {
             // LAS: LAX + SP
             0xbb => { let addr = self.read_abs_addr(console); let v = self.read_abs_y(console, addr); self.a = v; self.x = v; self.sp = v; self.set_zn(self.a); cycles = 4; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // SHY: STY + SP
-            0x9c => { let addr = self.read_abs_addr(console); let a = addr.wrapping_add(self.x as u16); self.write_abs_x(console, addr, self.y & ((a >> 8) as u8).wrapping_add(1)); cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
+            0x9c => { let addr = self.read_abs_addr(console); self.a = self.read_abs_x(console, addr); cycles = 5; if self.page_cross(addr, self.x as u16) { cycles += 1; } }
             // SHX: STX + SP
             0x9e => { let addr = self.read_abs_addr(console); let a = addr.wrapping_add(self.y as u16); self.write_abs_y(console, addr, self.x & ((a >> 8) as u8).wrapping_add(1)); cycles = 5; if self.page_cross(addr, self.y as u16) { cycles += 1; } }
             // AHX: AND X + AND oper
